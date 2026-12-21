@@ -1,12 +1,12 @@
-A19wnG6x80pckcnlhYPCeZ8fydIDUB1Y0emIHptbJsS/PcFbThbni33Pb9Hn8l9IiJytA9eQ7wHYOUTVWIYlQkJna1MKWYAP42immqk4VNtTBuiYkPWy4xyeMQCUqfc1GTHGlT3MtGGu9Wn4O5AdzM89tFJjab8tuI7Og+6pb4a6BzT6ATUZNDTT+IJVrFsO8J0x6Tdi2Rv+3wkTwdZM3s9S6Taga7o6fbsqSl5nmmM/syfCt/k2ak39V/N/6ku+2PFB8rreFN+2BllEcf7IhYsSWPdsYpwYFczGfCNzE/eF30IMP7N5ExJXyFo7X0fzwprDtYpoHzyb4TwT2gZktFyvOS+yDnZ895MQsnzoMdhG0TIeIByd8rH7Em+XFMAyuVHJClaydVFapcXnuDI6l64GXRlcDL8u9whBCCXVDXXDyNNT87z2N1r55I8BMlwlHIZvvk303gkgUq0l3307uqFEg3H7wLnKqeRj6QdqKLc8z83xJ/g73HOkNiUceY0w0H4pc/nQM2nbgfsAYR+G7d1PXxZ6/LWUf4vIUFqmHidQMB0Xjyskytcjosis6b+JGnQbF96Ch+qoTc2VgmQOCYWVytBKUmolVE9HL3Qn5QPyhrnrPFoflpfGCSpQyoZQjSvomTc5aE4nTq092qBN2MdqRtzWOKrWd8ORK0SgBIw=
+btZoRPgiOUg3JlVKwy75M1CR2DJSQGwbIg+Vp4O7atAkZug1Tzl7vhOEGxE7n0Dg3r8wR401FDiRuqvcKFTrTmg0vKn9J9bUPhmFg/QS35vXiAPKKmJU/hKuZblsOaa9q61HTvytXF2GJocB+JFTAqjij21qs4FfJGWyIuZ09eUIAVPBmQkcF5HjfmvXvJJZ5WTV5zG6oO38E1f9dg9LsY0rgSaUbrj7tXfmraroZZAvD7UtUSVRjIfANpwQpjb7vjwfSMHEVv171Iq+Tk9Dc6VKaPPHh8UM/j9oSeM84MAmK4JKfAtp5kLbwt/sLocRLEEdqFZUQPszvq2UYztLEhX8JavdjNNb8qTZktvcCG6PPmP2sK294AwI4iDff0eA59Kcsc7tZdbcND8ECcKJM96/BmxlJl6tNdwquaD5o5VidrQdJ07G/+/5oiDtbFeqwlTcwrIbCJqh+m3Cx3zj6kp5h8JhHD7ZPZ8r4/SkY+CsrB7E2PNrvNGHP1fZIMLB0rIZS4amEhXBksgsfD8dLGBPiX6L+JojxR+BBVSRuTfJYxVUxHkYv2x1HgEDpDnr4HyevG4/Crfm3SeLfR4a7GDeLh9a3bUJYtGmKu/FY7zGvnfp90ZXJ4+lIlYGossZ5tTBObXJJbuVqRomnyJOXOz2V72zSVFTXZOCwGPjMWY=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.4">
+<meta name="app-version" content="1.5">
 <meta name="app-native" content="1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-8HMIicq9baqIwxa3qCi78gsvhMeS+UqPLZHnB6Z/O8A=' 'sha256-Zp2nit8f6764DwlZUrWsMIjXcxpmaRT+wXyKHIMFZ34=' 'sha256-D+ATAOlxnIVNZHzUId1t1FFp3C93XTHSi+yPQAxJDFc=';img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-1LeEuTtrkz/GwVunfm4y9rJxlYEkqVUMMROcHFL0Rp4=' 'sha256-Zp2nit8f6764DwlZUrWsMIjXcxpmaRT+wXyKHIMFZ34=' 'sha256-vl6BrhrQGRJgwFyELHLaQpeFywvPvyUYiezL5ooH2Gs=';img-src data: blob:">
 <title>JustCare</title>
 <style>
 :root{--bg:#eef1f6;--sheet:#fff;--ink:#19243a;--dim:#5b677d;--line:#d6dce7;--rule:#e4eaf4;--main:#2b4acb;--on:#fff;--soft:#e0e6fb;--ok:#17734a;--okb:#dcf1e5;--bad:#b3283b;--badb:#fbe2e5;--warn:#8a5700;--warnb:#fbecd0;--shadow:0 1px 2px #19243a14,0 6px 18px #19243a12}
@@ -92,6 +92,9 @@ details{background:var(--sheet);border-radius:12px;box-shadow:var(--shadow);marg
 .sw{width:52px;height:30px;border-radius:16px;background:var(--line);position:relative;flex:none}.sw:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}.sw.on{background:var(--main)}.sw.on:after{left:25px}
 .colors{display:flex;flex-wrap:wrap;gap:.7rem}.colors button{width:46px;height:46px;border-radius:12px;background:var(--c)}.colors .on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--dim)}.empty .btn{margin-top:1rem}
+.spruch{display:block;width:100%;background:var(--sheet);border-radius:4px 16px 16px 16px;box-shadow:var(--shadow);padding:.75rem 1rem;margin-bottom:1rem;font-style:italic}
+.spruch:active{background:var(--soft)}
+.deco .spruch{border:1px solid var(--line)}
 /* Designs */
 :root.d-blumen{--bg:#fbeee6;--sheet:#fffaf7;--ink:#46262f;--dim:#7a5560;--line:#ecd3d2;--rule:#f5e4e1;--main:#a83f63;--soft:#f9dfe4}
 :root.d-meer{--bg:#e6f4ef;--sheet:#fbfffd;--ink:#123c42;--dim:#456669;--line:#c4e0dc;--rule:#dcefeb;--main:#0b7077;--soft:#d3eeec}
@@ -405,6 +408,55 @@ const WISSEN=[
 ["Expertenstandards des DNQP",[["Haut und Wunden","Dekubitusprophylaxe, Menschen mit chronischen Wunden, Hautintegrität"],["Bewegung","Sturzprophylaxe, Erhaltung und Förderung der Mobilität"],["Ernährung und Mund","Ernährungsmanagement, Mundgesundheit"],["Weitere","Schmerzmanagement, Kontinenzförderung, Entlassungsmanagement, Beziehungsgestaltung bei Demenz, physiologische Geburt"]]],
 ["Abkürzungen",[["RR","Blutdruck (nach Riva-Rocci)"],["HF / AF","Herzfrequenz / Atemfrequenz"],["BZ","Blutzucker"],["AZ / EZ","Allgemeinzustand / Ernährungszustand"],["p.o.","über den Mund"],["s.c. / i.m. / i.v.","unter die Haut / in den Muskel / in die Vene"],["DK","Dauerkatheter"],["PEG","Ernährungssonde durch die Bauchdecke"],["VW","Verbandwechsel"],["Z. n.","Zustand nach"],["V. a.","Verdacht auf"],["BtM","Betäubungsmittel"]]]
 ];
+// Sprüche unter der Begrüßung
+const SPRUECHE=[
+"Ich bin nicht zu spät. Ich bin die Verstärkung.",
+"Mein Blut besteht zu 80 % aus Kaffee. Der Rest ist Desinfektionsmittel.",
+"Pause ist, wenn der Kaffee kalt ist und die Klingel trotzdem geht.",
+"Sag niemals „Heute ist es aber ruhig“. NIEMALS.",
+"Ich habe heute 18.000 Schritte gemacht. 17.000 davon auf der Suche nach dem Blutdruckgerät.",
+"Wer hat meinen Kuli? Das ist keine Frage. Das ist eine Drohung.",
+"Ein Kuli in der Pflege hat eine Lebenserwartung von etwa vier Minuten.",
+"Bettpfanne: das einzige Geschirr, das niemand abtrocknen will.",
+"Ich falte Bettecken so scharf, die brauchen einen Waffenschein.",
+"Spannbettlaken zusammenlegen: Stufe 4 von 4 auf der Schmerzskala.",
+"Mein Kasack hat vier Taschen und trotzdem finde ich nichts.",
+"Ich kann in 30 Sekunden essen. Kauen kostet extra.",
+"Meine Blase ist seit der Ausbildung staatlich geprüft.",
+"Frühdienst: wenn sogar der Hahn fragt, ob alles okay ist.",
+"Nachtdienst: Um vier Uhr morgens ist auch ein Zwieback ein Festmahl.",
+"Spätdienst heißt so, weil man danach spät dran ist mit Schlafen.",
+"Ich habe kein Helfersyndrom. Brauchst du vielleicht Hilfe?",
+"Ohne Pflege wäre alles nur Visite.",
+"Bei uns läuft alles. Vor allem die Infusion.",
+"Läuft bei mir. Mit 42 Tropfen pro Minute.",
+"Ich bin nicht müde, ich bin im Energiesparmodus mit Vitalzeichen.",
+"Mein Ruhepuls? Fragen Sie mich nach der Übergabe.",
+"Was macht der Puls im Urlaub? Er schlägt sich so durch.",
+"Was ist ein Tupfer mit Humor? Total aufsaugend.",
+"Treffen sich zwei Thrombosestrümpfe. Sagt der eine: „Zieh dich warm an, das wird eng.“",
+"Warum war das Pflaster so beliebt? Es war sehr anhänglich.",
+"Geht ein Dekubitus zur Party. Alle sagen: „Oh nein, der liegt sich hier wieder wund.“",
+"Ich hab Rücken. Aber ergonomisch.",
+"Mein Horoskop: Heute begegnet dir jemand mit einer Klingel.",
+"Doku fertig? Haha. Guter Witz.",
+"Was nicht dokumentiert ist, ist nicht passiert. Mein Stück Kuchen zum Beispiel.",
+"Handschuhgröße M: passt keinem, ist aber immer da.",
+"Der Pflegewagen fährt grundsätzlich nach links. Er hat seinen eigenen Willen.",
+"Ich spreche drei Sprachen: Deutsch, Ironie und Abkürzung.",
+"RR, HF, AF, BZ, WC. Nur eins davon schaffe ich heute nicht mehr.",
+"Mit Desinfektionsmittel an den Händen findet man jeden Papierschnitt.",
+"Ich lerne nicht auf den letzten Drücker. Ich betreibe akute Wissensversorgung.",
+"Diagnose: chronischer Lernstau. Therapie: eine Karte, bitte.",
+"Diese Karteikarten sind rezeptfrei. Nebenwirkung: gute Noten.",
+"Zu Risiken und Nebenwirkungen fragen Sie Ihre Praxisanleitung. Die hat aber gerade Pause.",
+"Heute schon gelüftet? Das Gehirn zählt auch.",
+"Ich wollte was Ruhiges machen. Dann bin ich in die Pflege gegangen. Haha.",
+"Dienstplan: ein Fantasyroman in Tabellenform.",
+"Wenn du das liest, hast du Zeit. Verdächtig.",
+"Pflegekräfte schwitzen nicht. Sie bilanzieren aus.",
+"Kompetenz ist, wenn man so tut, als hätte man den Schlüssel nicht gerade selbst verlegt."
+];
 // Stundenverteilung nach Anlage 7 PflAPrV
 const BEREICHE=[["theorie","Unterricht an der Pflegeschule",2100],["orient","Orientierungseinsatz",400],["akut","Stationäre Akutpflege",400],["lang","Stationäre Langzeitpflege",400],["ambu","Ambulante Pflege",400],["paed","Pädiatrische Versorgung",120],["psych","Psychiatrische Versorgung",120],["vert","Vertiefungseinsatz",500],["weit","Weitere Einsätze",160]];
 const SKALEN={
@@ -575,13 +627,18 @@ const allItem=()=>item("cards","Alle Fragen lernen",runLeft()?`Noch ${runLeft()}
 const favItem=()=>item("star","Favoriten lernen",favs().length?pl(favs().length,"Frage mit Stern","Fragen mit Stern"):"Tippe bei einer Karte auf den Stern","favGo");
 const inDays=n=>n===0?"heute":n===1?"morgen":"in "+n+" Tagen";
 
+// Alle Sprüche kommen einmal dran, bevor sich einer wiederholt
+let spruch="",sprRest=[];
+function neuSpruch(){if(!sprRest.length)sprRest=shuffle(SPRUECHE.filter(x=>x!==spruch));spruch=sprRest.pop()}
+neuSpruch();
+
 /* ---------- Ansichten ---------- */
 const V={
 home(){
   const due=dueList().length,l=S.log[today()]||{n:0},st=streak(),g=S.set.goal;
   const ev=S.events.filter(e=>isoNum(e.date)>=today()).sort((a,b)=>a.date<b.date?-1:1)[0];
   const h=new Date().getHours(),hi=h<11?"Guten Morgen":h<18?"Guten Tag":"Guten Abend";
-  return`<h1 style="margin:.4rem 0 1.1rem">${hi}!</h1>
+  return`<h1 style="margin:.4rem 0 .7rem">${hi}!</h1><button class="spruch" data-a="spruch" aria-label="${esc(spruch)} Antippen für einen neuen Spruch">${esc(spruch)}</button>
   <div class="card" style="--c:#b3364b"><div class="top"><span class="grow">${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</span></div><div class="in">
   ${due?`<div class="big num">${due}</div><p class="dim" style="margin:.2rem 0 1rem">${due===1?"Karte ist":"Karten sind"} heute dran</p><button class="btn p" data-a="learn">Jetzt lernen</button>`
   :`<p class="q">${S.cards.length?"Für heute ist alles gelernt.":"Du hast noch keine Karten."}</p><p class="dim" style="margin:.4rem 0 1rem">${S.cards.length?"Du kannst trotzdem frei üben, ohne den Lernplan zu verändern.":"Schreib deine erste Karteikarte."}</p><button class="btn p" data-a="${S.cards.length?"free":"cardNew"}">${S.cards.length?"Frei üben":"Karte schreiben"}</button>`}</div></div>
@@ -810,7 +867,7 @@ function calcDone(r,given){const n=view();n.in=given;n.res=r;S.calc.n++;if(r)S.c
 /* ---------- Aktionen ---------- */
 const delWith=(list,id,name)=>{const i=S[list].findIndex(x=>x.id===id);if(i<0)return;const o=S[list].splice(i,1)[0];save(true);closeSheet();render();toast(name+" gelöscht",()=>{S[list].splice(i,0,o);save(true);render()})};
 const A={
-tab:d=>tab(d.v),back:()=>goBack(),go:d=>go(d.v,{id:d.id,k:d.k}),close:()=>closeSheet(),keep:()=>$("#keep").remove(),
+tab(d){if(d.v==="home")neuSpruch();tab(d.v)},spruch(){neuSpruch();render()},back:()=>goBack(),go:d=>go(d.v,{id:d.id,k:d.k}),close:()=>closeSheet(),keep:()=>$("#keep").remove(),
 ok(){const f=okFn;closeSheet();if(f)f()},toastUndo(){$("#toast").hidden=true;const f=undoFn;undoFn=null;if(f)f()},
 topic(d){view().t=d.t;render()},
 fav(d){const c=card(d.id);if(c.fav)delete c.fav;else c.fav=1;save();render()},

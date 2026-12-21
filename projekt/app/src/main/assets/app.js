@@ -138,13 +138,18 @@ const allItem=()=>item("cards","Alle Fragen lernen",runLeft()?`Noch ${runLeft()}
 const favItem=()=>item("star","Favoriten lernen",favs().length?pl(favs().length,"Frage mit Stern","Fragen mit Stern"):"Tippe bei einer Karte auf den Stern","favGo");
 const inDays=n=>n===0?"heute":n===1?"morgen":"in "+n+" Tagen";
 
+// Alle Sprüche kommen einmal dran, bevor sich einer wiederholt
+let spruch="",sprRest=[];
+function neuSpruch(){if(!sprRest.length)sprRest=shuffle(SPRUECHE.filter(x=>x!==spruch));spruch=sprRest.pop()}
+neuSpruch();
+
 /* ---------- Ansichten ---------- */
 const V={
 home(){
   const due=dueList().length,l=S.log[today()]||{n:0},st=streak(),g=S.set.goal;
   const ev=S.events.filter(e=>isoNum(e.date)>=today()).sort((a,b)=>a.date<b.date?-1:1)[0];
   const h=new Date().getHours(),hi=h<11?"Guten Morgen":h<18?"Guten Tag":"Guten Abend";
-  return`<h1 style="margin:.4rem 0 1.1rem">${hi}!</h1>
+  return`<h1 style="margin:.4rem 0 .7rem">${hi}!</h1><button class="spruch" data-a="spruch" aria-label="${esc(spruch)} Antippen für einen neuen Spruch">${esc(spruch)}</button>
   <div class="card" style="--c:#b3364b"><div class="top"><span class="grow">${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</span></div><div class="in">
   ${due?`<div class="big num">${due}</div><p class="dim" style="margin:.2rem 0 1rem">${due===1?"Karte ist":"Karten sind"} heute dran</p><button class="btn p" data-a="learn">Jetzt lernen</button>`
   :`<p class="q">${S.cards.length?"Für heute ist alles gelernt.":"Du hast noch keine Karten."}</p><p class="dim" style="margin:.4rem 0 1rem">${S.cards.length?"Du kannst trotzdem frei üben, ohne den Lernplan zu verändern.":"Schreib deine erste Karteikarte."}</p><button class="btn p" data-a="${S.cards.length?"free":"cardNew"}">${S.cards.length?"Frei üben":"Karte schreiben"}</button>`}</div></div>
@@ -373,7 +378,7 @@ function calcDone(r,given){const n=view();n.in=given;n.res=r;S.calc.n++;if(r)S.c
 /* ---------- Aktionen ---------- */
 const delWith=(list,id,name)=>{const i=S[list].findIndex(x=>x.id===id);if(i<0)return;const o=S[list].splice(i,1)[0];save(true);closeSheet();render();toast(name+" gelöscht",()=>{S[list].splice(i,0,o);save(true);render()})};
 const A={
-tab:d=>tab(d.v),back:()=>goBack(),go:d=>go(d.v,{id:d.id,k:d.k}),close:()=>closeSheet(),keep:()=>$("#keep").remove(),
+tab(d){if(d.v==="home")neuSpruch();tab(d.v)},spruch(){neuSpruch();render()},back:()=>goBack(),go:d=>go(d.v,{id:d.id,k:d.k}),close:()=>closeSheet(),keep:()=>$("#keep").remove(),
 ok(){const f=okFn;closeSheet();if(f)f()},toastUndo(){$("#toast").hidden=true;const f=undoFn;undoFn=null;if(f)f()},
 topic(d){view().t=d.t;render()},
 fav(d){const c=card(d.id);if(c.fav)delete c.fav;else c.fav=1;save();render()},
