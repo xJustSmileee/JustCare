@@ -23,7 +23,7 @@ const VERSION=$('meta[name="app-version"]').content;
 const SET0={theme:"auto",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
 const LS="pflegelern_";
 let S,IMG={};
-function fresh(){return{v:1,ver:VERSION,cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
+function fresh(){return{v:1,ver:VERSION,packN:START_CARDS.length,run:[],cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
 const str=(x,m=20000)=>x==null?"":String(x).slice(0,m);
 const fin=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const arr=x=>Array.isArray(x)?x.filter(e=>e&&typeof e==="object"):[];
@@ -34,7 +34,7 @@ function clean(d){
   if(!cats.length)cats.push({id:uid(),name:"Allgemein",color:COLORS[5]});
   const ids=new Set(cats.map(c=>c.id)),st={...SET0,...(d.set||{})},log={};
   for(const k in d.log||{}){const l=d.log[k]||{};if(/^\d+$/.test(k))log[k]={n:fin(l.n),ok:fin(l.ok),neu:fin(l.neu)}}
-  return{v:1,ver:str(d.ver,20),cats,
+  return{v:1,ver:str(d.ver,20),packN:Math.max(0,fin(d.packN,67)),run:(Array.isArray(d.run)?d.run:[]).map(x=>str(x,60)),cats,
     cards:arr(d.cards).map(c=>{const o={id:str(c.id,60)||uid(),cat:ids.has(c.cat)?c.cat:cats[0].id,topic:str(c.topic,80),q:str(c.q),a:str(c.a),n:str(c.n),w:(Array.isArray(c.w)?c.w:[]).map(x=>str(x)).filter(Boolean).slice(0,3)};if(c.fav)o.fav=1;if(c.demo)o.demo=1;if(c.s&&Number.isFinite(c.s.d))o.s={i:fin(c.s.i),e:Math.min(3,Math.max(1.3,fin(c.s.e,2.5))),d:c.s.d,l:fin(c.s.l)};return o}),
     notes:arr(d.notes).map(n=>({id:str(n.id,60)||uid(),title:str(n.title,200),text:str(n.text,100000),t:fin(n.t)})),
     events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
@@ -48,6 +48,16 @@ function writeStore(n,o){
   try{const t=JSON.stringify(o);if(NAT){if(!NAT.save(n,t))throw 0}else localStorage.setItem(LS+n,t);return true}
   catch(e){toast("Speichern fehlgeschlagen. Bitte Speicherplatz prüfen.");return false}
 }
+// Neue mitgelieferte Karten ergänzen, ohne vorhandene, geänderte oder gelöschte Karten anzufassen
+function addNew(all){
+  const f=fresh(),from=all?0:S.packN,had=S.cards.some(c=>c.demo),ids=new Set(S.cards.map(c=>c.id));let n=0;
+  if(all||had)f.cards.forEach((c,i)=>{
+    if(i<from||ids.has(c.id))return;
+    if(!S.cats.some(k=>k.id===c.cat)){if(!all&&START_CATS.findIndex(k=>k[0]===c.cat)<9)return;S.cats.push(f.cats.find(k=>k.id===c.cat))}
+    S.cards.push(c);n++});
+  S.packN=START_CARDS.length;return n;
+}
+const missing=()=>{const ids=new Set(S.cards.map(c=>c.id));return START_CARDS.filter((_,i)=>!ids.has("s"+i)).length};
 let saveT;
 function save(now){clearTimeout(saveT);if(now)return writeStore("daten",S);saveT=setTimeout(()=>writeStore("daten",S),250)}
 document.addEventListener("visibilitychange",()=>{if(document.hidden){save(true)}else if(NAV.length&&view().v==="home")render()});
@@ -113,6 +123,11 @@ const item=(ic,t,s,a,x="")=>`<button class="item" data-a="${a}" ${x}>${ic?I(ic):
 const fab=(t,a,x="")=>`<button class="fab" data-a="${a}" ${x}>${I("plus")}${t}</button>`;
 function bar(L){const n=[0,0,0,0];L.forEach(c=>n[level(c)]++);return`<span class="bar">${[3,2,1,0].map(k=>n[k]?`<i class="k${k}" style="flex:${n[k]}"></i>`:"").join("")}</span>`}
 const legend=()=>`<div class="leg">${[3,2,1,0].map(k=>`<span><i class="k${k}"></i>${LV[k]}</span>`).join("")}</div>`;
+const starBtn=(c,a)=>`<button class="ic" data-a="${a}" data-id="${esc(c.id)}" aria-label="Als Favorit markieren" aria-pressed="${!!c.fav}">${I("star",c.fav)}</button>`;
+const favs=()=>S.cards.filter(c=>c.fav);
+const runLeft=()=>S.run.filter(card).length;
+const allItem=()=>item("cards","Alle Fragen lernen",runLeft()?`Noch ${runLeft()} von ${S.cards.length} offen`:pl(S.cards.length,"Frage","Fragen")+" bunt gemischt","allGo");
+const favItem=()=>item("star","Favoriten lernen",favs().length?pl(favs().length,"Frage mit Stern","Fragen mit Stern"):"Tippe bei einer Karte auf den Stern","favGo");
 const inDays=n=>n===0?"heute":n===1?"morgen":"in "+n+" Tagen";
 
 /* ---------- Ansichten ---------- */
@@ -128,12 +143,12 @@ home(){
   <div class="box" style="margin-top:.9rem"><div class="row"><span class="grow b">Tagesziel</span><span class="num dim">${l.n} von ${g} Antworten</span></div><div class="prog" style="margin:.6rem 0 0;height:8px"><i style="width:${Math.min(100,l.n/g*100)}%"></i></div>
   <p class="dim sm" style="margin-top:.6rem">${st?`${pl(st,"Tag","Tage")} in Folge gelernt`:"Beantworte eine Karte, um eine Lernserie zu starten."}</p></div>
   ${ev?`<button class="box row" style="width:100%;margin-top:.9rem" data-a="go" data-v="events">${I("cal")}<span class="grow"><span class="b">${esc(ev.title)}</span><br><span class="dim sm">${dateDe(ev.date)}</span></span><span class="b">${inDays(isoNum(ev.date)-today())}</span></button>`:""}
-  <h2>Schnell starten</h2><div class="list">${item("edit","Karte schreiben","","cardNew")}${item("quiz","Quiz","Fragen mit vier Antworten","quizSetup")}${item("calc","Medikamentenrechnen","Dosis, Tropfen und Laufraten","calcList")}</div>`;
+  <h2>Schnell starten</h2><div class="list">${allItem()}${favItem()}${item("edit","Karte schreiben","","cardNew")}${item("quiz","Quiz","Fragen mit vier Antworten","quizSetup")}${item("calc","Medikamentenrechnen","Dosis, Tropfen und Laufraten","calcList")}</div>`;
 },
 cats(){
   return`<div class="head"><h1 class="grow">Karteikarten</h1><button class="ic" data-a="import" aria-label="Karten einlesen">${I("note")}</button></div>
   <input id="gs" type="search" placeholder="Alle Karten durchsuchen" aria-label="Alle Karten durchsuchen" data-i="gsearch"><div id="gres"></div>
-  <div id="catl">${S.cats.map(c=>{const L=S.cards.filter(x=>x.cat===c.id),d=L.filter(x=>x.s&&x.s.d<=today()).length;
+  <div id="catl"><div class="list" style="margin-top:.9rem">${item("star","Meine Favoriten",pl(favs().length,"Frage","Fragen"),"go",'data-v="favs"')}</div>${S.cats.map(c=>{const L=S.cards.filter(x=>x.cat===c.id),d=L.filter(x=>x.s&&x.s.d<=today()).length;
   return`<button class="reg" style="--c:${c.color}" data-a="go" data-v="cat" data-id="${esc(c.id)}"><span class="tab">${esc(c.name)}</span><span class="bd"><span class="row"><span class="grow">${pl(L.length,"Karte","Karten")}</span>${d?`<span class="b sm">${d} zu wiederholen</span>`:""}</span>${bar(L)}</span></button>`}).join("")}${legend()}
   <button class="btn" style="margin-top:1.2rem" data-a="catEdit">${I("plus")}Neue Kategorie</button></div>${fab("Karte","cardNew")}`;
 },
@@ -145,11 +160,12 @@ cat(n){
   return head(c.name,`<button class="ic" data-a="catEdit" data-id="${esc(c.id)}" aria-label="Kategorie bearbeiten">${I("edit")}</button>`)+
   (all.length?`<div class="btns" style="margin:0 0 1rem"><button class="btn p" data-a="learn" data-id="${esc(c.id)}">Lernen</button><button class="btn" data-a="free" data-id="${esc(c.id)}">Frei üben</button><button class="btn" data-a="quizSetup" data-id="${esc(c.id)}">Quiz</button></div>
   <input id="cs" type="search" placeholder="In dieser Kategorie suchen" aria-label="In dieser Kategorie suchen" data-i="csearch" value="${esc(n.s||"")}">
-  <div class="chips" style="margin-top:.6rem">${chip("","Alle")}${chip("*fav","Gemerkt")}${topics.map(t=>chip(t,t)).join("")}</div><div id="cl">${cardList(n)}</div>`
+  <div class="chips" style="margin-top:.6rem">${chip("","Alle")}${chip("*fav","Favoriten")}${topics.map(t=>chip(t,t)).join("")}</div><div id="cl">${cardList(n)}</div>`
   :`<div class="empty">Hier sind noch keine Karten.<button class="btn p" data-a="cardNew" data-id="${esc(c.id)}">Erste Karte schreiben</button></div>`)+fab("Karte","cardNew",`data-id="${esc(c.id)}"`);
 },
+favs(){const L=favs();return head("Meine Favoriten")+(L.length?`<div class="btns" style="margin:0 0 1rem"><button class="btn p" data-a="favGo">Lernen</button><button class="btn" data-a="favQuiz">Quiz</button></div><div class="list">${L.map(cardRow).join("")}</div>`:`<div class="empty">Noch keine Favoriten. Tippe bei einer Karte auf den Stern, in der Liste, beim Lernen oder im Quiz.</div>`)},
 train(){return`<h1 style="margin:.4rem 0 1.1rem">Üben</h1><div class="list">
-  ${item("cards","Lernen nach Plan",`${dueList().length} Karten heute dran`,"learn")}${item("undo","Frei üben","Beliebige Karten, ohne den Lernplan zu ändern","free")}${item("quiz","Quiz","Vier Antworten, sofort mit Lösung","quizSetup")}${item("exam","Prüfung simulieren","Mit Zeitlimit, Auswertung am Ende","examSetup")}${item("calc","Medikamentenrechnen","Immer neue Aufgaben mit Rechenweg","calcList")}</div>`},
+  ${item("cards","Lernen nach Plan",`${dueList().length} Karten heute dran`,"learn")}${allItem()}${favItem()}${item("undo","Frei üben","Kategorie und Anzahl selbst wählen","free")}${item("quiz","Quiz","Vier Antworten, sofort mit Lösung","quizSetup")}${item("exam","Prüfung simulieren","Mit Zeitlimit, Auswertung am Ende","examSetup")}${item("calc","Medikamentenrechnen","Immer neue Aufgaben mit Rechenweg","calcList")}</div>`},
 know(){return`<h1 style="margin:.4rem 0 1.1rem">Wissen</h1><input type="search" placeholder="Nachschlagen, z. B. Puls" aria-label="Nachschlagen" data-i="ksearch">
   <h2>Skalen und Rechner</h2><div class="list">${Object.keys(SKALEN).map(k=>item("scale",SKALEN[k].name,SKALEN[k].info,"go",`data-v="scale" data-k="${k}"`)).join("")}${item("calc","BMI-Rechner","Gewicht und Größe","go",'data-v="bmi"')}</div>
   <h2>Nachschlagen</h2><div id="kl">${knowList("")}</div><p class="dim sm" style="margin-top:1rem">Zum Lernen gedacht. In der Praxis gelten die Vorgaben deiner Einrichtung, deiner Schule und ärztliche Anordnungen.</p>`},
@@ -193,7 +209,7 @@ settings(){
   <h2>Darstellung</h2><div class="box"><div class="lab" style="margin-top:0">Design</div><div class="chips w">${sel("theme","auto","Wie am Handy")}${sel("theme","light","Hell")}${sel("theme","dark","Dunkel")}</div><div class="lab">Schriftgröße</div><div class="chips w">${sel("size",14,"Klein")}${sel("size",16,"Normal")}${sel("size",18,"Groß")}${sel("size",20,"Sehr groß")}</div></div>
   <h2>Sicherung</h2><div class="box"><p class="dim sm">Alles bleibt nur auf diesem Gerät. Speichere ab und zu eine Sicherung und kopiere sie auf ein anderes Gerät.</p><div class="btns"><button class="btn p" data-a="backup">Sichern</button><button class="btn" data-a="restore">Wiederherstellen</button></div></div>
   ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("undo","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
-  <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${demo?item("x","Beispielkarten löschen",pl(demo,"mitgelieferte Karte","mitgelieferte Karten"),"delDemo"):item("plus","Beispielkarten zurückholen","","addDemo")}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
+  <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${missing()?item("plus","Mitgelieferte Karten ergänzen",pl(missing(),"Karte fehlt","Karten fehlen"),"addDemo"):""}${demo?item("x","Mitgelieferte Karten löschen",pl(demo,"Karte","Karten"),"delDemo"):""}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
   <p class="dim sm" style="margin-top:1.2rem">JustCare ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
 },
 learn(){
@@ -202,7 +218,7 @@ learn(){
   if(!id)return head(s.free?"Frei üben":"Lernen")+`<div class="card" style="--c:#1f7a53"><div class="top">Runde beendet</div><div class="in"><div class="big num">${s.good} von ${s.n}</div><p class="dim">Antworten gewusst</p>${s.bad.size?`<p style="margin-top:.8rem">${pl(s.bad.size,"Karte war","Karten waren")} noch unsicher.</p>`:""}</div></div><div class="btns">${s.bad.size?'<button class="btn" data-a="badAgain">Unsichere üben</button>':""}<button class="btn p" data-a="back">Fertig</button></div>${s.hist.length?`<button class="btn" style="margin-top:.6rem" data-a="undo">Letzte Bewertung ändern</button>`:""}`;
   const c=card(id),k=cat(c.cat),rev=s.rev,pc=s.done/(s.done+s.q.length)*100;
   const q=rev?c.a:c.q,a=rev?c.q:c.a,im=IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Karte">`:"";
-  return`<div class="head"><button class="ic" data-a="back" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Noch ${s.q.length}</span>${s.hist.length?`<button class="ic" data-a="undo" aria-label="Letzte Bewertung rückgängig">${I("undo")}</button>`:""}<button class="ic" data-a="favS" aria-label="Merken" aria-pressed="${!!c.fav}">${I("star",c.fav)}</button><button class="ic" data-a="cardEdit" data-id="${esc(c.id)}" aria-label="Karte bearbeiten">${I("edit")}</button></div><div class="prog"><i style="width:${pc}%"></i></div>
+  return`<div class="head"><button class="ic" data-a="back" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Noch ${s.q.length}</span>${s.hist.length?`<button class="ic" data-a="undo" aria-label="Letzte Bewertung rückgängig">${I("undo")}</button>`:""}${starBtn(c,"fav")}<button class="ic" data-a="cardEdit" data-id="${esc(c.id)}" aria-label="Karte bearbeiten">${I("edit")}</button></div><div class="prog"><i style="width:${pc}%"></i></div>
   <button class="card study" style="--c:${k.color}" data-a="flip"><span class="top"><span class="grow">${esc(k.name)}</span>${esc(c.topic)}</span><span class="in"><span class="q pre">${esc(q)}</span>${rev?"":im}${s.open?`<span class="a pre" style="display:block">${esc(a)}</span>${rev?im:""}${c.n?`<span class="n pre" style="display:block">${esc(c.n)}</span>`:""}`:""}</span></button>
   ${s.open?`<div class="rate">${s.free?`<button class="r0" style="grid-column:span 2" data-a="rate" data-r="0">Nicht gewusst</button><button class="r2" style="grid-column:span 2" data-a="rate" data-r="2">Gewusst</button>`:["Nochmal","Schwer","Gut","Einfach"].map((t,r)=>`<button class="r${r}" data-a="rate" data-r="${r}">${t}<small>${spanDe(plan(c,r).i)}</small></button>`).join("")}</div>`:`<button class="btn p" style="margin-top:1rem;min-height:62px" data-a="flip">Antwort zeigen</button>`}`;
 },
@@ -210,7 +226,7 @@ quiz(){
   const s=sess;if(!s||!s.qs)return head("Quiz");
   if(s.end)return quizEnd(s);
   const q=s.qs[s.i],c=q.c,ex=s.exam,done=!ex&&q.pick!=null;
-  return`<div class="head"><button class="ic" data-a="quizQuit" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Frage ${s.i+1} von ${s.qs.length}</span>${ex?`<span class="b num" id="tm">${mmss(s.until-Date.now())}</span>`:""}</div><div class="prog"><i style="width:${(s.i+(done?1:0))/s.qs.length*100}%"></i></div>
+  return`<div class="head"><button class="ic" data-a="quizQuit" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Frage ${s.i+1} von ${s.qs.length}</span>${ex?`<span class="b num" id="tm">${mmss(s.until-Date.now())}</span>`:""}${card(c.id)?starBtn(card(c.id),"fav"):""}</div><div class="prog"><i style="width:${(s.i+(done?1:0))/s.qs.length*100}%"></i></div>
   <div class="card" style="--c:${cat(c.cat).color}"><div class="top">${esc(cat(c.cat).name)}</div><div class="in" style="min-height:5rem"><div class="q pre">${esc(c.q)}</div>${IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Frage">`:""}</div></div>
   ${q.o.map((o,j)=>`<button class="opt ${done?(j===q.ok?"ok":j===q.pick?"no":""):q.pick===j?"sel":""}" data-a="pick" data-j="${j}" ${done?"disabled":""}><span class="grow">${esc(o)}</span>${done&&j===q.ok?'<span class="b sm">Richtig</span>':done&&j===q.pick?'<span class="b sm">Falsch</span>':""}</button>`).join("")}
   ${done&&c.n?`<div class="msg" style="background:var(--soft)">${esc(c.n)}</div>`:""}
@@ -224,7 +240,7 @@ calc(n){
   :`<div class="msg ${n.res?"ok":"no"}"><p class="b">${n.res?"Richtig!":"Lösung"}: ${de(q.a)} ${esc(q.u)}</p><p class="pre" style="margin-top:.5rem">${esc(q.s)}</p></div><button class="btn p" style="margin-top:1rem" data-a="calcNext">Nächste Aufgabe</button>`}`;
 }
 };
-const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip">${esc(c.q)}</span><span class="dim sm clip">${esc(c.a)}</span></span></button><button class="ic" data-a="fav" data-id="${esc(c.id)}" aria-label="Merken" aria-pressed="${!!c.fav}">${I("star",c.fav)}</button></div>`;
+const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip">${esc(c.q)}</span><span class="dim sm clip">${esc(c.a)}</span></span></button>${starBtn(c,"fav")}</div>`;
 const hit=(c,s)=>!s||(c.q+" "+c.a+" "+c.n+" "+c.topic).toLowerCase().includes(s.toLowerCase());
 function cardList(n){const L=S.cards.filter(c=>c.cat===n.id&&(!n.t||(n.t==="*fav"?c.fav:c.topic===n.t))&&hit(c,n.s));return L.length?`<div class="list">${L.map(cardRow).join("")}</div>`:'<p class="empty">Keine passende Karte gefunden.</p>'}
 function knowList(s){const q=s.toLowerCase(),L=WISSEN.map(w=>[w[0],!q||w[0].toLowerCase().includes(q)?w[1]:w[1].filter(r=>r.join(" ").toLowerCase().includes(q))]).filter(w=>w[1].length);
@@ -317,20 +333,20 @@ window.pflegelernUpdate=(r,hand)=>{
 };
 
 /* ---------- Sitzungen ---------- */
-function startLearn(ids,free,rev){sess={q:ids,free,rev,done:0,n:0,good:0,bad:new Set(),hist:[],open:false};if(view().v==="learn")render();else go("learn")}
+function startLearn(ids,free,rev,all){sess={q:ids,free,rev,all,done:0,n:0,good:0,bad:new Set(),hist:[],open:false};if(view().v==="learn")render();else go("learn")}
 let su=null;
 function setup(kind,cid){
   su={kind,cid:cid||"",n:kind==="exam"?20:10,min:20,f:"all",rev:false};drawSetup();
 }
 function pool(){
-  if(su.kind!=="free")return quizCards(su.cid);
-  return S.cards.filter(c=>(!su.cid||c.cat===su.cid)&&(su.f==="all"||su.f==="fav"&&c.fav||su.f==="hard"&&c.s&&(c.s.l>0||c.s.i<7)));
+  return (su.kind==="free"?S.cards:quizCards(su.cid)).filter(c=>(!su.cid||c.cat===su.cid)&&(su.f==="all"||su.f==="fav"&&c.fav||su.f==="hard"&&c.s&&(c.s.l>0||c.s.i<7)));
 }
 function drawSetup(){
   const n=pool().length,ch=(k,v,t)=>`<button class="chip ${su[k]===v?"on":""}" data-a="su" data-k="${k}" data-val="${esc(v)}">${esc(t)}</button>`;
   const y=$(".sheet")?$(".sheet").scrollTop:0;
   sheet(sh({free:"Frei üben",quiz:"Quiz",exam:"Prüfung simulieren"}[su.kind])+`<div class="lab">Kategorie</div><div class="chips w">${ch("cid","","Alle")}${S.cats.map(c=>ch("cid",c.id,c.name)).join("")}</div>
-  ${su.kind==="free"?`<div class="lab">Welche Karten?</div><div class="chips w">${ch("f","all","Alle")}${ch("f","fav","Gemerkte")}${ch("f","hard","Noch unsichere")}</div><div class="lab">Richtung</div><div class="chips w">${ch("rev",false,"Frage zuerst")}${ch("rev",true,"Antwort zuerst")}</div>`:""}
+  <div class="lab">Welche Karten?</div><div class="chips w">${ch("f","all","Alle")}${ch("f","fav","Favoriten")}${ch("f","hard","Noch unsichere")}</div>
+  ${su.kind==="free"?`<div class="lab">Richtung</div><div class="chips w">${ch("rev",false,"Frage zuerst")}${ch("rev",true,"Antwort zuerst")}</div>`:""}
   <div class="lab">Anzahl</div><div class="chips w">${[10,20,30,50].map(x=>ch("n",x,String(x))).join("")}${ch("n",9999,"Alle")}</div>
   ${su.kind==="exam"?`<div class="lab">Zeit</div><div class="chips w">${[10,20,30,60].map(x=>ch("min",x,x+" Minuten")).join("")}</div>`:""}
   <button class="btn p" style="margin-top:1.4rem" data-a="suGo" ${n?"":"disabled"}>${n?`Mit ${pl(Math.min(n,su.n),"Karte","Karten")} starten`:"Keine passenden Karten"}</button>`);
@@ -351,7 +367,12 @@ tab:d=>tab(d.v),back:()=>goBack(),go:d=>go(d.v,{id:d.id,k:d.k}),close:()=>closeS
 ok(){const f=okFn;closeSheet();if(f)f()},toastUndo(){$("#toast").hidden=true;const f=undoFn;undoFn=null;if(f)f()},
 topic(d){view().t=d.t;render()},
 fav(d){const c=card(d.id);if(c.fav)delete c.fav;else c.fav=1;save();render()},
-favS(){A.fav({id:sess.q[0]})},
+allGo(){const n=runLeft();if(!S.cards.length)return toast("Du hast noch keine Karten.");if(!n)return A.allNew();
+  sheet(sh("Alle Fragen lernen")+`<p>Von der letzten Runde sind noch ${pl(n,"Frage","Fragen")} offen.</p><div class="btns"><button class="btn" data-a="allNew">Neu beginnen</button><button class="btn p" data-a="allOn">Weiterlernen</button></div>`)},
+allNew(){closeSheet();S.run=shuffle(S.cards.map(c=>c.id));save();startLearn(S.run.slice(),true,false,true)},
+allOn(){closeSheet();S.run=S.run.filter(card);startLearn(S.run.slice(),true,false,true)},
+favGo(){const L=favs();if(L.length)startLearn(shuffle(L.map(c=>c.id)),true,false);else toast("Noch keine Favoriten. Tippe bei einer Karte auf den Stern.")},
+favQuiz(){setup("quiz");su.f="fav";drawSetup()},
 cardNew:d=>cardSheet(null,d.id),cardEdit:d=>cardSheet(d.id),
 edCat(d){ed.cat=d.id;dirty=true;document.querySelectorAll("#ecats .chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id));$("#etops").innerHTML=topicChips(d.id)},
 edTopic(d){$("#et").value=d.t;dirty=true},
@@ -377,8 +398,9 @@ rate(d){const r=+d.r,s=sess,id=s.q.shift(),c=card(id),neu=!c.s;
   s.hist.push({id,s:c.s?{...c.s}:null,bad:new Set(s.bad),q:[id,...s.q],done:s.done,n:s.n,good:s.good,day:today(),neu:neu&&!s.free,ok:r>0});
   if(!s.free){c.s=plan(c,r);if(neu)logT().neu++}
   s.n++;if(r>0){s.good++;s.done++}else{s.bad.add(id);s.q.splice(Math.min(4,s.q.length),0,id)}
+  if(s.all)S.run=s.q.slice();
   s.open=false;count(r>0);render();scrollTo(0,0)},
-undo(){const s=sess,h=s.hist.pop();if(!h)return;const c=card(h.id),l=S.log[h.day];if(!s.free){if(h.s)c.s=h.s;else delete c.s}l.n--;if(h.ok)l.ok--;if(h.neu)l.neu--;Object.assign(s,{q:h.q.filter(card),bad:h.bad,done:h.done,n:h.n,good:h.good,open:true});save();render()},
+undo(){const s=sess,h=s.hist.pop();if(!h)return;const c=card(h.id),l=S.log[h.day];if(!s.free){if(h.s)c.s=h.s;else delete c.s}l.n--;if(h.ok)l.ok--;if(h.neu)l.neu--;Object.assign(s,{q:h.q.filter(card),bad:h.bad,done:h.done,n:h.n,good:h.good,open:true});if(s.all)S.run=s.q.slice();save();render()},
 badAgain(){startLearn(shuffle([...sess.bad].filter(card)),true,sess.rev)},
 badQuiz(){const L=sess.qs.filter(q=>q.pick!==q.ok).map(q=>q.c.id).filter(card);NAV.pop();if(L.length)startLearn(shuffle(L),true,false);else render()},
 pick(d){const q=sess.qs[sess.i];if(!sess.exam&&q.pick!=null)return;q.pick=+d.j;if(!sess.exam)count(q.pick===q.ok);render()},
@@ -403,14 +425,14 @@ set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
 rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
 backup(){saveFile("JustCare_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
 restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine JustCare-Sicherung.");return}
-  const n=clean(d.daten);ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
+  const n=clean(d.daten);ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;addNew();IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
 update(){toast("Suche nach Updates …");NAT.checkUpdate()},
 import(){ed={cat:view().v==="cat"?view().id:S.cats[0].id};sheet(sh("Karten einlesen")+`<p class="dim">Schreib pro Zeile eine Karte. Trenne Frage und Antwort mit einem Semikolon. Zwei Spalten aus Excel kannst du direkt einfügen.</p><label for="it">Karten</label><textarea id="it" style="min-height:26vh" placeholder="Dyspnoe; Atemnot\nHämaturie; Blut im Urin"></textarea><div class="lab">In welche Kategorie?</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===ed.cat?"on":""}" data-a="impCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div><button class="btn p" style="margin-top:1rem" data-a="impGo">Einlesen</button><button class="btn" style="margin-top:.6rem" data-a="impFile">Kartendatei öffnen</button>`)},
 impCat(d){ed.cat=d.id;document.querySelectorAll("#ecats .chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id))},
 impGo(){let bad=0;const L=[];val("#it").split(/\r?\n/).forEach(z=>{if(!z.trim())return;const i=z.includes("\t")?z.indexOf("\t"):z.indexOf(";"),q=z.slice(0,i).trim(),a=z.slice(i+1).trim();if(i<1||!q||!a)bad++;else L.push({id:uid(),cat:ed.cat,topic:"",q,a,n:"",w:[]})});if(!L.length){toast("Keine Zeile mit Frage; Antwort gefunden.");return}S.cards.push(...L);save(true);closeSheet();render();toast(pl(L.length,"Karte","Karten")+" eingelesen"+(bad?", "+pl(bad,"Zeile","Zeilen")+" übersprungen":""))},
 impFile(){chooseFile(".json,application/json",f=>readJson(f,d=>d.typ==="pflegelern-karten"?importDeck(d):toast("Das ist keine Kartendatei. Sicherungen spielst du in den Einstellungen ein.")))},
-delDemo(){ask("Beispielkarten löschen?","Alle mitgelieferten Karten und ihr Lernstand werden gelöscht, auch von dir bearbeitete. Deine eigenen Karten und alle Kategorien bleiben.","Löschen",()=>{S.cards.filter(c=>c.demo).forEach(c=>delete IMG[c.id]);S.cards=S.cards.filter(c=>!c.demo);writeStore("bilder",IMG);save(true);render()})},
-addDemo(){const f=fresh();f.cats.forEach(c=>{if(!S.cats.some(x=>x.id===c.id))S.cats.push(c)});S.cards.push(...f.cards);save(true);render();toast("Beispielkarten sind wieder da")},
+delDemo(){ask("Mitgelieferte Karten löschen?","Alle mitgelieferten Karten und ihr Lernstand werden gelöscht, auch von dir bearbeitete. Deine eigenen Karten und alle Kategorien bleiben.","Löschen",()=>{S.cards.filter(c=>c.demo).forEach(c=>delete IMG[c.id]);S.cards=S.cards.filter(c=>!c.demo);writeStore("bilder",IMG);save(true);render()})},
+addDemo(){const n=addNew(true);save(true);render();toast(pl(n,"Karte","Karten")+" ergänzt")},
 reset(){ask("Wirklich alles löschen?","Karten, Notizen, Termine, Stunden und Lernfortschritt werden gelöscht. Das kann nicht rückgängig gemacht werden. Speichere vorher am besten eine Sicherung.","Alles löschen",()=>{S=fresh();IMG={};sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home")})}
 };
 function goBack(){if(!$("#ov").hidden){tryClose();return true}if(view().v==="quiz"&&sess&&sess.exam&&!sess.end){A.quizQuit();return true}return back()}
@@ -426,5 +448,5 @@ document.addEventListener("input",e=>{const v=e.target.value;if(e.target.closest
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.c==="num"){const k=t.dataset.k,n=Math.round(+t.value);S.set[k]=Math.min(500,Math.max(k==="goal"?1:0,t.value===""||!Number.isFinite(n)?SET0[k]:n));t.value=S.set[k];save()}else if(t.dataset.c==="time"&&/^\d\d:\d\d$/.test(t.value)){S.set.remTime=t.value;save();if(S.set.remOn)setRem()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ca"){e.preventDefault();A.calcCheck()}else if(e.key==="Escape")goBack()});
 load();applySet();render();
-if(S.ver!==VERSION){S.ver=VERSION;save(true);toast("JustCare ist jetzt auf Version "+VERSION)}
+if(S.ver!==VERSION||S.packN<START_CARDS.length){const n=addNew();S.ver=VERSION;save(true);render();toast("JustCare "+VERSION+(n?": "+pl(n,"neue Frage ist","neue Fragen sind")+" dabei":" ist da"))}
 if(NAT&&NAT.ready)NAT.ready();
