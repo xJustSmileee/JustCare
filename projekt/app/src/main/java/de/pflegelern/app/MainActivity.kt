@@ -280,6 +280,21 @@ class MainActivity : Activity() {
             }
         }
 
+        /** Öffnet YouTube (App oder Browser) mit einer Suche. */
+        @JavascriptInterface
+        fun video(suche: String) {
+            if (suche.isBlank() || suche.length > 120) return
+            val u = Uri.parse("https://www.youtube.com/results").buildUpon()
+                .appendQueryParameter("search_query", suche).build()
+            runOnUiThread {
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, u))
+                } catch (e: Exception) {
+                    // Keine App zum Öffnen vorhanden
+                }
+            }
+        }
+
         @Suppress("DEPRECATION")
         @JavascriptInterface
         fun theme(dark: Boolean) {

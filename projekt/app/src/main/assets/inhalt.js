@@ -301,6 +301,24 @@ const WISSEN=[
 ["Expertenstandards des DNQP",[["Haut und Wunden","Dekubitusprophylaxe, Menschen mit chronischen Wunden, Hautintegrität"],["Bewegung","Sturzprophylaxe, Erhaltung und Förderung der Mobilität"],["Ernährung und Mund","Ernährungsmanagement, Mundgesundheit"],["Weitere","Schmerzmanagement, Kontinenzförderung, Entlassungsmanagement, Beziehungsgestaltung bei Demenz, physiologische Geburt"]]],
 ["Abkürzungen",[["RR","Blutdruck (nach Riva-Rocci)"],["HF / AF","Herzfrequenz / Atemfrequenz"],["BZ","Blutzucker"],["AZ / EZ","Allgemeinzustand / Ernährungszustand"],["p.o.","über den Mund"],["s.c. / i.m. / i.v.","unter die Haut / in den Muskel / in die Vene"],["DK","Dauerkatheter"],["PEG","Ernährungssonde durch die Bauchdecke"],["VW","Verbandwechsel"],["Z. n.","Zustand nach"],["V. a.","Verdacht auf"],["BtM","Betäubungsmittel"]]]
 ];
+// Videos zu Wissen und Skalen: Titel -> [Knopftext, YouTube-Suche]
+const VIDEOS={
+"PESR – Pflegediagnose formulieren":[["PESR-Schema erklärt","PESR Schema Pflegediagnose"]],
+"SMART – Pflegeziele formulieren":[["SMART-Ziele in der Pflege","SMART Pflegeziele formulieren"]],
+"Vitalwerte Erwachsene":[["Vitalzeichen messen","Vitalzeichen messen Pflege Ausbildung"],["Blutdruck messen","Blutdruck messen Pflege Anleitung"]],
+"Vitalwerte Kinder (ungefähr)":[["Vitalzeichen bei Kindern","Vitalzeichen Kinder Normwerte Pflege"]],
+"Wiederbelebung bei Erwachsenen":[["Herzdruckmassage","Herz-Lungen-Wiederbelebung Erwachsene Anleitung"],["AED benutzen","AED Defibrillator Anwendung Erste Hilfe"]],
+"ABCDE-Schema":[["ABCDE-Schema erklärt","ABCDE Schema Notfall Pflege"]],
+"Übergabe mit SBAR":[["SBAR-Übergabe","SBAR Übergabe Pflege Beispiel"]],
+"Dekubitus-Kategorien":[["Dekubitus-Kategorien","Dekubitus Kategorien Pflege"],["Fingertest","Fingertest Dekubitus Pflege"]],
+"Prophylaxen im Überblick":[["Prophylaxen erklärt","Prophylaxen Pflege Überblick Ausbildung"]],
+"Medikamente: 6-R-Regel":[["6-R-Regel","6 R Regel Medikamente Pflege"]],
+"Rechenformeln":[["Medikamente berechnen","Medikamente berechnen Pflege Dreisatz"],["Tropfgeschwindigkeit","Tropfgeschwindigkeit Infusion berechnen Pflege"]],
+"Expertenstandards des DNQP":[["Expertenstandards erklärt","Expertenstandards DNQP Pflege erklärt"]],
+"Glasgow Coma Scale":[["GCS erklärt","Glasgow Coma Scale erklärt Pflege"]],
+"Braden-Skala":[["Braden-Skala erklärt","Braden Skala Dekubitusrisiko Pflege"]]
+};
+
 // Sprüche unter der Begrüßung
 const SPRUECHE=[
 "Ich bin nicht zu spät. Ich bin die Verstärkung.",

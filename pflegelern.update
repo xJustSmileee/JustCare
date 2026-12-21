@@ -1,12 +1,12 @@
-Etx7hO4KHKP+s9xVAYaerKNAwiBVvbxmhEMR+aZG4nmrUGjWbDqxAl3eYTBPYuICX/PF1gizsmN/ILwibmfqqKbcQvmK/+kT34cBqUM1y4Ot1u1hN7ZOT4Nl6o5vuu+HULRoujBKjj+CaqwXfiDv/3Ok7Iap2NrTmUHVSEcxjq2OHjxh+R/npmX8xvLGqVT7DIDVJS/E4iwNA1m0pRH+3WKOaMBY6HBfXkrq7cPrjpbTBf6IwmNnGbsGDdLBpR3nO1pQTxT87oj4PTu1mawEYg83tNO+yGD3DSGHpTHqOmv2E8sfMErpCOBrIOZVDJbOjX3f/SsR2/lqP8CsM766IC2Z1KrZv3SzpUIXfbHEmFy2KDA/6QIENVoB3gBzn/ukQIuAFRx6y0CbUSW+y1+bcaaXzSYyjsyxDF9912kHwrlqyHp+noPnnfE3hkQ8zUjEMfCqWB/LRHeXfPjT5d0ItfIM3ltWLPdzDBFxRdYmIyYyf4lbAdEhstufjuloj+uWOZa+MEF/LuTykOGbe1SFAGnSaGftYsWV/glT08UuUtWd5QtZnHgZDOAHrWHZ/Y4nWBf5eyLphHwLj1ioSWXZdE3QI5gBowK+8dh1b/lBebLqKunZisJ7KBMih5op7esoNPsww0pw0aBX2y6qTU/Oq6yKRm/hb0h9ykKJaWZizNw=
+fPJJFn4jllSN1vP9M+HXQCPkPb2ZtqOll2u36YI0f497TQzmD6d3FjTeW1cNTmJ0B6qnYolTMlBP5HRiSS8eGAZsnXQE8kXy9P3VjOQ10UaDJ9IijEWMFwGYmVsSSFs1p15Ke+CB/vryJC5ftUVZFoKnIMZcEf/SQjsvKdU9iJ2S52nJvih6MVcbefHGQ6VXtuT/he6ax0cV+c7iKYVE4ObA6CQfiLiBjrpJfM51q0/IQfHTKV2otgxHuBfTGrbEccCG7HHXj5Ar1MoCYGV9xuC6dXhF/CY0d/YpuhhoEgMpyEXAW/LZUu+i6ODVx3xWnQiFXUxu5ulsw2U9vW2hn4sgywvN8+FQhI82VJYQptlKBazyp1oVm5bZ1+iif/REt47wQ3EmBYs7RztGeU2EYbwmXcld4toGfALbR63+6siFsMuF5ccy+RD1cFXQd1gK62swZ4Q4/IYgifzcHVzGSmOompBMi516N3F5naB/WWU050rbbKfCYjTVqBSaYAV5ALpp6blww7miQDiG6nNPhKCnspfRR9GLV+EEkowB2b34raulxrudHTcbF4bDGDN8rmrzaC3XEn0CcF9rgwonhrwdLD0NWEnVLIohlfznVkxMHWr6gfDL9w1NiO5ksoP5YO4W8Ygjzd5lor3b1yfCoCaht/XPCrAikXpnGIcZWGA=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.7">
+<meta name="app-version" content="1.8">
 <meta name="app-native" content="1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-VZ4m6KPgVOfi3+CHMmvm9YYGQxXaqYC78FeWAQuLA0E=' 'sha256-EjewZ+OoaRquhAhrflDSYLkf7q8503qQUDLzJwEKhMk=' 'sha256-giIp0vHsbhucvMb7jjDMEQRQjelCmW4e7UBftuRLokM=';img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-mPqGoxUmofd0kaWPHwdTF/Fp1vej7NpFHHkA7VRfmvw=' 'sha256-EjewZ+OoaRquhAhrflDSYLkf7q8503qQUDLzJwEKhMk=' 'sha256-dGazU0J9w475htF34bk8pIXd8cYWh02r/TA3vHJoz14=';img-src data: blob:">
 <title>JustCare</title>
 <style>
 :root{--bg:#eef1f6;--sheet:#fff;--ink:#19243a;--dim:#5b677d;--line:#d6dce7;--rule:#e4eaf4;--main:#2b4acb;--on:#fff;--soft:#e0e6fb;--ok:#17734a;--okb:#dcf1e5;--bad:#b3283b;--badb:#fbe2e5;--warn:#8a5700;--warnb:#fbecd0;--shadow:0 1px 2px #19243a14,0 6px 18px #19243a12}
@@ -92,6 +92,8 @@ details{background:var(--sheet);border-radius:12px;box-shadow:var(--shadow);marg
 .sw{width:52px;height:30px;border-radius:16px;background:var(--line);position:relative;flex:none}.sw:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}.sw.on{background:var(--main)}.sw.on:after{left:25px}
 .colors{display:flex;flex-wrap:wrap;gap:.7rem}.colors button{width:46px;height:46px;border-radius:12px;background:var(--c)}.colors .on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--dim)}.empty .btn{margin-top:1rem}
+.vids{margin-top:.8rem;display:grid;gap:.5rem}.vids .lab{margin:0}
+.vids .btn{justify-content:flex-start}
 .spruch{display:flex;align-items:center;gap:.7rem;background:var(--sheet);border-radius:4px 16px 16px 16px;box-shadow:var(--shadow);padding:.6rem .6rem .6rem 1rem;margin-bottom:1rem}
 .spruch p{flex:1;margin:0;font-style:italic}
 .spruch button{flex:none;width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--main);display:grid;place-items:center}
@@ -427,6 +429,24 @@ const WISSEN=[
 ["Expertenstandards des DNQP",[["Haut und Wunden","Dekubitusprophylaxe, Menschen mit chronischen Wunden, Hautintegrität"],["Bewegung","Sturzprophylaxe, Erhaltung und Förderung der Mobilität"],["Ernährung und Mund","Ernährungsmanagement, Mundgesundheit"],["Weitere","Schmerzmanagement, Kontinenzförderung, Entlassungsmanagement, Beziehungsgestaltung bei Demenz, physiologische Geburt"]]],
 ["Abkürzungen",[["RR","Blutdruck (nach Riva-Rocci)"],["HF / AF","Herzfrequenz / Atemfrequenz"],["BZ","Blutzucker"],["AZ / EZ","Allgemeinzustand / Ernährungszustand"],["p.o.","über den Mund"],["s.c. / i.m. / i.v.","unter die Haut / in den Muskel / in die Vene"],["DK","Dauerkatheter"],["PEG","Ernährungssonde durch die Bauchdecke"],["VW","Verbandwechsel"],["Z. n.","Zustand nach"],["V. a.","Verdacht auf"],["BtM","Betäubungsmittel"]]]
 ];
+// Videos zu Wissen und Skalen: Titel -> [Knopftext, YouTube-Suche]
+const VIDEOS={
+"PESR – Pflegediagnose formulieren":[["PESR-Schema erklärt","PESR Schema Pflegediagnose"]],
+"SMART – Pflegeziele formulieren":[["SMART-Ziele in der Pflege","SMART Pflegeziele formulieren"]],
+"Vitalwerte Erwachsene":[["Vitalzeichen messen","Vitalzeichen messen Pflege Ausbildung"],["Blutdruck messen","Blutdruck messen Pflege Anleitung"]],
+"Vitalwerte Kinder (ungefähr)":[["Vitalzeichen bei Kindern","Vitalzeichen Kinder Normwerte Pflege"]],
+"Wiederbelebung bei Erwachsenen":[["Herzdruckmassage","Herz-Lungen-Wiederbelebung Erwachsene Anleitung"],["AED benutzen","AED Defibrillator Anwendung Erste Hilfe"]],
+"ABCDE-Schema":[["ABCDE-Schema erklärt","ABCDE Schema Notfall Pflege"]],
+"Übergabe mit SBAR":[["SBAR-Übergabe","SBAR Übergabe Pflege Beispiel"]],
+"Dekubitus-Kategorien":[["Dekubitus-Kategorien","Dekubitus Kategorien Pflege"],["Fingertest","Fingertest Dekubitus Pflege"]],
+"Prophylaxen im Überblick":[["Prophylaxen erklärt","Prophylaxen Pflege Überblick Ausbildung"]],
+"Medikamente: 6-R-Regel":[["6-R-Regel","6 R Regel Medikamente Pflege"]],
+"Rechenformeln":[["Medikamente berechnen","Medikamente berechnen Pflege Dreisatz"],["Tropfgeschwindigkeit","Tropfgeschwindigkeit Infusion berechnen Pflege"]],
+"Expertenstandards des DNQP":[["Expertenstandards erklärt","Expertenstandards DNQP Pflege erklärt"]],
+"Glasgow Coma Scale":[["GCS erklärt","Glasgow Coma Scale erklärt Pflege"]],
+"Braden-Skala":[["Braden-Skala erklärt","Braden Skala Dekubitusrisiko Pflege"]]
+};
+
 // Sprüche unter der Begrüßung
 const SPRUECHE=[
 "Ich bin nicht zu spät. Ich bin die Verstärkung.",
@@ -527,7 +547,7 @@ const pl=(n,a,b)=>de(n)+" "+(n===1?a:b);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const COLORS=["#b3364b","#a85311","#7a6410","#1f7a53","#1a7288","#2b4acb","#6a45b0","#8a3a86","#4d5b75","#a3221f"];
-const P={dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path stroke-width="2.8" d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',cards:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8V5h12v3M3 12h18"/>',train:'<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>',book:'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',star:'<path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M9 5l7 7-7 7"/>',undo:'<path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>',quiz:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6h8M12 13h8M12 19h8"/>',exam:'<path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/>',scale:'<path d="M4 18a8 8 0 1116 0M12 18l4-6"/>'};
+const P={video:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="4"/><path stroke-width="2.8" d="M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',cards:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8V5h12v3M3 12h18"/>',train:'<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>',book:'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',star:'<path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M9 5l7 7-7 7"/>',undo:'<path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>',quiz:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6h8M12 13h8M12 19h8"/>',exam:'<path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/>',scale:'<path d="M4 18a8 8 0 1116 0M12 18l4-6"/>'};
 const I=(n,f)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(f?' class="f"':"")+">"+P[n]+"</svg>";
 
 /* ---------- Designs ---------- */
@@ -698,7 +718,7 @@ scale(n){
   const k=SKALEN[n.k];n.p=n.p||[];const done=k.f.every((_,i)=>n.p[i]),sum=n.p.reduce((a,b)=>a+(b||0),0),r=done&&k.r(sum);
   return head(k.name)+`<p class="dim">${esc(k.info)}</p>`+k.f.map((f,i)=>`<h2>${esc(f[0])}</h2><div class="chips w">${f[1].map((t,j)=>`<button class="chip ${n.p[i]===j+1?"on":""}" data-a="scalePick" data-i2="${i}" data-j="${j+1}" aria-pressed="${n.p[i]===j+1}">${j+1} · ${esc(t)}</button>`).join("")}</div>`).join("")+
   (done?`<div class="msg ${r[0]}"><span class="big num">${sum}</span> <span class="b">Punkte</span><p>${esc(r[1])}</p></div>`:`<p class="dim" style="margin-top:1rem">Wähle in jedem Bereich eine Antwort (${n.p.filter(Boolean).length} von ${k.f.length}).</p>`)+
-  '<p class="dim sm" style="margin-top:.8rem">Eine Skala ergänzt die fachliche Einschätzung, sie ersetzt sie nicht.</p>';
+  vids(k.name)+'<p class="dim sm" style="margin-top:.8rem">Eine Skala ergänzt die fachliche Einschätzung, sie ersetzt sie nicht.</p>';
 },
 bmi(){return head("BMI-Rechner")+`<label class="lab" for="kg" style="margin-top:0">Gewicht in kg</label><input id="kg" inputmode="decimal" data-i="bmi"><label class="lab" for="cm">Größe in cm</label><input id="cm" inputmode="decimal" data-i="bmi"><div id="bmi"></div>`},
 more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
@@ -769,8 +789,10 @@ calc(n){
 const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip">${esc(c.q)}</span><span class="dim sm clip">${esc(c.a)}</span></span></button>${starBtn(c,"fav")}</div>`;
 const hit=(c,s)=>!s||(c.q+" "+c.a+" "+c.n+" "+c.topic).toLowerCase().includes(s.toLowerCase());
 function cardList(n){const L=S.cards.filter(c=>c.cat===n.id&&(!n.t||(n.t==="*fav"?c.fav:c.topic===n.t))&&hit(c,n.s));return L.length?`<div class="list">${L.map(cardRow).join("")}</div>`:'<p class="empty">Keine passende Karte gefunden.</p>'}
+// Videoknöpfe: öffnen YouTube mit einer passenden Suche
+const vids=t=>VIDEOS[t]?`<div class="vids"><div class="lab">Videos dazu</div>${VIDEOS[t].map(v=>`<button class="btn" data-a="video" data-k="${esc(v[1])}">${I("video")}${esc(v[0])}</button>`).join("")}</div>`:"";
 function knowList(s){const q=s.toLowerCase(),L=WISSEN.map(w=>[w[0],!q||w[0].toLowerCase().includes(q)?w[1]:w[1].filter(r=>r.join(" ").toLowerCase().includes(q))]).filter(w=>w[1].length);
-  return L.length?L.map(w=>`<details ${q?"open":""}><summary>${esc(w[0])}</summary><div><table>${w[1].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div></details>`).join(""):'<p class="empty">Dazu gibt es keinen Eintrag.</p>'}
+  return L.length?L.map(w=>`<details ${q?"open":""}><summary>${esc(w[0])}</summary><div><table>${w[1].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>${vids(w[0])}</div></details>`).join(""):'<p class="empty">Dazu gibt es keinen Eintrag.</p>'}
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+pad(s%60)};
 function quizEnd(s){
   const ok=s.qs.filter(q=>q.pick===q.ok).length,p=Math.round(ok/s.qs.length*100),bad=s.qs.filter(q=>q.pick!==q.ok);
@@ -948,6 +970,8 @@ hourDel(){delWith("hours",ed.id,"Eintrag")},
 noteEdit(d){const n=S.notes.find(x=>x.id===d.id)||{title:"",text:""};ed={id:d.id};sheet(sh(d.id?"Notiz":"Neue Notiz")+`<label for="nt">Titel</label><input id="nt" value="${esc(n.title)}" maxlength="200"><label for="nx">Text</label><textarea id="nx" style="min-height:40vh">${esc(n.text)}</textarea><div class="btns">${d.id?'<button class="btn d" data-a="noteDel">Löschen</button>':""}<button class="btn p" data-a="noteSave">Speichern</button></div>`)},
 noteSave(){const t=val("#nt"),x=val("#nx");if(!t&&!x){closeSheet();return}const n=S.notes.find(y=>y.id===ed.id),o={title:t,text:x,t:Date.now()};if(n)Object.assign(n,o);else S.notes.push({id:uid(),...o});save(true);closeSheet();render()},
 noteDel(){delWith("notes",ed.id,"Notiz")},
+video(d){const u="https://www.youtube.com/results?search_query="+encodeURIComponent(d.k);
+  if(NAT&&NAT.video)NAT.video(d.k);else if(!NAT)window.open(u,"_blank","noopener");else toast("Für Videos bitte einmal die neue JustCare-APK installieren.")},
 design(d){S.set.design=d.k;save(true);applySet();render()},
 set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
 rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
