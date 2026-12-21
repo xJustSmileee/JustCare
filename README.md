@@ -1,0 +1,15 @@
+# PflegeLern
+
+Offline-Lern-App für die Pflegeausbildung: Karteikarten, Lernplan, Quiz, Prüfungen, Medikamentenrechnen und Nachschlagewerk.
+
+- `pflegelern.update`: unterschriebene Oberfläche, die sich die Android-App selbst holt
+- `projekt/`: Quellcode der Android-App
+
+Alle Eingaben bleiben auf dem Gerät. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.
+
+## Neue Version veröffentlichen
+
+1. Änderungen in `projekt/app/src/main/assets/` machen.
+2. `UPDATE-VEROEFFENTLICHEN.bat` starten. Die Versionsnummer steigt dabei automatisch. Der Signaturschlüssel liegt nicht in diesem Ordner.
+
+Bei Änderungen am Kotlin-Teil `app-native` in `index.html` und `NATIV` in `Update.kt` erhöhen. Dann ist auch eine neue APK nötig (`APK-BAUEN.bat`).

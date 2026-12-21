@@ -1,0 +1,627 @@
+qcLUibL1u5Re+ByCfovzPKetiwdiENwIYIhwEehOA20HpnBVLtE1GvFsnY9fmCNwz0lD2CGBdrB5mH+j2l2mBjZA+4AZUNx9WgPMBsKkJya88aZQDxwG47T93eQC89QyR0hlP8fRwOOe0wMBoHY6VcakapVghun4zm+FQ2RTchRPORNpTNhRk9q6q5ZHExQLXh9pPt54zTlIjB+VkyV4xzloLwoCB3/nIpQDbCTX8wi6uaxeCXHUxE+qsrXfN711PKERuZUiZ9pzvQ/s31y5+GhMVn+aWWnya4VaZNGm3k3bQZ04StcaGU1gUidG2uKdTIWkGVt9jNYWZTUoGLq8iB9gJBU86Ywp4fDrebJMmrStc1I1fZpKmYeuHFoE53EINm1apQi1EG5eZblTj9X/uhAnOqa6h5s/AinnXJB9ahYdrl0FZLhXsBxFRcQ78f2GKDr7pIr/+7g5EP9OuIJajFyBDNEOyCY858v0tnXiYawf/t0pxEko1Fa8eNRqNekHqnO0M5whVsttkIxXbZB2om6JdqzjH4Xm4UkuZh+3nYiS8g+0ksajrYoMk6CEt2sYqOWJtNIQZy01Dn9qgJ/h6O4mAcKFF07wFNFcTxCZ6jPoaNWJEWUfbL4cMiDRlOvc7+LBO7Y6EFkswx7ASRcUiuM88Db6L64NtfLblp1bIuo=
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="app-version" content="1.1">
+<meta name="app-native" content="1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-pDuLocEhTol3x6/QjWm5QzffBbnIXfUQkqQ4doyRf+0=' 'sha256-xnQaASxudJkI9oCeKAiFR1sKGZa8o0UW03d2qqdWEl8=';img-src data: blob:">
+<title>PflegeLern</title>
+<style>
+:root{--bg:#eef1f6;--sheet:#fff;--ink:#19243a;--dim:#5b677d;--line:#d6dce7;--rule:#e4eaf4;--main:#2b4acb;--on:#fff;--soft:#e0e6fb;--ok:#17734a;--okb:#dcf1e5;--bad:#b3283b;--badb:#fbe2e5;--warn:#8a5700;--warnb:#fbecd0;--shadow:0 1px 2px #19243a14,0 6px 18px #19243a12}
+:root.dark{--bg:#111724;--sheet:#1b2333;--ink:#e8ecf5;--dim:#a0abc0;--line:#313c52;--rule:#263044;--main:#93a8ff;--on:#101828;--soft:#28345a;--ok:#74d3a2;--okb:#173a2b;--bad:#ff98a4;--badb:#4a2029;--warn:#f0bd68;--warnb:#443213;--shadow:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 system-ui,Roboto,"Segoe UI",sans-serif;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere}
+body.lock{overflow:hidden}
+input,textarea,select{user-select:text;-webkit-user-select:text;font:inherit;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:10px;padding:.7rem .8rem;width:100%;min-height:48px}
+textarea{min-height:84px;resize:vertical;display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.6rem;line-height:1.2;letter-spacing:-.02em;font-weight:750}
+h2{font-size:1.08rem;font-weight:700;margin:1.7rem 0 .65rem}
+#app{max-width:620px;margin:auto;padding:1.1rem 1rem 6.5rem}
+#app.fab-room{padding-bottom:10rem}
+#app.full{padding-bottom:1.5rem}
+.dim{color:var(--dim)}.sm{font-size:.88rem}.b{font-weight:700}.num{font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;gap:.7rem}.grow{flex:1;min-width:0}.pre{white-space:pre-wrap}
+.head{display:flex;align-items:center;gap:.4rem;margin-bottom:1rem;min-height:48px}
+.ic{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;flex:none}
+.ic:active,.item:active{background:var(--soft)}
+.head .ic:first-child{margin-left:-.7rem}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.f{fill:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:50px;padding:.6rem 1.1rem;border-radius:12px;font-weight:650;background:var(--soft);color:var(--main);width:100%;text-align:center}
+:root.dark .btn{color:var(--ink)}
+.btn.p,:root.dark .btn.p{background:var(--main);color:var(--on)}.btn.d,:root.dark .btn.d{background:var(--badb);color:var(--bad)}
+.btn:active{filter:brightness(.93)}.btn[disabled]{opacity:.45}
+.btns{display:flex;gap:.6rem;margin-top:1rem}
+.box{background:var(--sheet);border-radius:14px;box-shadow:var(--shadow);padding:1rem}
+.list{background:var(--sheet);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.item{display:flex;align-items:center;gap:.8rem;width:100%;min-height:58px;padding:.7rem 1rem;border-bottom:1px solid var(--rule)}
+.item:last-child{border:0}
+.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card{background:var(--sheet);border-radius:8px;box-shadow:var(--shadow);width:100%;display:block;overflow:hidden}
+.card .top{border-bottom:2px solid var(--c);padding:.65rem 1rem;display:flex;gap:.6rem;align-items:center;font-size:.88rem;color:var(--dim)}
+.card .in{padding:1.2rem 1.1rem;min-height:9rem;display:block}
+.card .q{font-size:1.25rem;font-weight:650;line-height:1.38}
+.card .a{border-top:1.5px dashed var(--line);margin-top:1.1rem;padding-top:1.1rem;font-size:1.1rem}
+.card .n{margin-top:.8rem;color:var(--dim);font-size:.95rem}
+.card.study{min-height:52vh;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.card img,.prev{max-width:100%;border-radius:8px;margin-top:.9rem;display:block;max-height:46vh}
+.reg{display:block;width:100%;margin-top:.9rem;position:relative;padding-top:1.9rem}
+.reg .tab{position:absolute;top:0;left:0;max-width:85%;background:var(--c);color:#fff;font-weight:650;padding:.25rem .95rem .5rem;border-radius:9px 9px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reg .bd{background:var(--sheet);border-radius:0 10px 10px 10px;border-top:3px solid var(--c);box-shadow:var(--shadow);padding:.8rem 1rem;display:block;position:relative}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--rule);gap:2px;margin-top:.55rem}
+.bar i{display:block}
+.k0{background:var(--line)}.k1{background:#e0a030}.k2{background:#5b7be8}.k3{background:#2f9a68}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.85rem;color:var(--dim);margin-top:.7rem}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem 0 .6rem;scrollbar-width:none}.chips.w{flex-wrap:wrap;overflow:visible}
+.chip{white-space:nowrap;padding:.5rem .95rem;border-radius:22px;border:1.5px solid var(--line);background:var(--sheet);min-height:44px;font-weight:550;flex:none}
+.chips.w .chip{white-space:normal;flex:0 1 auto}
+.chip.on{background:var(--main);border-color:var(--main);color:var(--on)}
+.dot{width:14px;height:14px;border-radius:4px;background:var(--c);flex:none}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--sheet);border-top:1px solid var(--line);z-index:5}
+nav div{max-width:620px;margin:auto;display:flex}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.55rem 0 .6rem;font-size:.78rem;color:var(--dim);font-weight:600;min-height:60px}
+nav .on{color:var(--main)}
+.fab{position:fixed;right:max(1rem,calc(50vw - 294px));bottom:5.3rem;background:var(--main);color:var(--on);border-radius:16px;padding:0 1.2rem;height:56px;display:flex;align-items:center;gap:.5rem;font-weight:650;box-shadow:0 4px 16px #0004;z-index:4}
+.rate{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}
+.rate button{border-radius:12px;padding:.6rem .1rem;text-align:center;font-weight:700;min-height:62px;font-size:.95rem}
+.rate small{display:block;font-weight:500;font-size:.8rem}
+.r0{background:var(--badb);color:var(--bad)}.r1{background:var(--warnb);color:var(--warn)}.r2{background:var(--okb);color:var(--ok)}.r3{background:var(--soft);color:var(--main)}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:1rem}.prog i{display:block;height:100%;background:var(--main)}
+.opt{display:flex;gap:.7rem;align-items:center;width:100%;background:var(--sheet);border:2px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-top:.6rem;min-height:54px}
+.opt.sel{border-color:var(--main);background:var(--soft)}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--bad);background:var(--badb)}
+.msg{border-radius:12px;padding:.9rem 1rem;margin-top:1rem}.msg.ok{background:var(--okb)}.msg.no{background:var(--badb)}.msg.w{background:var(--warnb)}
+#ov{position:fixed;inset:0;background:#0b1020a0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+#ov[hidden],#toast[hidden]{display:none}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:1.2rem 1rem 1.4rem;overscroll-behavior:contain}
+.sheet label,.lab{display:block;font-weight:650;margin:1rem 0 .35rem;font-size:.95rem}
+#toast{position:fixed;left:1rem;right:1rem;bottom:5.4rem;max-width:560px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:.8rem 1rem;z-index:30;display:flex;gap:1rem;align-items:center}
+#toast button{font-weight:750;text-decoration:underline;min-height:32px}
+.chart{display:flex;gap:4px;align-items:flex-end;height:130px}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.72rem;color:var(--dim)}
+.chart i{display:block;width:100%;max-width:26px;background:var(--main);border-radius:4px 4px 0 0;min-height:2px}
+.big{font-size:2.6rem;font-weight:780;letter-spacing:-.03em;line-height:1.05}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.cols .box{padding:.8rem}.cols .b{font-size:1.35rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td{padding:.55rem .5rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}td:first-child{font-weight:600;width:42%}tr:last-child td{border:0}
+details{background:var(--sheet);border-radius:12px;box-shadow:var(--shadow);margin-top:.6rem;padding:0 1rem}summary{padding:.95rem 0;font-weight:650;cursor:pointer}details>div{padding-bottom:1rem}
+.sheet details{box-shadow:none;margin-top:1rem}
+.sw{width:52px;height:30px;border-radius:16px;background:var(--line);position:relative;flex:none}.sw:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}.sw.on{background:var(--main)}.sw.on:after{left:25px}
+.colors{display:flex;flex-wrap:wrap;gap:.7rem}.colors button{width:46px;height:46px;border-radius:12px;background:var(--c)}.colors .on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--dim)}.empty .btn{margin-top:1rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main><div id="navw"></div><div id="ov" hidden></div><div id="toast" role="status" hidden></div>
+<script>"use strict";
+// Kategorien: [id, Name, Farbe]
+const START_CATS=[["k1","Vitalzeichen","#b3364b"],["k2","Prophylaxen","#1f7a53"],["k3","Hygiene","#1a7288"],["k4","Anatomie & Physiologie","#6a45b0"],["k5","Krankheitslehre","#a85311"],["k6","Medikamente","#2b4acb"],["k7","Notfall","#a3221f"],["k8","Recht & Pflegeprozess","#4d5b75"],["k9","Fachbegriffe","#8a3a86"]];
+// Karten: [Kategorie, Thema, Frage, Antwort, Erklärung, falsch1, falsch2, falsch3]
+const START_CARDS=[
+["k1","Puls","Wie hoch ist der normale Ruhepuls bei Erwachsenen?","Etwa 60–80 Schläge pro Minute","Je nach Lehrbuch werden auch 60–100/min angegeben.","Etwa 30–50 Schläge pro Minute","Etwa 100–120 Schläge pro Minute","Etwa 120–140 Schläge pro Minute"],
+["k1","Puls","Was bedeutet Tachykardie?","Herzfrequenz über 100 Schläge pro Minute","Bezogen auf Erwachsene in Ruhe.","Herzfrequenz unter 60 Schläge pro Minute","Unregelmäßiger Herzschlag","Herzstillstand"],
+["k1","Puls","Was bedeutet Bradykardie?","Herzfrequenz unter 60 Schläge pro Minute","Bei gut trainierten Menschen kann das normal sein.","Herzfrequenz über 100 Schläge pro Minute","Verlangsamte Atmung","Zu niedriger Blutdruck"],
+["k1","Blutdruck","Ab welchem Praxiswert spricht man von Hypertonie?","Ab 140/90 mmHg","Der Wert muss bei wiederholten Messungen erhöht sein.","Ab 120/80 mmHg","Ab 110/70 mmHg","Erst ab 180/120 mmHg"],
+["k1","Blutdruck","Was passiert, wenn die Blutdruckmanschette zu schmal ist?","Es werden falsch hohe Werte gemessen","Eine zu breite Manschette führt zu falsch niedrigen Werten.","Es werden falsch niedrige Werte gemessen","Das Ergebnis ändert sich nicht","Nur der Puls wird falsch gemessen"],
+["k1","Atmung","Wie viele Atemzüge pro Minute sind bei Erwachsenen in Ruhe normal?","Etwa 12–20 Atemzüge pro Minute","Möglichst unbemerkt zählen, weil Menschen ihre Atmung sonst unbewusst verändern.","Etwa 4–8 Atemzüge pro Minute","Etwa 25–35 Atemzüge pro Minute","Etwa 40–50 Atemzüge pro Minute"],
+["k1","Atmung","Woran erkennt man die Cheyne-Stokes-Atmung?","An- und abschwellende Atemtiefe mit Atempausen","Kommt zum Beispiel bei schwerer Herzinsuffizienz oder in der Sterbephase vor.","Gleichmäßig tiefe Atmung ohne Pausen","Einzelne, schnappende Atemzüge","Sehr schnelle, flache Atmung"],
+["k1","Temperatur","Ab welcher Körpertemperatur spricht man meist von Fieber?","Ab über 38,0 °C","Darunter liegt der subfebrile Bereich. Grenzwerte unterscheiden sich leicht je nach Quelle.","Ab über 36,5 °C","Ab über 37,0 °C","Erst ab über 40,0 °C"],
+["k1","Sauerstoff","Welche Sauerstoffsättigung (SpO₂) ist bei gesunden Erwachsenen normal?","95–100 %","Bei COPD gilt oft ein niedrigerer, ärztlich festgelegter Zielbereich.","70–80 %","80–85 %","85–90 %"],
+["k2","Dekubitus","Was ist ein Dekubitus?","Schädigung von Haut und Gewebe durch Druck, auch mit Scherkräften","Entsteht meist über Knochenvorsprüngen.","Entzündung einer oberflächlichen Vene","Pilzinfektion in Hautfalten","Verkürzung von Muskeln und Sehnen"],
+["k2","Dekubitus","Welche Körperstellen sind in Rückenlage besonders dekubitusgefährdet?","Kreuzbein, Fersen, Hinterkopf, Schulterblätter, Ellenbogen","In 90°-Seitenlage ist vor allem der große Rollhügel gefährdet.","Knie, Zehen, Brustbein","Nur der große Rollhügel","Ohren, Wangen, Schambein"],
+["k2","Dekubitus","Woran erkennt man einen Dekubitus Kategorie 1?","Nicht wegdrückbare Rötung bei intakter Haut","Fingertest: Bleibt die Stelle beim Drücken rot, ist der Test positiv.","Blase oder offene, flache Wunde","Verlust aller Hautschichten","Sichtbarer Knochen"],
+["k2","Thrombose","Welche drei Faktoren gehören zur Virchow-Trias?","Gefäßwandschaden, verlangsamter Blutfluss, erhöhte Gerinnungsneigung","Sie beschreibt, wie eine Thrombose entsteht.","Rötung, Fieber, Schwellung","Bluthochdruck, Diabetes, Übergewicht","Husten, Atemnot, Brustschmerz"],
+["k2","Thrombose","Welche Maßnahme steht bei der Thromboseprophylaxe im Vordergrund?","Bewegung und frühe Mobilisation","Kompression und Medikamente erfolgen nach ärztlicher Anordnung.","Strenge Bettruhe","Trinkmenge begrenzen","Beine dauerhaft tief lagern"],
+["k2","Pneumonie","Nenne Ziele der Pneumonieprophylaxe.","Lungenbelüftung verbessern, Sekret lösen, Aspiration vermeiden","Zum Beispiel durch Mobilisation, Oberkörperhochlagerung, Atemübungen und Mundpflege.","Blutdruck senken und Gewicht reduzieren","Muskeln dehnen und Gelenke schonen","Haut trocken halten und Druck entlasten"],
+["k2","Sturz","Nenne umgebungsbezogene Sturzrisiken.","Schlechtes Licht, Stolperfallen, nasse Böden, fehlende Haltegriffe","Personenbezogen sind z. B. Schwindel, Sehstörungen und Gangunsicherheit.","Schwindel und Sehstörungen","Hohes Alter und Sturzangst","Parkinson und Demenz"],
+["k2","Kontraktur","Was ist eine Kontraktur?","Bleibende Bewegungseinschränkung eines Gelenks durch verkürzte Weichteile","Vorbeugung: Gelenke regelmäßig bewegen und physiologisch positionieren.","Vollständiger Muskelriss","Verschleiß des Gelenkknorpels","Vorübergehender Muskelkrampf"],
+["k2","Intertrigo","Wo entsteht eine Intertrigo typischerweise?","In Hautfalten, wo Haut auf Haut liegt","Wichtig: gut abtrocknen, Falten trocken halten, Haut regelmäßig ansehen.","An den Fersen","Auf der Kopfhaut","An der Mundschleimhaut"],
+["k3","Händehygiene","Nenne die 5 Momente der Händedesinfektion nach WHO.","Vor Patientenkontakt, vor aseptischen Tätigkeiten, nach Kontakt mit infektiösem Material, nach Patientenkontakt, nach Kontakt mit der direkten Umgebung","2× vor und 3× nach.","Nur vor und nach jeder Pause","Nur nach sichtbarer Verschmutzung","Beim Betreten und Verlassen des Gebäudes"],
+["k3","Händehygiene","Wie lange dauert die hygienische Händedesinfektion in der Regel?","30 Sekunden","Die Hände müssen die gesamte Einwirkzeit feucht bleiben. Herstellerangaben beachten.","5 Sekunden","10 Sekunden","5 Minuten"],
+["k3","Händehygiene","Ersetzen Einmalhandschuhe die Händedesinfektion?","Nein, nach dem Ausziehen werden die Hände desinfiziert","Handschuhe können kleine Löcher haben, und beim Ausziehen gelangen leicht Keime auf die Haut.","Ja, immer","Ja, wenn sie steril sind","Ja, bei Tätigkeiten unter 5 Minuten"],
+["k3","Infektion","Was ist eine nosokomiale Infektion?","Infektion im Zusammenhang mit einer medizinischen oder pflegerischen Maßnahme","Häufig sind z. B. Atemwegs-, Harnwegs- und Wundinfektionen.","Angeborene Infektion","Infektion durch verdorbene Lebensmittel","Infektion ohne Symptome"],
+["k3","Infektion","Was bedeutet MRSA?","Methicillin-resistenter Staphylococcus aureus","Ein Bakterium, das gegen viele Antibiotika unempfindlich ist.","Multiresistenter Streptokokken-Ausbruch","Meldepflichtige respiratorische Symptomatik","Methicillin-reaktive Salmonellen"],
+["k3","Begriffe","Unterschied zwischen Desinfektion und Sterilisation?","Desinfektion senkt die Keimzahl so weit, dass keine Infektion mehr ausgeht. Sterilisation tötet alle Keime einschließlich Sporen.","","Beides bedeutet dasselbe","Desinfektion tötet alle Sporen, Sterilisation nicht","Sterilisation ist nur an der Haut möglich"],
+["k3","Noroviren","Worauf kommt es bei der Händedesinfektion bei Noroviren an?","Das Mittel muss gegen Viren wirken (viruzid oder begrenzt viruzid PLUS)","Der Hygieneplan der Einrichtung gibt das Mittel vor.","Seife allein reicht immer aus","Jedes beliebige Mittel wirkt","Es ist keine Desinfektion nötig"],
+["k4","Herz","Durch welche Herzhälfte fließt sauerstoffreiches Blut?","Durch die linke Herzhälfte","Sie pumpt das Blut in den Körperkreislauf.","Durch die rechte Herzhälfte","Durch beide gleichermaßen","Nur durch den rechten Vorhof"],
+["k4","Herz","Welche Klappe liegt zwischen linkem Vorhof und linker Kammer?","Mitralklappe (Bikuspidalklappe)","Rechts liegt die Trikuspidalklappe.","Trikuspidalklappe","Aortenklappe","Pulmonalklappe"],
+["k4","Herz","Was ist der natürliche Taktgeber des Herzens?","Sinusknoten","Er liegt im rechten Vorhof.","AV-Knoten","His-Bündel","Purkinje-Fasern"],
+["k4","Atmung","Wo findet der Gasaustausch in der Lunge statt?","In den Lungenbläschen (Alveolen)","Sauerstoff geht ins Blut, Kohlendioxid in die Ausatemluft.","In der Luftröhre","In den Hauptbronchien","Im Brustfell"],
+["k4","Niere","Wie heißt die Funktionseinheit der Niere?","Nephron","Es besteht aus Nierenkörperchen und Nierenkanälchen.","Neuron","Alveole","Hepatozyt"],
+["k4","Verdauung","Welche Hormone der Bauchspeicheldrüse regulieren den Blutzucker?","Insulin senkt ihn, Glukagon erhöht ihn","Sie werden in den Langerhans-Inseln gebildet.","Glukagon senkt ihn, Insulin erhöht ihn","Adrenalin senkt ihn, Cortisol erhöht ihn","Gastrin senkt ihn, Pepsin erhöht ihn"],
+["k4","Haut","Aus welchen drei Schichten besteht die Haut?","Oberhaut (Epidermis), Lederhaut (Dermis), Unterhaut (Subkutis)","Subkutane Injektionen gehen in die Unterhaut.","Hornhaut, Bindehaut, Netzhaut","Brustfell, Rippenfell, Lungenfell","Muskel, Faszie, Knochenhaut"],
+["k4","Blut","Welche Aufgabe haben Erythrozyten?","Sauerstofftransport mithilfe von Hämoglobin","Leukozyten dienen der Abwehr, Thrombozyten der Blutstillung.","Abwehr von Krankheitserregern","Blutstillung","Bildung von Hormonen"],
+["k5","Diabetes","Unterschied zwischen Diabetes Typ 1 und Typ 2?","Typ 1: Insulinmangel durch Autoimmunerkrankung. Typ 2: Insulinresistenz und nachlassende Insulinbildung.","","Typ 1: nur bei älteren Menschen. Typ 2: nur bei Kindern.","Typ 1: zu viel Insulin. Typ 2: kein Insulin von Geburt an.","Es gibt keinen Unterschied in der Ursache."],
+["k5","Diabetes","Nenne typische Zeichen einer Hypoglykämie.","Schwitzen, Zittern, Blässe, Heißhunger, Herzklopfen, Verwirrtheit","Bei wachen Betroffenen mit sicherem Schluckvermögen: schnell wirksame Kohlenhydrate geben, z. B. Traubenzucker. Bei Bewusstlosigkeit nichts in den Mund, 112 rufen.","Starker Durst und viel Urin","Trockene, warme Haut und Azetongeruch","Husten und Fieber"],
+["k5","Herz","Nenne typische Zeichen einer Rechtsherzinsuffizienz.","Beinödeme, gestaute Halsvenen, nächtliches Wasserlassen, Gewichtszunahme","Bei Linksherzinsuffizienz staut sich das Blut in die Lunge: Atemnot, Husten.","Lungenödem und rasselnde Atmung","Halbseitige Lähmung","Blutiger Husten und Nachtschweiß"],
+["k5","Lunge","Was bedeutet COPD?","Chronisch obstruktive Lungenerkrankung","Leitsymptome: Atemnot, Husten, Auswurf. Häufigste Ursache: Rauchen.","Chronische Durchblutungsstörung der Beine","Akute Entzündung der Lungenbläschen","Angeborene Fehlbildung der Lunge"],
+["k5","Neurologie","Nenne die Hauptsymptome von Morbus Parkinson.","Bewegungsarmut, Muskelsteifigkeit, Ruhezittern, Haltungsinstabilität","Fachlich: Bradykinese, Rigor, Tremor, posturale Instabilität. Ursache ist ein Dopaminmangel.","Gedächtnisverlust, Aphasie, Apraxie","Sehstörung, Taubheit, Blasenschwäche","Krampfanfall, Zungenbiss, Einnässen"],
+["k5","Demenz","Welche Form der Demenz ist die häufigste?","Alzheimer-Demenz","An zweiter Stelle steht meist die vaskuläre Demenz.","Lewy-Körper-Demenz","Frontotemporale Demenz","Parkinson-Demenz"],
+["k5","Exsikkose","Woran erkennt man eine Exsikkose?","Trockene Schleimhäute, stehende Hautfalten, wenig dunkler Urin, Verwirrtheit","Stehende Hautfalten sind bei älteren Menschen allein nicht aussagekräftig.","Ödeme und Gewichtszunahme","Heller, reichlicher Urin","Gestaute Halsvenen"],
+["k6","6-R-Regel","Wie lautet die 6-R-Regel?","Richtige Person, richtiges Medikament, richtige Dosis, richtige Applikationsart, richtiger Zeitpunkt, richtige Dokumentation","Manche Schulen lehren erweiterte Fassungen, z. B. 10-R.","Richtiger Arzt, richtiger Preis, richtige Packung, richtige Farbe, richtiger Ort, richtige Uhrzeit","Ruhe, Reinigung, Rettung, Rasur, Rezept, Rückgabe","Reichen, Rühren, Runterspülen, Rückfragen, Ruhen, Reinigen"],
+["k6","Applikation","Was bedeutet s.c., i.m. und i.v.?","Unter die Haut, in den Muskel, in die Vene","s.c. = subkutan, i.m. = intramuskulär, i.v. = intravenös.","In die Vene, unter die Haut, in den Muskel","In den Muskel, in die Vene, unter die Haut","Über den Mund, über die Haut, in den Darm"],
+["k6","Injektion","Nenne geeignete Stellen für eine subkutane Injektion.","Bauch (Abstand zum Nabel) und Oberschenkel","Einstichstellen systematisch wechseln.","Handrücken und Ellenbeuge","Fußsohle und Handfläche","Gesäßmuskel und Schultermuskel"],
+["k6","Wirkstoffgruppen","Wofür werden Diuretika eingesetzt?","Zur Ausschwemmung von Wasser, z. B. bei Ödemen oder Bluthochdruck","Beobachten: Gewicht, Blutdruck, Ausscheidung, Elektrolyte, Sturzrisiko.","Zur Hemmung der Magensäure","Zur Blutzuckersenkung","Zur Schlafförderung"],
+["k6","Wirkstoffgruppen","Welche häufigen Nebenwirkungen haben Opioide?","Verstopfung, Übelkeit, Müdigkeit, gefährlich: Atemdepression","Verstopfung bleibt meist bestehen, darum wird vorgebeugt.","Durchfall und Bluthochdruck","Haarausfall und Husten","Unterzuckerung und Schwitzen"],
+["k6","Wirkstoffgruppen","Worauf achtest du bei Menschen, die Antikoagulanzien nehmen?","Auf Blutungszeichen wie Hämatome, Nasenbluten, Blut in Urin oder Stuhl","Nach einem Sturz auf den Kopf immer ärztlich abklären lassen.","Auf Haarwachstum","Auf erhöhte Körpertemperatur nach dem Essen","Auf verfärbte Zähne"],
+["k7","Reanimation","Wie ist das Verhältnis von Herzdruckmassage zu Beatmung bei Erwachsenen?","30 : 2","Zuerst 112 rufen lassen und einen AED holen lassen.","15 : 1","5 : 1","10 : 2"],
+["k7","Reanimation","Wie schnell und wie tief drückst du bei Erwachsenen?","100–120-mal pro Minute, 5–6 cm tief","Zwischen den Kompressionen vollständig entlasten.","60–80-mal pro Minute, 2–3 cm tief","150–180-mal pro Minute, 5–6 cm tief","100–120-mal pro Minute, 8–10 cm tief"],
+["k7","Schlaganfall","Wofür steht FAST beim Schlaganfall?","Face, Arms, Speech, Time","Gesicht, Arme, Sprache prüfen. Bei Verdacht sofort 112 rufen und den Beginn der Symptome notieren.","Fever, Asthma, Stress, Tension","Feet, Airway, Sugar, Temperature","Fall, Alarm, Safety, Transport"],
+["k7","Schema","Wofür steht ABCDE?","Airway, Breathing, Circulation, Disability, Exposure","Atemweg, Belüftung, Kreislauf, Neurologie, Untersuchung und Umgebung.","Alter, Blutdruck, Chronik, Diagnose, Entlassung","Atmung, Bewegung, Cholesterin, Diät, Ernährung","Alarm, Bergung, Check, Dokumentation, Ende"],
+["k7","Herz","Nenne typische Zeichen eines Herzinfarkts.","Anhaltender Brustschmerz mit Ausstrahlung, Atemnot, Kaltschweißigkeit, Angst","Frauen, Ältere und Menschen mit Diabetes haben oft untypische Beschwerden. Sofort 112 rufen.","Juckreiz und Quaddeln","Halbseitige Lähmung und Sprachstörung","Heller Urin und Durst"],
+["k7","Lagerung","Wann kommt eine Person in die stabile Seitenlage?","Wenn sie bewusstlos ist und normal atmet","Atmung danach laufend kontrollieren. Ohne normale Atmung: Reanimation.","Wenn sie nicht atmet","Wenn sie wach ist und Brustschmerzen hat","Bei jedem Sturz"],
+["k8","Pflegeprozess","Nenne die 6 Schritte des Pflegeprozesses nach Fiechter und Meier.","Informationssammlung, Probleme und Ressourcen, Ziele, Maßnahmenplanung, Durchführung, Evaluation","Es gibt auch Modelle mit 4 oder 5 Schritten.","Aufnahme, Diagnose, Therapie, Visite, Entlassung, Nachsorge","Waschen, Kleiden, Essen, Mobilisieren, Lagern, Schlafen","Beobachten, Messen, Melden, Warten, Wiederholen, Beenden"],
+["k8","Pflegeprozess","Was bedeutet SMART bei Pflegezielen?","Spezifisch, messbar, akzeptiert, realistisch, terminiert","","Schnell, modern, aktuell, ruhig, teuer","Sicher, mobil, aktiv, rehabilitativ, tagesaktuell","Standardisiert, medizinisch, allgemein, reduziert, theoretisch"],
+["k8","PflBG","Nenne die Vorbehaltsaufgaben nach § 4 PflBG.","Pflegebedarf erheben, Pflegeprozess organisieren und steuern, Pflegequalität analysieren und sichern","Sie dürfen beruflich nur von Pflegefachpersonen übernommen werden.","Medikamente verordnen und Diagnosen stellen","Essen reichen und Betten machen","Dienstpläne schreiben und Personal einstellen"],
+["k8","PflBG","Wie lange dauert die generalistische Pflegeausbildung in Vollzeit?","3 Jahre","Mindestens 2.100 Stunden Unterricht und 2.500 Stunden Praxis.","1 Jahr","2 Jahre","5 Jahre"],
+["k8","Recht","Wann sind freiheitsentziehende Maßnahmen zulässig?","Mit wirksamer Einwilligung, richterlicher Genehmigung oder im akuten Notfall","Dazu zählen z. B. beidseitige Bettgitter gegen den Willen der Person. Immer das mildeste Mittel wählen und dokumentieren.","Immer, wenn Personal fehlt","Wenn Angehörige es wünschen","Generell bei Demenz"],
+["k8","Recht","Was gilt bei der Schweigepflicht gegenüber Angehörigen?","Auskunft nur mit Einwilligung oder rechtlicher Befugnis","Verletzung von Privatgeheimnissen ist strafbar (§ 203 StGB).","Verwandte ersten Grades dürfen alles erfahren","Sie gilt nur für Ärztinnen und Ärzte","Sie endet mit dem Dienstschluss"],
+["k8","Übergabe","Wofür steht SBAR?","Situation, Background, Assessment, Recommendation","Struktur für sichere Übergaben: Situation, Hintergrund, Einschätzung, Empfehlung.","Sicherheit, Blutdruck, Atmung, Ruhe","Schmerz, Befund, Anamnese, Reha","Station, Bett, Arzt, Rezept"],
+["k9","Atmung","Dyspnoe","Atemnot, erschwerte Atmung","","Schluckstörung","Schmerzhaftes Wasserlassen","Bauchschmerzen"],
+["k9","Ernährung","Dysphagie","Schluckstörung","Nicht verwechseln mit Dysphasie, einer Sprachstörung.","Atemnot","Verstopfung","Appetitlosigkeit"],
+["k9","Ausscheidung","Obstipation","Verstopfung","","Durchfall","Harnverhalt","Erbrechen"],
+["k9","Ausscheidung","Anurie","Harnmenge unter 100 ml in 24 Stunden","Oligurie: unter 500 ml in 24 Stunden.","Harnmenge über 3.000 ml in 24 Stunden","Nächtliches Wasserlassen","Blut im Urin"],
+["k9","Haut","Zyanose","Bläuliche Verfärbung von Haut oder Schleimhaut","Hinweis auf Sauerstoffmangel im Blut oder Gewebe.","Gelbfärbung der Haut","Auffällige Blässe","Rötung der Haut"],
+["k9","Haut","Ikterus","Gelbfärbung von Haut, Schleimhäuten und Augen","Ursache ist zu viel Bilirubin.","Blaufärbung der Haut","Juckender Hautausschlag","Flüssigkeit im Gewebe"],
+["k9","Neurologie","Hemiparese","Unvollständige Lähmung einer Körperhälfte","Hemiplegie bedeutet vollständige Lähmung einer Körperhälfte.","Lähmung beider Beine","Verlust der Sprache","Zittern der Hände"],
+["k9","Neurologie","Aphasie","Erworbene Störung der Sprache durch eine Hirnschädigung","Häufig nach Schlaganfall.","Störung des Schluckens","Verlust des Geruchssinns","Störung des Gleichgewichts"]
+];
+const WISSEN=[
+["Vitalwerte Erwachsene",[["Puls","60–80/min, Tachykardie über 100, Bradykardie unter 60"],["Blutdruck","um 120/80 mmHg, Hypertonie ab 140/90, Hypotonie unter etwa 100 systolisch"],["Atmung","12–20/min"],["Temperatur","etwa 36,3–37,4 °C, subfebril bis 38,0 °C, Fieber darüber"],["SpO₂","95–100 %, bei COPD ärztlicher Zielbereich"],["Blutzucker nüchtern","unter 100 mg/dl (unter 5,6 mmol/l)"],["Urinmenge","etwa 1.500–2.000 ml/24 h, Oligurie unter 500, Anurie unter 100"]]],
+["Vitalwerte Kinder (ungefähr)",[["Neugeborene","Puls um 140/min, Atmung um 40–50/min"],["Säugling, 1 Jahr","Puls um 120/min, Atmung um 30/min"],["Kleinkind","Puls um 100–110/min, Atmung um 25/min"],["Schulkind","Puls um 80–100/min, Atmung um 20/min"]]],
+["Wiederbelebung bei Erwachsenen",[["1. Prüfen","Ansprechen, Atemwege freimachen, höchstens 10 Sekunden Atmung prüfen"],["2. Rufen","112 oder hausinterner Notruf, AED holen lassen"],["3. Drücken","Mitte des Brustkorbs, 100–120/min, 5–6 cm tief"],["4. Beatmen","Nach 30 Kompressionen 2 Beatmungen"],["5. AED","Einschalten und den Anweisungen folgen"]]],
+["ABCDE-Schema",[["A – Airway","Atemwege frei?"],["B – Breathing","Atemfrequenz, SpO₂, Atemgeräusche"],["C – Circulation","Puls, Blutdruck, Hautfarbe, Rekapillarisierung"],["D – Disability","Bewusstsein, Pupillen, Blutzucker"],["E – Exposure","Temperatur, Haut, Verletzungen, Wärmeerhalt"]]],
+["Übergabe mit SBAR",[["Situation","Wer bin ich, um wen geht es, was ist los?"],["Background","Diagnose, Vorgeschichte, bisheriger Verlauf"],["Assessment","Vitalwerte und eigene Einschätzung"],["Recommendation","Was wird gebraucht und bis wann?"]]],
+["Dekubitus-Kategorien",[["Kategorie 1","Nicht wegdrückbare Rötung, Haut intakt"],["Kategorie 2","Teilverlust der Haut, flache Wunde oder Blase"],["Kategorie 3","Verlust aller Hautschichten, Fettgewebe sichtbar"],["Kategorie 4","Gewebeverlust bis auf Muskel, Sehne oder Knochen"]]],
+["Prophylaxen im Überblick",[["Dekubitus","Bewegung fördern, Druck entlasten, Haut beobachten"],["Thrombose","Mobilisation, Fußgymnastik, Kompression nach Anordnung"],["Pneumonie","Oberkörper hoch, Atemübungen, Mobilisation, Mundpflege"],["Kontraktur","Gelenke bewegen, physiologisch positionieren"],["Sturz","Umgebung anpassen, Kraft und Balance, passende Schuhe"],["Obstipation","Bewegung, Trinken, Ballaststoffe, Zeit und Intimsphäre"],["Soor und Parotitis","Mundpflege, Speichelfluss anregen, Trinken"],["Intertrigo","Hautfalten trocken halten"],["Aspiration","Aufrecht sitzen, Schluckvermögen beachten, Kost anpassen"],["Dehydratation","Getränke anbieten, Vorlieben kennen, Bilanz bei Bedarf"]]],
+["Medikamente: 6-R-Regel",[["1","Richtige Person"],["2","Richtiges Medikament"],["3","Richtige Dosis"],["4","Richtige Applikationsart"],["5","Richtiger Zeitpunkt"],["6","Richtige Dokumentation"]]],
+["Rechenformeln",[["Tropfen pro Minute","ml × 20 ÷ Minuten"],["Infusionspumpe","ml ÷ Stunden = ml/h"],["Volumen","verordnete mg ÷ (mg pro ml) = ml"],["Tropfen und ml","20 Tropfen = 1 ml bei wässriger Lösung im Standardsystem"],["Desinfektionslösung","1 % = 10 ml Konzentrat in 1 Liter Gesamtlösung"],["Prozent bei Arznei","1 % = 1 g in 100 ml = 10 mg/ml"],["BMI","kg ÷ (Größe in m)²"]]],
+["Expertenstandards des DNQP",[["Haut und Wunden","Dekubitusprophylaxe, Menschen mit chronischen Wunden, Hautintegrität"],["Bewegung","Sturzprophylaxe, Erhaltung und Förderung der Mobilität"],["Ernährung und Mund","Ernährungsmanagement, Mundgesundheit"],["Weitere","Schmerzmanagement, Kontinenzförderung, Entlassungsmanagement, Beziehungsgestaltung bei Demenz, physiologische Geburt"]]],
+["Abkürzungen",[["RR","Blutdruck (nach Riva-Rocci)"],["HF / AF","Herzfrequenz / Atemfrequenz"],["BZ","Blutzucker"],["AZ / EZ","Allgemeinzustand / Ernährungszustand"],["p.o.","über den Mund"],["s.c. / i.m. / i.v.","unter die Haut / in den Muskel / in die Vene"],["DK","Dauerkatheter"],["PEG","Ernährungssonde durch die Bauchdecke"],["VW","Verbandwechsel"],["Z. n.","Zustand nach"],["V. a.","Verdacht auf"],["BtM","Betäubungsmittel"]]]
+];
+// Stundenverteilung nach Anlage 7 PflAPrV
+const BEREICHE=[["theorie","Unterricht an der Pflegeschule",2100],["orient","Orientierungseinsatz",400],["akut","Stationäre Akutpflege",400],["lang","Stationäre Langzeitpflege",400],["ambu","Ambulante Pflege",400],["paed","Pädiatrische Versorgung",120],["psych","Psychiatrische Versorgung",120],["vert","Vertiefungseinsatz",500],["weit","Weitere Einsätze",160]];
+const SKALEN={
+gcs:{name:"Glasgow Coma Scale",info:"Einschätzung der Bewusstseinslage",f:[["Augen öffnen",["Keine Reaktion","Auf Schmerzreiz","Auf Ansprache","Spontan"]],["Beste verbale Antwort",["Keine","Unverständliche Laute","Unpassende Wörter","Verwirrt","Orientiert"]],["Beste motorische Antwort",["Keine","Strecksynergismen","Beugesynergismen","Ungezielte Schmerzabwehr","Gezielte Schmerzabwehr","Befolgt Aufforderungen"]]],
+r:s=>s<=8?["no","Schwere Bewusstseinsstörung. Notfall, Atemwege sichern."]:s<=12?["w","Mittelschwere Bewusstseinsstörung"]:s<=14?["w","Leichte Bewusstseinsstörung"]:["ok","Höchste Punktzahl, keine Einschränkung erfasst"]},
+braden:{name:"Braden-Skala",info:"Einschätzung des Dekubitusrisikos",f:[["Sensorisches Empfinden",["Fehlt","Stark eingeschränkt","Leicht eingeschränkt","Vorhanden"]],["Feuchtigkeit der Haut",["Ständig feucht","Oft feucht","Manchmal feucht","Selten feucht"]],["Aktivität",["Bettlägerig","Sitzt auf","Geht wenig","Geht regelmäßig"]],["Mobilität",["Komplett immobil","Stark eingeschränkt","Gering eingeschränkt","Mobil"]],["Ernährung",["Sehr schlecht","Mäßig","Ausreichend","Gut"]],["Reibung und Scherkräfte",["Problem","Potenzielles Problem","Kein Problem"]]],
+r:s=>s<=9?["no","Sehr hohes Risiko"]:s<=12?["no","Hohes Risiko"]:s<=14?["w","Mittleres Risiko"]:s<=18?["w","Geringes Risiko"]:["ok","Kein erhöhtes Risiko nach dieser Skala"]}
+};
+</script>
+<script>"use strict";
+const NAT=window.PflegeLernNative||null;
+const $=s=>document.querySelector(s);
+const val=s=>{const e=$(s);return e?e.value.trim():""};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pad=n=>String(n).padStart(2,"0");
+const dnum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
+const today=()=>dnum();
+const isoNum=s=>Math.floor(Date.parse(s+"T00:00:00Z")/864e5);
+const de=(n,k=2)=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:k});
+const dateDe=s=>{const p=s.split("-");return p[2]+"."+p[1]+"."+p[0]};
+const pl=(n,a,b)=>de(n)+" "+(n===1?a:b);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const COLORS=["#b3364b","#a85311","#7a6410","#1f7a53","#1a7288","#2b4acb","#6a45b0","#8a3a86","#4d5b75","#a3221f"];
+const P={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',cards:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8V5h12v3M3 12h18"/>',train:'<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>',book:'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',star:'<path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M9 5l7 7-7 7"/>',undo:'<path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>',quiz:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6h8M12 13h8M12 19h8"/>',exam:'<path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/>',scale:'<path d="M4 18a8 8 0 1116 0M12 18l4-6"/>'};
+const I=(n,f)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(f?' class="f"':"")+">"+P[n]+"</svg>";
+
+/* ---------- Daten ---------- */
+const VERSION=$('meta[name="app-version"]').content;
+const SET0={theme:"auto",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
+const LS="pflegelern_";
+let S,IMG={};
+function fresh(){return{v:1,ver:VERSION,cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
+const str=(x,m=20000)=>x==null?"":String(x).slice(0,m);
+const fin=(x,d=0)=>Number.isFinite(+x)?+x:d;
+const arr=x=>Array.isArray(x)?x.filter(e=>e&&typeof e==="object"):[];
+const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s));
+// Prüft und repariert Daten aus Speicher oder Sicherung
+function clean(d){
+  const cats=arr(d.cats).map(c=>({id:str(c.id,60)||uid(),name:str(c.name,80)||"Ohne Namen",color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:COLORS[8]}));
+  if(!cats.length)cats.push({id:uid(),name:"Allgemein",color:COLORS[5]});
+  const ids=new Set(cats.map(c=>c.id)),st={...SET0,...(d.set||{})},log={};
+  for(const k in d.log||{}){const l=d.log[k]||{};if(/^\d+$/.test(k))log[k]={n:fin(l.n),ok:fin(l.ok),neu:fin(l.neu)}}
+  return{v:1,ver:str(d.ver,20),cats,
+    cards:arr(d.cards).map(c=>{const o={id:str(c.id,60)||uid(),cat:ids.has(c.cat)?c.cat:cats[0].id,topic:str(c.topic,80),q:str(c.q),a:str(c.a),n:str(c.n),w:(Array.isArray(c.w)?c.w:[]).map(x=>str(x)).filter(Boolean).slice(0,3)};if(c.fav)o.fav=1;if(c.demo)o.demo=1;if(c.s&&Number.isFinite(c.s.d))o.s={i:fin(c.s.i),e:Math.min(3,Math.max(1.3,fin(c.s.e,2.5))),d:c.s.d,l:fin(c.s.l)};return o}),
+    notes:arr(d.notes).map(n=>({id:str(n.id,60)||uid(),title:str(n.title,200),text:str(n.text,100000),t:fin(n.t)})),
+    events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
+    hours:arr(d.hours).filter(h=>okDate(h.date)&&BEREICHE.some(b=>b[0]===h.area)).map(h=>({id:str(h.id,60)||uid(),date:h.date,area:h.area,h:Math.max(0,fin(h.h)),note:str(h.note,500)})),
+    log,calc:{n:fin(d.calc&&d.calc.n),ok:fin(d.calc&&d.calc.ok)},
+    set:{theme:["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
+}
+function cleanImg(o){const r={};for(const k in o||{})if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o[k]))r[k]=o[k];return r}
+const readStore=n=>NAT?NAT.load(n):localStorage.getItem(LS+n);
+function writeStore(n,o){
+  try{const t=JSON.stringify(o);if(NAT){if(!NAT.save(n,t))throw 0}else localStorage.setItem(LS+n,t);return true}
+  catch(e){toast("Speichern fehlgeschlagen. Bitte Speicherplatz prüfen.");return false}
+}
+let saveT;
+function save(now){clearTimeout(saveT);if(now)return writeStore("daten",S);saveT=setTimeout(()=>writeStore("daten",S),250)}
+document.addEventListener("visibilitychange",()=>{if(document.hidden){save(true)}else if(NAV.length&&view().v==="home")render()});
+window.addEventListener("pagehide",()=>save(true));
+function load(){
+  try{const t=readStore("daten");S=t?clean(JSON.parse(t)):fresh()}catch(e){S=fresh()}
+  try{IMG=cleanImg(JSON.parse(readStore("bilder")||"{}"))}catch(e){IMG={}}
+}
+
+/* ---------- Lernlogik ---------- */
+const cat=id=>S.cats.find(c=>c.id===id)||{id:"",name:"Ohne Kategorie",color:"#4d5b75"};
+const card=id=>S.cards.find(c=>c.id===id);
+const logT=()=>S.log[today()]||(S.log[today()]={n:0,ok:0,neu:0});
+const level=c=>!c.s?0:c.s.i<7?1:c.s.i<30?2:3;
+const LV=["Neu","Am Lernen","Gefestigt","Sitzt"];
+function dueList(cid){
+  const t=today(),L=S.cards.filter(c=>!cid||c.cat===cid);
+  const rep=L.filter(c=>c.s&&c.s.d<=t),left=Math.max(0,S.set.newPer-((S.log[t]||{}).neu||0));
+  return shuffle(rep).concat(L.filter(c=>!c.s).slice(0,left));
+}
+// 0 Nochmal, 1 Schwer, 2 Gut, 3 Einfach
+function plan(c,r){
+  const s=c.s||{i:0,e:2.5,d:0,l:0};let i,e=s.e,l=s.l;
+  if(r===0){i=0;if(c.s&&s.i>0){e-=.2;l++}}
+  else if(s.i<1)i=[0,1,2,4][r];
+  else if(r===1){i=Math.max(s.i+1,Math.round(s.i*1.2));e-=.15}
+  else if(r===2)i=Math.max(s.i+2,Math.round(s.i*e));
+  else{i=Math.max(s.i+3,Math.round(s.i*e*1.3));e+=.15}
+  return{i:Math.min(i,365),e:Math.min(3,Math.max(1.3,e)),d:today()+Math.min(i,365),l};
+}
+const spanDe=i=>i===0?"gleich":i<31?pl(i,"Tag","Tage"):i<360?pl(Math.round(i/30),"Monat","Monate"):"1 Jahr";
+function count(ok){const l=logT();l.n++;if(ok)l.ok++;save()}
+function streak(){let d=today(),n=0;if(!(S.log[d]&&S.log[d].n))d--;while(S.log[d]&&S.log[d].n){n++;d--}return n}
+function wrongFor(c){
+  const w=c.w.filter(x=>x.trim()&&x!==c.a);
+  if(w.length>=3)return shuffle(w).slice(0,3);
+  const seen=new Set([c.a,...w]);
+  for(const pool of [S.cards.filter(x=>x.cat===c.cat&&x.topic===c.topic),S.cards.filter(x=>x.cat===c.cat),S.cards])
+    for(const x of shuffle(pool)){if(w.length>=3)return w;if(x.a&&!seen.has(x.a)){seen.add(x.a);w.push(x.a)}}
+  return w;
+}
+const quizCards=cid=>S.cards.filter(c=>c.a&&(!cid||c.cat===cid)&&wrongFor(c).length);
+
+/* ---------- Navigation ---------- */
+let updReady=false,NAV=[{v:"home"}],sess=null,tick=null;
+const view=()=>NAV[NAV.length-1];
+const TABS=[["home","Heute","home"],["cats","Karten","cards"],["train","Üben","train"],["know","Wissen","book"],["more","Mehr","more"]];
+function go(v,p){view().y=scrollY;NAV.push({v,...p});render();scrollTo(0,0)}
+function tab(v){NAV=v==="home"?[{v}]:[{v:"home"},{v,tab:1}];render();scrollTo(0,0)}
+function back(){if(NAV.length<2)return false;NAV.pop();render();scrollTo(0,view().y||0);return true}
+const FULL=["learn","quiz","calc"];
+function render(){
+  const n=view(),full=FULL.includes(n.v);
+  if(n.v!=="quiz"){clearInterval(tick);tick=null}
+  $("#app").className=full?"full":["cats","cat","notes","events","hours"].includes(n.v)?"fab-room":"";
+  $("#app").innerHTML=V[n.v](n);
+  if(updReady&&n.v==="home"&&$("#ov").hidden){updReady=false;save(true);NAT.applyUpdate();return}
+  const act=[...NAV].reverse().find(x=>x.tab||x.v==="home").v;
+  $("#navw").innerHTML=full?"":"<nav><div>"+TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${t[0]===act?"on":""}"${t[0]===act?' aria-current="page"':""}>${I(t[2])}${t[1]}</button>`).join("")+"</div></nav>";
+}
+const head=(t,r="")=>`<div class="head"><button class="ic" data-a="back" aria-label="Zurück">${I("back")}</button><h1 class="grow" style="font-size:1.35rem">${esc(t)}</h1>${r}</div>`;
+const item=(ic,t,s,a,x="")=>`<button class="item" data-a="${a}" ${x}>${ic?I(ic):""}<span class="grow"><span class="b">${esc(t)}</span>${s?`<br><span class="dim sm">${esc(s)}</span>`:""}</span>${I("go")}</button>`;
+const fab=(t,a,x="")=>`<button class="fab" data-a="${a}" ${x}>${I("plus")}${t}</button>`;
+function bar(L){const n=[0,0,0,0];L.forEach(c=>n[level(c)]++);return`<span class="bar">${[3,2,1,0].map(k=>n[k]?`<i class="k${k}" style="flex:${n[k]}"></i>`:"").join("")}</span>`}
+const legend=()=>`<div class="leg">${[3,2,1,0].map(k=>`<span><i class="k${k}"></i>${LV[k]}</span>`).join("")}</div>`;
+const inDays=n=>n===0?"heute":n===1?"morgen":"in "+n+" Tagen";
+
+/* ---------- Ansichten ---------- */
+const V={
+home(){
+  const due=dueList().length,l=S.log[today()]||{n:0},st=streak(),g=S.set.goal;
+  const ev=S.events.filter(e=>isoNum(e.date)>=today()).sort((a,b)=>a.date<b.date?-1:1)[0];
+  const h=new Date().getHours(),hi=h<11?"Guten Morgen":h<18?"Guten Tag":"Guten Abend";
+  return`<h1 style="margin:.4rem 0 1.1rem">${hi}!</h1>
+  <div class="card" style="--c:#b3364b"><div class="top"><span class="grow">${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</span></div><div class="in">
+  ${due?`<div class="big num">${due}</div><p class="dim" style="margin:.2rem 0 1rem">${due===1?"Karte ist":"Karten sind"} heute dran</p><button class="btn p" data-a="learn">Jetzt lernen</button>`
+  :`<p class="q">${S.cards.length?"Für heute ist alles gelernt.":"Du hast noch keine Karten."}</p><p class="dim" style="margin:.4rem 0 1rem">${S.cards.length?"Du kannst trotzdem frei üben, ohne den Lernplan zu verändern.":"Schreib deine erste Karteikarte."}</p><button class="btn p" data-a="${S.cards.length?"free":"cardNew"}">${S.cards.length?"Frei üben":"Karte schreiben"}</button>`}</div></div>
+  <div class="box" style="margin-top:.9rem"><div class="row"><span class="grow b">Tagesziel</span><span class="num dim">${l.n} von ${g} Antworten</span></div><div class="prog" style="margin:.6rem 0 0;height:8px"><i style="width:${Math.min(100,l.n/g*100)}%"></i></div>
+  <p class="dim sm" style="margin-top:.6rem">${st?`${pl(st,"Tag","Tage")} in Folge gelernt`:"Beantworte eine Karte, um eine Lernserie zu starten."}</p></div>
+  ${ev?`<button class="box row" style="width:100%;margin-top:.9rem" data-a="go" data-v="events">${I("cal")}<span class="grow"><span class="b">${esc(ev.title)}</span><br><span class="dim sm">${dateDe(ev.date)}</span></span><span class="b">${inDays(isoNum(ev.date)-today())}</span></button>`:""}
+  <h2>Schnell starten</h2><div class="list">${item("edit","Karte schreiben","","cardNew")}${item("quiz","Quiz","Fragen mit vier Antworten","quizSetup")}${item("calc","Medikamentenrechnen","Dosis, Tropfen und Laufraten","calcList")}</div>`;
+},
+cats(){
+  return`<div class="head"><h1 class="grow">Karteikarten</h1><button class="ic" data-a="import" aria-label="Karten einlesen">${I("note")}</button></div>
+  <input id="gs" type="search" placeholder="Alle Karten durchsuchen" aria-label="Alle Karten durchsuchen" data-i="gsearch"><div id="gres"></div>
+  <div id="catl">${S.cats.map(c=>{const L=S.cards.filter(x=>x.cat===c.id),d=L.filter(x=>x.s&&x.s.d<=today()).length;
+  return`<button class="reg" style="--c:${c.color}" data-a="go" data-v="cat" data-id="${esc(c.id)}"><span class="tab">${esc(c.name)}</span><span class="bd"><span class="row"><span class="grow">${pl(L.length,"Karte","Karten")}</span>${d?`<span class="b sm">${d} zu wiederholen</span>`:""}</span>${bar(L)}</span></button>`}).join("")}${legend()}
+  <button class="btn" style="margin-top:1.2rem" data-a="catEdit">${I("plus")}Neue Kategorie</button></div>${fab("Karte","cardNew")}`;
+},
+cat(n){
+  const c=cat(n.id);if(!c.id){return head("Kategorie")+'<p class="empty">Diese Kategorie gibt es nicht mehr.</p>'}
+  const all=S.cards.filter(x=>x.cat===c.id),topics=[...new Set(all.map(x=>x.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de"));
+  if(n.t&&n.t!=="*fav"&&!topics.includes(n.t))n.t="";
+  const chip=(k,t)=>`<button class="chip ${(n.t||"")===k?"on":""}" data-a="topic" data-t="${esc(k)}">${esc(t)}</button>`;
+  return head(c.name,`<button class="ic" data-a="catEdit" data-id="${esc(c.id)}" aria-label="Kategorie bearbeiten">${I("edit")}</button>`)+
+  (all.length?`<div class="btns" style="margin:0 0 1rem"><button class="btn p" data-a="learn" data-id="${esc(c.id)}">Lernen</button><button class="btn" data-a="free" data-id="${esc(c.id)}">Frei üben</button><button class="btn" data-a="quizSetup" data-id="${esc(c.id)}">Quiz</button></div>
+  <input id="cs" type="search" placeholder="In dieser Kategorie suchen" aria-label="In dieser Kategorie suchen" data-i="csearch" value="${esc(n.s||"")}">
+  <div class="chips" style="margin-top:.6rem">${chip("","Alle")}${chip("*fav","Gemerkt")}${topics.map(t=>chip(t,t)).join("")}</div><div id="cl">${cardList(n)}</div>`
+  :`<div class="empty">Hier sind noch keine Karten.<button class="btn p" data-a="cardNew" data-id="${esc(c.id)}">Erste Karte schreiben</button></div>`)+fab("Karte","cardNew",`data-id="${esc(c.id)}"`);
+},
+train(){return`<h1 style="margin:.4rem 0 1.1rem">Üben</h1><div class="list">
+  ${item("cards","Lernen nach Plan",`${dueList().length} Karten heute dran`,"learn")}${item("undo","Frei üben","Beliebige Karten, ohne den Lernplan zu ändern","free")}${item("quiz","Quiz","Vier Antworten, sofort mit Lösung","quizSetup")}${item("exam","Prüfung simulieren","Mit Zeitlimit, Auswertung am Ende","examSetup")}${item("calc","Medikamentenrechnen","Immer neue Aufgaben mit Rechenweg","calcList")}</div>`},
+know(){return`<h1 style="margin:.4rem 0 1.1rem">Wissen</h1><input type="search" placeholder="Nachschlagen, z. B. Puls" aria-label="Nachschlagen" data-i="ksearch">
+  <h2>Skalen und Rechner</h2><div class="list">${Object.keys(SKALEN).map(k=>item("scale",SKALEN[k].name,SKALEN[k].info,"go",`data-v="scale" data-k="${k}"`)).join("")}${item("calc","BMI-Rechner","Gewicht und Größe","go",'data-v="bmi"')}</div>
+  <h2>Nachschlagen</h2><div id="kl">${knowList("")}</div><p class="dim sm" style="margin-top:1rem">Zum Lernen gedacht. In der Praxis gelten die Vorgaben deiner Einrichtung, deiner Schule und ärztliche Anordnungen.</p>`},
+scale(n){
+  const k=SKALEN[n.k];n.p=n.p||[];const done=k.f.every((_,i)=>n.p[i]),sum=n.p.reduce((a,b)=>a+(b||0),0),r=done&&k.r(sum);
+  return head(k.name)+`<p class="dim">${esc(k.info)}</p>`+k.f.map((f,i)=>`<h2>${esc(f[0])}</h2><div class="chips w">${f[1].map((t,j)=>`<button class="chip ${n.p[i]===j+1?"on":""}" data-a="scalePick" data-i2="${i}" data-j="${j+1}" aria-pressed="${n.p[i]===j+1}">${j+1} · ${esc(t)}</button>`).join("")}</div>`).join("")+
+  (done?`<div class="msg ${r[0]}"><span class="big num">${sum}</span> <span class="b">Punkte</span><p>${esc(r[1])}</p></div>`:`<p class="dim" style="margin-top:1rem">Wähle in jedem Bereich eine Antwort (${n.p.filter(Boolean).length} von ${k.f.length}).</p>`)+
+  '<p class="dim sm" style="margin-top:.8rem">Eine Skala ergänzt die fachliche Einschätzung, sie ersetzt sie nicht.</p>';
+},
+bmi(){return head("BMI-Rechner")+`<label class="lab" for="kg" style="margin-top:0">Gewicht in kg</label><input id="kg" inputmode="decimal" data-i="bmi"><label class="lab" for="cm">Größe in cm</label><input id="cm" inputmode="decimal" data-i="bmi"><div id="bmi"></div>`},
+more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
+stats(){
+  const t=today(),D=[...Array(14)].map((_,i)=>t-13+i),mx=Math.max(1,...D.map(d=>(S.log[d]||{n:0}).n));
+  const all=Object.values(S.log).reduce((a,l)=>[a[0]+l.n,a[1]+l.ok],[0,0]);
+  const hard=S.cards.filter(c=>c.s&&c.s.l>1).sort((a,b)=>b.s.l-a.s.l).slice(0,5);
+  return head("Statistik")+`<div class="cols"><div class="box"><div class="b num">${streak()}</div><span class="dim sm">Tage in Folge</span></div><div class="box"><div class="b num">${de(all[0])}</div><span class="dim sm">Antworten</span></div><div class="box"><div class="b num">${all[0]?Math.round(all[1]/all[0]*100)+" %":"–"}</div><span class="dim sm">gewusst</span></div></div>
+  <h2>Antworten der letzten 14 Tage</h2><div class="box"><div class="chart">${D.map(d=>{const n=(S.log[d]||{n:0}).n;return`<div aria-label="${dateDe(iso(d))}: ${n}">${n||""}<i style="height:${n/mx*78}%"></i>${+iso(d).slice(8)}</div>`}).join("")}</div></div>
+  <h2>Lernstand nach Kategorie</h2><div class="box">${S.cats.map(c=>{const L=S.cards.filter(x=>x.cat===c.id);return L.length?`<div style="margin-bottom:.9rem"><div class="row"><span class="dot" style="--c:${c.color}"></span><span class="grow">${esc(c.name)}</span><span class="dim sm">${L.filter(x=>level(x)>1).length} von ${L.length} gefestigt</span></div>${bar(L)}</div>`:""}).join("")}${legend()}</div>
+  ${hard.length?`<h2>Schwierige Karten</h2><div class="list">${hard.map(cardRow).join("")}</div>`:""}`;
+},
+events(){
+  const L=S.events.slice().sort((a,b)=>a.date<b.date?-1:1),t=today(),A=L.filter(e=>isoNum(e.date)>=t),B=L.filter(e=>isoNum(e.date)<t).reverse();
+  const r=e=>{const n=isoNum(e.date)-t;return`<button class="item" data-a="eventEdit" data-id="${esc(e.id)}"><span class="grow"><span class="b">${esc(e.title)}</span><br><span class="dim sm">${dateDe(e.date)}</span></span>${n>=0?`<span class="b">${inDays(n)}</span>`:""}</button>`};
+  return head("Prüfungen und Termine")+(L.length?(A.length?`<div class="list">${A.map(r).join("")}</div>`:"")+(B.length?`<h2>Vorbei</h2><div class="list">${B.map(r).join("")}</div>`:""):'<div class="empty">Trag deine nächste Klausur ein. Der Countdown erscheint dann auf der Startseite.</div>')+fab("Termin","eventEdit");
+},
+hours(){
+  const sum=a=>S.hours.filter(h=>h.area===a).reduce((x,h)=>x+h.h,0),pr=BEREICHE.slice(1).reduce((x,b)=>x+sum(b[0]),0);
+  const L=S.hours.slice().sort((a,b)=>a.date<b.date?1:-1),nm=a=>BEREICHE.find(b=>b[0]===a)[1];
+  const row=(n,h,z)=>`<div style="margin-bottom:1rem"><div class="row"><span class="grow">${esc(n)}</span><span class="dim sm num">${de(h)} von ${de(z)} h</span></div><div class="prog" style="margin:.4rem 0 0"><i style="width:${Math.min(100,h/z*100)}%"></i></div></div>`;
+  return head("Ausbildungsstunden")+`<div class="box">${row("Schule",sum("theorie"),2100)}${row("Praxis gesamt",pr,2500)}</div><h2>Praxiseinsätze</h2><div class="box">${BEREICHE.slice(1).map(b=>row(b[1],sum(b[0]),b[2])).join("")}<p class="dim sm">Richtwerte der generalistischen Ausbildung. Dein Ausbildungsplan kann abweichen. Diese Übersicht ersetzt nicht den offiziellen Nachweis.</p></div>
+  ${L.length?`<h2>Einträge</h2><div class="list">${L.map(h=>`<button class="item" data-a="hourEdit" data-id="${esc(h.id)}"><span class="grow"><span class="b">${esc(nm(h.area))}</span><br><span class="dim sm">${dateDe(h.date)}${h.note?" · "+esc(h.note):""}</span></span><span class="b num">${de(h.h)} h</span></button>`).join("")}</div>`:""}`+fab("Stunden","hourEdit");
+},
+notes(){
+  const L=S.notes.slice().sort((a,b)=>b.t-a.t);
+  return head("Notizen")+(L.length?`<div class="list">${L.map(n=>`<button class="item" data-a="noteEdit" data-id="${esc(n.id)}"><span class="grow"><span class="b">${esc(n.title||"Ohne Titel")}</span><br><span class="dim sm clip">${esc(n.text.slice(0,160))}</span></span></button>`).join("")}</div>`:'<div class="empty">Halte hier Zusammenfassungen, Merksätze oder Fragen für den Unterricht fest. Bitte keine Daten von Patientinnen und Patienten eintragen.</div>')+fab("Notiz","noteEdit");
+},
+settings(){
+  const s=S.set,sel=(k,v,t)=>`<button class="chip ${s[k]===v?"on":""}" data-a="set" data-k="${k}" data-val="${v}">${t}</button>`,demo=S.cards.filter(c=>c.demo).length;
+  return head("Einstellungen")+`<h2 style="margin-top:0">Lernen</h2><div class="box"><label class="lab" style="margin-top:0" for="goal">Tagesziel (Antworten)</label><input id="goal" type="number" inputmode="numeric" min="1" max="500" value="${s.goal}" data-c="num" data-k="goal"><label class="lab" for="np">Neue Karten pro Tag</label><input id="np" type="number" inputmode="numeric" min="0" max="500" value="${s.newPer}" data-c="num" data-k="newPer"></div>
+  <h2>Tägliche Erinnerung</h2><div class="box">${NAT?`<button class="row" style="width:100%;min-height:48px" data-a="rem" role="switch" aria-checked="${s.remOn}"><span class="grow">Ans Lernen erinnern</span><span class="sw ${s.remOn?"on":""}"></span></button><label class="lab" for="rt">Uhrzeit</label><input id="rt" type="time" value="${s.remTime}" data-c="time">`:'<p class="dim">Die Erinnerung gibt es nur in der installierten App.</p>'}</div>
+  <h2>Darstellung</h2><div class="box"><div class="lab" style="margin-top:0">Design</div><div class="chips w">${sel("theme","auto","Wie am Handy")}${sel("theme","light","Hell")}${sel("theme","dark","Dunkel")}</div><div class="lab">Schriftgröße</div><div class="chips w">${sel("size",14,"Klein")}${sel("size",16,"Normal")}${sel("size",18,"Groß")}${sel("size",20,"Sehr groß")}</div></div>
+  <h2>Sicherung</h2><div class="box"><p class="dim sm">Alles bleibt nur auf diesem Gerät. Speichere ab und zu eine Sicherung und kopiere sie auf ein anderes Gerät.</p><div class="btns"><button class="btn p" data-a="backup">Sichern</button><button class="btn" data-a="restore">Wiederherstellen</button></div></div>
+  ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("undo","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
+  <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${demo?item("x","Beispielkarten löschen",pl(demo,"mitgelieferte Karte","mitgelieferte Karten"),"delDemo"):item("plus","Beispielkarten zurückholen","","addDemo")}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
+  <p class="dim sm" style="margin-top:1.2rem">PflegeLern ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
+},
+learn(){
+  const s=sess;if(!s)return head("Lernen");
+  const id=s.q[0];
+  if(!id)return head(s.free?"Frei üben":"Lernen")+`<div class="card" style="--c:#1f7a53"><div class="top">Runde beendet</div><div class="in"><div class="big num">${s.good} von ${s.n}</div><p class="dim">Antworten gewusst</p>${s.bad.size?`<p style="margin-top:.8rem">${pl(s.bad.size,"Karte war","Karten waren")} noch unsicher.</p>`:""}</div></div><div class="btns">${s.bad.size?'<button class="btn" data-a="badAgain">Unsichere üben</button>':""}<button class="btn p" data-a="back">Fertig</button></div>${s.hist.length?`<button class="btn" style="margin-top:.6rem" data-a="undo">Letzte Bewertung ändern</button>`:""}`;
+  const c=card(id),k=cat(c.cat),rev=s.rev,pc=s.done/(s.done+s.q.length)*100;
+  const q=rev?c.a:c.q,a=rev?c.q:c.a,im=IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Karte">`:"";
+  return`<div class="head"><button class="ic" data-a="back" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Noch ${s.q.length}</span>${s.hist.length?`<button class="ic" data-a="undo" aria-label="Letzte Bewertung rückgängig">${I("undo")}</button>`:""}<button class="ic" data-a="favS" aria-label="Merken" aria-pressed="${!!c.fav}">${I("star",c.fav)}</button><button class="ic" data-a="cardEdit" data-id="${esc(c.id)}" aria-label="Karte bearbeiten">${I("edit")}</button></div><div class="prog"><i style="width:${pc}%"></i></div>
+  <button class="card study" style="--c:${k.color}" data-a="flip"><span class="top"><span class="grow">${esc(k.name)}</span>${esc(c.topic)}</span><span class="in"><span class="q pre">${esc(q)}</span>${rev?"":im}${s.open?`<span class="a pre" style="display:block">${esc(a)}</span>${rev?im:""}${c.n?`<span class="n pre" style="display:block">${esc(c.n)}</span>`:""}`:""}</span></button>
+  ${s.open?`<div class="rate">${s.free?`<button class="r0" style="grid-column:span 2" data-a="rate" data-r="0">Nicht gewusst</button><button class="r2" style="grid-column:span 2" data-a="rate" data-r="2">Gewusst</button>`:["Nochmal","Schwer","Gut","Einfach"].map((t,r)=>`<button class="r${r}" data-a="rate" data-r="${r}">${t}<small>${spanDe(plan(c,r).i)}</small></button>`).join("")}</div>`:`<button class="btn p" style="margin-top:1rem;min-height:62px" data-a="flip">Antwort zeigen</button>`}`;
+},
+quiz(){
+  const s=sess;if(!s||!s.qs)return head("Quiz");
+  if(s.end)return quizEnd(s);
+  const q=s.qs[s.i],c=q.c,ex=s.exam,done=!ex&&q.pick!=null;
+  return`<div class="head"><button class="ic" data-a="quizQuit" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Frage ${s.i+1} von ${s.qs.length}</span>${ex?`<span class="b num" id="tm">${mmss(s.until-Date.now())}</span>`:""}</div><div class="prog"><i style="width:${(s.i+(done?1:0))/s.qs.length*100}%"></i></div>
+  <div class="card" style="--c:${cat(c.cat).color}"><div class="top">${esc(cat(c.cat).name)}</div><div class="in" style="min-height:5rem"><div class="q pre">${esc(c.q)}</div>${IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Frage">`:""}</div></div>
+  ${q.o.map((o,j)=>`<button class="opt ${done?(j===q.ok?"ok":j===q.pick?"no":""):q.pick===j?"sel":""}" data-a="pick" data-j="${j}" ${done?"disabled":""}><span class="grow">${esc(o)}</span>${done&&j===q.ok?'<span class="b sm">Richtig</span>':done&&j===q.pick?'<span class="b sm">Falsch</span>':""}</button>`).join("")}
+  ${done&&c.n?`<div class="msg" style="background:var(--soft)">${esc(c.n)}</div>`:""}
+  ${ex?`<div class="btns"><button class="btn" data-a="qPrev" ${s.i?"":"disabled"}>Zurück</button><button class="btn p" data-a="qNext">${s.i<s.qs.length-1?"Weiter":"Abgeben"}</button></div>`:done?`<button class="btn p" style="margin-top:1rem" data-a="qNext">${s.i<s.qs.length-1?"Weiter":"Ergebnis zeigen"}</button>`:""}`;
+},
+calcList(){return head("Medikamentenrechnen")+`<div class="list">${item("train","Gemischte Aufgaben","Alle Themen durcheinander","calcGo",'data-k="*"')}${Object.keys(CALC).map(k=>item("calc",CALC[k].t,"","calcGo",`data-k="${k}"`)).join("")}</div>${S.calc.n?`<p class="dim" style="margin-top:1rem">Bisher ${S.calc.ok} von ${S.calc.n} Aufgaben richtig gelöst.</p>`:""}<p class="dim sm" style="margin-top:.6rem">Alle Aufgaben sind erfundene Übungen, keine Dosierungsempfehlungen.</p>`},
+calc(n){
+  const q=n.q;return head(CALC[q.k].t)+`<div class="card" style="--c:#2b4acb"><div class="top">Aufgabe</div><div class="in"><div class="q" style="font-size:1.12rem">${esc(q.txt)}</div></div></div>
+  <label class="lab" for="ca">Ergebnis in ${esc(q.u)}</label><input id="ca" inputmode="${q.neg?"text":"decimal"}" autocomplete="off" value="${esc(n.in||"")}" ${n.res!=null?"disabled":""}>${q.hint?`<p class="dim sm" style="margin-top:.4rem">${esc(q.hint)}</p>`:""}
+  ${n.res==null?`<div class="btns"><button class="btn" data-a="calcShow">Lösung zeigen</button><button class="btn p" data-a="calcCheck">Prüfen</button></div>`
+  :`<div class="msg ${n.res?"ok":"no"}"><p class="b">${n.res?"Richtig!":"Lösung"}: ${de(q.a)} ${esc(q.u)}</p><p class="pre" style="margin-top:.5rem">${esc(q.s)}</p></div><button class="btn p" style="margin-top:1rem" data-a="calcNext">Nächste Aufgabe</button>`}`;
+}
+};
+const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip">${esc(c.q)}</span><span class="dim sm clip">${esc(c.a)}</span></span></button><button class="ic" data-a="fav" data-id="${esc(c.id)}" aria-label="Merken" aria-pressed="${!!c.fav}">${I("star",c.fav)}</button></div>`;
+const hit=(c,s)=>!s||(c.q+" "+c.a+" "+c.n+" "+c.topic).toLowerCase().includes(s.toLowerCase());
+function cardList(n){const L=S.cards.filter(c=>c.cat===n.id&&(!n.t||(n.t==="*fav"?c.fav:c.topic===n.t))&&hit(c,n.s));return L.length?`<div class="list">${L.map(cardRow).join("")}</div>`:'<p class="empty">Keine passende Karte gefunden.</p>'}
+function knowList(s){const q=s.toLowerCase(),L=WISSEN.map(w=>[w[0],!q||w[0].toLowerCase().includes(q)?w[1]:w[1].filter(r=>r.join(" ").toLowerCase().includes(q))]).filter(w=>w[1].length);
+  return L.length?L.map(w=>`<details ${q?"open":""}><summary>${esc(w[0])}</summary><div><table>${w[1].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table></div></details>`).join(""):'<p class="empty">Dazu gibt es keinen Eintrag.</p>'}
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+pad(s%60)};
+function quizEnd(s){
+  const ok=s.qs.filter(q=>q.pick===q.ok).length,p=Math.round(ok/s.qs.length*100),bad=s.qs.filter(q=>q.pick!==q.ok);
+  const g=p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
+  return head(s.exam?"Prüfungsergebnis":"Quiz beendet")+`<div class="card" style="--c:${p>=50?"#1f7a53":"#b3364b"}"><div class="top">${s.late?"Die Zeit ist abgelaufen":"Auswertung"}</div><div class="in" style="min-height:0"><div class="big num">${p} %</div><p>${ok} von ${s.qs.length} richtig${s.exam?`, etwa Note ${g}`:""}</p>${s.exam?'<p class="dim sm">Richtwert nach einem üblichen 100-Punkte-Schlüssel. Deine Schule kann anders bewerten.</p>':""}</div></div>
+  <div class="btns">${bad.length?'<button class="btn" data-a="badQuiz">Fehler üben</button>':""}<button class="btn p" data-a="back">Fertig</button></div>
+  ${bad.length?`<h2>Das solltest du wiederholen</h2>${bad.map(q=>`<div class="box" style="margin-top:.6rem"><p class="b">${esc(q.c.q)}</p><p class="sm" style="color:var(--bad);margin-top:.3rem">${q.pick==null?"Nicht beantwortet":"Deine Antwort: "+esc(q.o[q.pick])}</p><p class="sm" style="color:var(--ok)">Richtig: ${esc(q.o[q.ok])}</p></div>`).join("")}`:""}`;
+}
+
+/* ---------- Medikamentenrechnen ---------- */
+const CALC={
+tropf:{t:"Tropfgeschwindigkeit",g(){const v=pick([250,500,1000]),h=pick([2,3,4,5,6,8,10]),x=v*20/(h*60);return{txt:`Eine Infusion mit ${de(v)} ml soll in ${h} Stunden einlaufen. Wie viele Tropfen pro Minute stellst du ein? (1 ml = 20 Tropfen)`,a:Math.round(x),u:"Tropfen/min",hint:"Runde auf ganze Tropfen.",s:`${de(v)} ml × 20 = ${de(v*20)} Tropfen\n${h} h × 60 = ${h*60} Minuten\n${de(v*20)} ÷ ${h*60} = ${de(x)}${Number.isInteger(x)?"":" ≈ "+Math.round(x)}`}}},
+pumpe:{t:"Laufrate der Infusionspumpe",g(){const m=pick([15,20,30,45,60,120,240]),r=pick([40,60,80,100,120,200]),v=r*m/60;return{txt:`${de(v)} ml sollen in ${m} Minuten über eine Infusionspumpe laufen. Welche Laufrate stellst du ein?`,a:r,u:"ml/h",s:`${de(v)} ml ÷ ${m} min × 60 min = ${r} ml/h`}}},
+volumen:{t:"Volumen aus der Ampulle",g(){const c=pick([2,4,5,10,20,50]),ml=pick([1,2,5,10]),x=pick([.5,.6,.8,1,1.5,2,2.5].filter(z=>z<ml||z===ml));return{txt:`Angeordnet sind ${de(c*x)} mg eines Wirkstoffs. Die Ampulle enthält ${de(c*ml)} mg in ${ml} ml. Wie viel ml ziehst du auf?`,a:x,u:"ml",s:`${de(c*ml)} mg ÷ ${ml} ml = ${c} mg pro ml\n${de(c*x)} mg ÷ ${c} mg/ml = ${de(x)} ml`}}},
+tablette:{t:"Anzahl der Tabletten",g(){const t=pick([5,10,20,50,100,250]),x=pick([.5,1.5,2,2.5,3]);return{txt:`Angeordnet sind ${de(t*x)} mg. Eine teilbare Tablette enthält ${t} mg. Wie viele Tabletten sind das?`,a:x,u:"Tabletten",s:`${de(t*x)} mg ÷ ${t} mg = ${de(x)}`}}},
+gewicht:{t:"Dosis nach Körpergewicht",g(){const kg=pick([12,15,18,20,24,30,60]),d=pick([10,15,20,30]),n=pick([2,3]);return{txt:`Ein Mensch wiegt ${kg} kg. Angeordnet sind ${d} mg pro kg Körpergewicht am Tag, verteilt auf ${n} gleiche Gaben. Wie viel mg hat eine Gabe?`,a:kg*d/n,u:"mg",s:`${kg} kg × ${d} mg = ${de(kg*d)} mg am Tag\n${de(kg*d)} mg ÷ ${n} = ${de(kg*d/n)} mg pro Gabe`}}},
+perfusor:{t:"Spritzenpumpe",g(){const c=pick([1,2,5,10]),r=pick([.5,1,1.5,2,3,4]);return{txt:`Eine 50-ml-Spritze enthält ${de(c*50)} mg eines Wirkstoffs. Angeordnet sind ${de(c*r)} mg pro Stunde. Welche Laufrate stellst du ein?`,a:r,u:"ml/h",s:`${de(c*50)} mg ÷ 50 ml = ${c} mg pro ml\n${de(c*r)} mg/h ÷ ${c} mg/ml = ${de(r)} ml/h`}}},
+desinf:{t:"Desinfektionslösung ansetzen",g(){const p=pick([.25,.5,1,2,3]),l=pick([2,4,5,8,10]);return{txt:`Du sollst ${l} Liter einer ${de(p)}-prozentigen Desinfektionslösung ansetzen. Wie viel ml Konzentrat brauchst du?`,a:Math.round(l*p*10*100)/100,u:"ml",s:`${l} Liter = ${de(l*1000)} ml\n${de(l*1000)} ml × ${de(p)} ÷ 100 = ${de(l*p*10)} ml Konzentrat\nDazu ${de(l*1000-l*p*10)} ml Wasser.`}}},
+bilanz:{t:"Flüssigkeitsbilanz",g(){const a=pick([800,1000,1200,1500]),b=pick([500,750,1000]),c=pick([1100,1300,1400,1800,2100]),d=pick([100,150,200]);return{txt:`Einfuhr: ${de(a)} ml getrunken, ${de(b)} ml Infusion. Ausfuhr: ${de(c)} ml Urin, ${d} ml Drainage. Wie lautet die Bilanz?`,a:a+b-c-d,u:"ml",neg:1,hint:"Bei negativer Bilanz ein Minus davor setzen.",s:`Einfuhr: ${de(a)} + ${de(b)} = ${de(a+b)} ml\nAusfuhr: ${de(c)} + ${d} = ${de(c+d)} ml\n${de(a+b)} − ${de(c+d)} = ${de(a+b-c-d)} ml`}}}
+};
+function newCalc(k){const kk=k==="*"?pick(Object.keys(CALC)):k;return{k:kk,...CALC[kk].g()}}
+function numDe(t){t=t.replace(/[\s+]/g,"").replace(/[−–]/g,"-");if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");return/^-?\d*\.?\d+$/.test(t)?parseFloat(t):NaN}
+
+/* ---------- Fenster und Meldungen ---------- */
+let undoFn=null,toT,okFn=null,dirty=false;
+function toast(t,u){undoFn=u||null;$("#toast").innerHTML=`<span class="grow">${esc(t)}</span>${u?'<button data-a="toastUndo">Rückgängig</button>':""}`;$("#toast").hidden=false;clearTimeout(toT);toT=setTimeout(()=>{$("#toast").hidden=true},u?6000:3200)}
+function sheet(h){dirty=false;$("#ov").innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;$("#ov").hidden=false;document.body.classList.add("lock")}
+function closeSheet(){$("#ov").hidden=true;$("#ov").innerHTML="";document.body.classList.remove("lock");okFn=null;dirty=false}
+const sh=t=>`<div class="row"><h2 class="grow" style="margin:0;font-size:1.25rem">${esc(t)}</h2><button class="ic" data-a="close" aria-label="Schließen">${I("x")}</button></div>`;
+function ask(t,p,b,f){sheet(`<h2 style="margin:0 0 .5rem;font-size:1.25rem">${esc(t)}</h2><p>${esc(p)}</p><div class="btns"><button class="btn" data-a="close">Abbrechen</button><button class="btn d" data-a="ok">${esc(b)}</button></div>`);okFn=f}
+// Fenster mit ungespeicherten Eingaben nicht versehentlich schließen
+function tryClose(){if(dirty&&!$("#keep")){const d=document.createElement("div");d.id="keep";d.className="msg w";d.innerHTML='<p class="b">Eingaben verwerfen?</p><div class="btns"><button class="btn" data-a="keep">Weiter schreiben</button><button class="btn d" data-a="close">Verwerfen</button></div>';$(".sheet").append(d);d.scrollIntoView()}else if(!$("#keep"))closeSheet()}
+
+let ed=null;
+function cardSheet(id,cid){
+  const c=id?card(id):{cat:cid||(ed&&cat(ed.last).id&&ed.last)||S.cats[0].id,topic:"",q:"",a:"",n:"",w:[]};
+  ed={id,cat:c.cat,img:id?IMG[id]||"":"",last:c.cat};
+  sheet(sh(id?"Karte bearbeiten":"Neue Karte")+`<label for="eq">Frage oder Begriff</label><textarea id="eq">${esc(c.q)}</textarea><label for="ea">Antwort</label><textarea id="ea">${esc(c.a)}</textarea>
+  <div class="lab">Kategorie</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===c.cat?"on":""}" data-a="edCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div>
+  <label for="et">Thema (freiwillig)</label><input id="et" value="${esc(c.topic)}" placeholder="z. B. Herz" maxlength="80"><div class="chips" id="etops" style="margin-top:.4rem">${topicChips(c.cat)}</div>
+  <label for="en">Erklärung oder Eselsbrücke (freiwillig)</label><textarea id="en">${esc(c.n)}</textarea>
+  <div class="lab">Bild (freiwillig)</div><div id="eimg">${edImg()}</div>
+  <details ${c.w.length?"open":""}><summary>Falsche Antworten fürs Quiz</summary><div><p class="dim sm">Lässt du sie leer, nimmt das Quiz Antworten von anderen Karten.</p>${[0,1,2].map(i=>`<input id="ew${i}" style="margin-top:.5rem" aria-label="Falsche Antwort ${i+1}" placeholder="Falsche Antwort ${i+1}" value="${esc(c.w[i]||"")}">`).join("")}</div></details>
+  <p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p>
+  <div class="btns">${id?`<button class="btn d" data-a="cardDel">Löschen</button>`:`<button class="btn" data-a="cardSaveNext">Speichern + nächste</button>`}<button class="btn p" data-a="cardSave">Speichern</button></div>`);
+}
+const topicChips=cid=>[...new Set(S.cards.filter(c=>c.cat===cid&&c.topic).map(c=>c.topic))].map(t=>`<button class="chip" data-a="edTopic" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+const edImg=()=>ed.img?`<img class="prev" src="${ed.img}" alt="Ausgewähltes Bild"><button class="btn" style="margin-top:.5rem" data-a="imgDel">Bild entfernen</button>`:'<button class="btn" data-a="imgAdd">Bild auswählen</button>';
+function saveCard(){
+  const q=val("#eq"),a=val("#ea");if(!q||!a){$("#eerr").textContent="Bitte Frage und Antwort ausfüllen.";(q?$("#ea"):$("#eq")).focus();return false}
+  const f={cat:ed.cat,topic:val("#et"),q,a,n:val("#en"),w:[0,1,2].map(i=>val("#ew"+i)).filter(Boolean)};
+  let c=ed.id&&card(ed.id);if(c)Object.assign(c,f);else{c={id:uid(),...f};S.cards.push(c)}
+  if((IMG[c.id]||"")!==ed.img){const old=IMG[c.id];if(ed.img)IMG[c.id]=ed.img;else delete IMG[c.id];if(!writeStore("bilder",IMG)){if(old)IMG[c.id]=old;else delete IMG[c.id]}}
+  save(true);ed.last=ed.cat;return true;
+}
+function chooseFile(accept,f){const i=document.createElement("input");i.type="file";i.accept=accept;i.style.display="none";document.body.append(i);i.onchange=()=>{const x=i.files[0];i.remove();if(x)f(x)};i.oncancel=()=>i.remove();i.click()}
+const readAs=(f,m)=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=n;r[m](f)});
+async function shrink(f){const u=await readAs(f,"readAsDataURL"),im=new Image();await new Promise((y,n)=>{im.onload=y;im.onerror=n;im.src=u});const k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78)}
+function saveFile(name,txt){
+  if(NAT){const p=NAT.backup(name,txt);toast(p?"Gespeichert unter "+p:"Die Datei konnte nicht gespeichert werden.")}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("Datei wird heruntergeladen")}
+}
+const stamp=()=>{const d=new Date();return iso(dnum(d))+"_"+pad(d.getHours())+pad(d.getMinutes())};
+function readJson(f,done){readAs(f,"readAsText").then(t=>done(JSON.parse(t.replace(/^\uFEFF/,"")))).catch(()=>toast("Diese Datei kann nicht gelesen werden."))}
+function importDeck(d){
+  const names=arr(d.cats),n0=S.cards.length,map={};
+  names.forEach(c=>{let k=S.cats.find(x=>x.name.toLowerCase()===str(c.name,80).toLowerCase());if(!k){k={id:uid(),name:str(c.name,80)||"Importiert",color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:pick(COLORS)};S.cats.push(k)}map[c.id]=k.id});
+  const tmp=clean({cats:names,cards:d.cards}),im=cleanImg(d.img);let bi=false;
+  tmp.cards.forEach(c=>{const k=map[c.cat]||S.cats[0].id;if(S.cards.some(x=>x.cat===k&&x.q===c.q&&x.a===c.a))return;const id=uid();S.cards.push({id,cat:k,topic:c.topic,q:c.q,a:c.a,n:c.n,w:c.w});if(im[c.id]){IMG[id]=im[c.id];bi=true}});
+  if(bi)writeStore("bilder",IMG);save(true);closeSheet();render();const z=S.cards.length-n0;toast(z?pl(z,"Karte","Karten")+" eingelesen":"Keine neuen Karten gefunden");
+}
+function applySet(){
+  const dk=S.set.theme==="dark"||S.set.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches;
+  document.documentElement.classList.toggle("dark",dk);document.documentElement.style.fontSize=S.set.size+"px";
+  if(NAT)NAT.theme(dk);
+}
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applySet);
+const setRem=()=>{if(NAT){const t=S.set.remTime.split(":");NAT.reminder(S.set.remOn,+t[0],+t[1])}};
+window.pflegelernRemDenied=()=>{S.set.remOn=false;setRem();save();if(view().v==="settings")render();toast("Bitte Benachrichtigungen in den Handy-Einstellungen erlauben.")};
+
+/* ---------- Updates ---------- */
+// Eine geladene Version wird übernommen, sobald die Startseite offen ist. So unterbricht sie kein Lernen.
+window.pflegelernUpdate=(r,hand)=>{
+  if(r==="neu"){updReady=true;if(hand)toast("Neue Version geladen. Sie startet auf der Seite „Heute“.");else if(view().v==="home"&&$("#ov").hidden)render()}
+  else if(hand)toast(r==="aktuell"?"Du hast schon die neueste Version.":"Updates sind gerade nicht erreichbar. Prüfe bitte die Internetverbindung.");
+};
+
+/* ---------- Sitzungen ---------- */
+function startLearn(ids,free,rev){sess={q:ids,free,rev,done:0,n:0,good:0,bad:new Set(),hist:[],open:false};if(view().v==="learn")render();else go("learn")}
+let su=null;
+function setup(kind,cid){
+  su={kind,cid:cid||"",n:kind==="exam"?20:10,min:20,f:"all",rev:false};drawSetup();
+}
+function pool(){
+  if(su.kind!=="free")return quizCards(su.cid);
+  return S.cards.filter(c=>(!su.cid||c.cat===su.cid)&&(su.f==="all"||su.f==="fav"&&c.fav||su.f==="hard"&&c.s&&(c.s.l>0||c.s.i<7)));
+}
+function drawSetup(){
+  const n=pool().length,ch=(k,v,t)=>`<button class="chip ${su[k]===v?"on":""}" data-a="su" data-k="${k}" data-val="${esc(v)}">${esc(t)}</button>`;
+  const y=$(".sheet")?$(".sheet").scrollTop:0;
+  sheet(sh({free:"Frei üben",quiz:"Quiz",exam:"Prüfung simulieren"}[su.kind])+`<div class="lab">Kategorie</div><div class="chips w">${ch("cid","","Alle")}${S.cats.map(c=>ch("cid",c.id,c.name)).join("")}</div>
+  ${su.kind==="free"?`<div class="lab">Welche Karten?</div><div class="chips w">${ch("f","all","Alle")}${ch("f","fav","Gemerkte")}${ch("f","hard","Noch unsichere")}</div><div class="lab">Richtung</div><div class="chips w">${ch("rev",false,"Frage zuerst")}${ch("rev",true,"Antwort zuerst")}</div>`:""}
+  <div class="lab">Anzahl</div><div class="chips w">${[10,20,30,50].map(x=>ch("n",x,String(x))).join("")}${ch("n",9999,"Alle")}</div>
+  ${su.kind==="exam"?`<div class="lab">Zeit</div><div class="chips w">${[10,20,30,60].map(x=>ch("min",x,x+" Minuten")).join("")}</div>`:""}
+  <button class="btn p" style="margin-top:1.4rem" data-a="suGo" ${n?"":"disabled"}>${n?`Mit ${pl(Math.min(n,su.n),"Karte","Karten")} starten`:"Keine passenden Karten"}</button>`);
+  $(".sheet").scrollTop=y;
+}
+function startQuiz(L,exam,min){
+  sess={exam,i:0,until:Date.now()+min*6e4,qs:L.map(c=>{const o=shuffle([c.a,...wrongFor(c)]);return{c:{...c},o,ok:o.indexOf(c.a),pick:null}})};
+  if(view().v==="quiz")render();else go("quiz");
+  if(exam){clearInterval(tick);tick=setInterval(()=>{const m=sess.until-Date.now();if(m<=0){sess.late=true;closeSheet();endQuiz()}else if($("#tm"))$("#tm").textContent=mmss(m)},500)}
+}
+function endQuiz(){clearInterval(tick);if(sess.end)return;if(sess.exam)sess.qs.forEach(q=>{if(q.pick!=null)count(q.pick===q.ok)});sess.end=true;render();scrollTo(0,0)}
+function calcDone(r,given){const n=view();n.in=given;n.res=r;S.calc.n++;if(r)S.calc.ok++;count(r);render()}
+
+/* ---------- Aktionen ---------- */
+const delWith=(list,id,name)=>{const i=S[list].findIndex(x=>x.id===id);if(i<0)return;const o=S[list].splice(i,1)[0];save(true);closeSheet();render();toast(name+" gelöscht",()=>{S[list].splice(i,0,o);save(true);render()})};
+const A={
+tab:d=>tab(d.v),back:()=>goBack(),go:d=>go(d.v,{id:d.id,k:d.k}),close:()=>closeSheet(),keep:()=>$("#keep").remove(),
+ok(){const f=okFn;closeSheet();if(f)f()},toastUndo(){$("#toast").hidden=true;const f=undoFn;undoFn=null;if(f)f()},
+topic(d){view().t=d.t;render()},
+fav(d){const c=card(d.id);if(c.fav)delete c.fav;else c.fav=1;save();render()},
+favS(){A.fav({id:sess.q[0]})},
+cardNew:d=>cardSheet(null,d.id),cardEdit:d=>cardSheet(d.id),
+edCat(d){ed.cat=d.id;dirty=true;document.querySelectorAll("#ecats .chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id));$("#etops").innerHTML=topicChips(d.id)},
+edTopic(d){$("#et").value=d.t;dirty=true},
+imgAdd(){chooseFile("image/*",f=>shrink(f).then(u=>{if(!$("#eimg"))return;ed.img=u;dirty=true;$("#eimg").innerHTML=edImg()}).catch(()=>toast("Dieses Bild kann nicht geöffnet werden.")))},
+imgDel(){ed.img="";dirty=true;$("#eimg").innerHTML=edImg()},
+cardSave(){if(saveCard()){closeSheet();render();toast("Karte gespeichert")}},
+cardSaveNext(){const t=val("#et");if(saveCard()){render();cardSheet(null,ed.last);$("#et").value=t;$("#eq").focus();toast("Gespeichert")}},
+cardDel(){const id=ed.id,i=S.cards.findIndex(c=>c.id===id),c=S.cards[i],im=IMG[id],q0=sess&&sess.q;S.cards.splice(i,1);if(q0)sess.q=q0.filter(x=>x!==id);if(sess&&sess.hist)sess.hist=sess.hist.filter(h=>h.id!==id);if(im){delete IMG[id];writeStore("bilder",IMG)}if(sess)sess.open=false;save(true);closeSheet();render();
+  toast("Karte gelöscht",()=>{S.cards.splice(i,0,c);if(im){IMG[id]=im;writeStore("bilder",IMG)}save(true);render()})},
+catEdit(d){const c=d.id?cat(d.id):{name:"",color:COLORS[S.cats.length%COLORS.length]};ed={cid:d.id,color:c.color,last:d.id};
+  sheet(sh(d.id?"Kategorie bearbeiten":"Neue Kategorie")+`<label for="cn">Name</label><input id="cn" maxlength="80" value="${esc(c.name)}"><div class="lab">Farbe</div><div class="colors">${COLORS.map((k,i)=>`<button style="--c:${k}" class="${k===c.color?"on":""}" data-a="color" data-k="${k}" aria-label="Farbe ${i+1}"></button>`).join("")}</div><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><button class="btn p" style="margin-top:.6rem" data-a="catSave">Speichern</button>${d.id?`<div class="btns"><button class="btn" data-a="catShare">Als Datei teilen</button><button class="btn d" data-a="catDel">Löschen</button></div>`:""}`)},
+color(d,b){ed.color=d.k;dirty=true;document.querySelectorAll(".colors button").forEach(x=>x.classList.toggle("on",x===b))},
+catSave(){const n=val("#cn");if(!n){$("#eerr").textContent="Bitte einen Namen eingeben.";return}if(S.cats.some(c=>c.id!==ed.cid&&c.name.toLowerCase()===n.toLowerCase())){$("#eerr").textContent="Diese Kategorie gibt es schon.";return}if(ed.cid)Object.assign(cat(ed.cid),{name:n,color:ed.color});else S.cats.push({id:uid(),name:n,color:ed.color});save(true);closeSheet();render()},
+catShare(){const c=cat(ed.cid),L=S.cards.filter(x=>x.cat===c.id),im={};L.forEach(x=>{if(IMG[x.id])im[x.id]=IMG[x.id]});saveFile("Karten_"+c.name.replace(/[^\wäöüÄÖÜß-]+/g,"_")+".json",JSON.stringify({typ:"pflegelern-karten",cats:[c],cards:L.map(({s,fav,demo,...r})=>r),img:im}));closeSheet()},
+catDel(){const id=ed.cid,n=S.cards.filter(c=>c.cat===id).length;if(S.cats.length<2){$("#eerr").textContent="Die letzte Kategorie kann nicht gelöscht werden.";return}
+  ask("Kategorie löschen?",n?`„${cat(id).name}“ und ${n===1?"die eine Karte":"alle "+n+" Karten"} darin werden gelöscht. Das kann nicht rückgängig gemacht werden.`:`„${cat(id).name}“ wird gelöscht.`,"Löschen",()=>{S.cards.filter(c=>c.cat===id).forEach(c=>delete IMG[c.id]);S.cards=S.cards.filter(c=>c.cat!==id);S.cats=S.cats.filter(c=>c.id!==id);writeStore("bilder",IMG);save(true);tab("cats")})},
+learn(d){const L=dueList(d.id).map(c=>c.id);if(L.length)startLearn(L,false,false);else if(S.cards.some(c=>!d.id||c.cat===d.id)){toast("Heute ist hier nichts mehr dran. Du kannst frei üben.");setup("free",d.id)}else toast("Hier sind noch keine Karten.")},
+free:d=>setup("free",d.id),quizSetup:d=>setup("quiz",d.id),examSetup:()=>setup("exam"),
+su(d){su[d.k]=d.k==="rev"?d.val==="true":d.k==="n"||d.k==="min"?+d.val:d.val;drawSetup()},
+suGo(){const L=shuffle(pool()).slice(0,su.n),s=su;if(!L.length)return;closeSheet();if(s.kind==="free")startLearn(L.map(c=>c.id),true,s.rev);else startQuiz(L,s.kind==="exam",s.min)},
+flip(){sess.open=!sess.open;render()},
+rate(d){const r=+d.r,s=sess,id=s.q.shift(),c=card(id),neu=!c.s;
+  s.hist.push({id,s:c.s?{...c.s}:null,bad:new Set(s.bad),q:[id,...s.q],done:s.done,n:s.n,good:s.good,day:today(),neu:neu&&!s.free,ok:r>0});
+  if(!s.free){c.s=plan(c,r);if(neu)logT().neu++}
+  s.n++;if(r>0){s.good++;s.done++}else{s.bad.add(id);s.q.splice(Math.min(4,s.q.length),0,id)}
+  s.open=false;count(r>0);render();scrollTo(0,0)},
+undo(){const s=sess,h=s.hist.pop();if(!h)return;const c=card(h.id),l=S.log[h.day];if(!s.free){if(h.s)c.s=h.s;else delete c.s}l.n--;if(h.ok)l.ok--;if(h.neu)l.neu--;Object.assign(s,{q:h.q.filter(card),bad:h.bad,done:h.done,n:h.n,good:h.good,open:true});save();render()},
+badAgain(){startLearn(shuffle([...sess.bad].filter(card)),true,sess.rev)},
+badQuiz(){const L=sess.qs.filter(q=>q.pick!==q.ok).map(q=>q.c.id).filter(card);NAV.pop();if(L.length)startLearn(shuffle(L),true,false);else render()},
+pick(d){const q=sess.qs[sess.i];if(!sess.exam&&q.pick!=null)return;q.pick=+d.j;if(!sess.exam)count(q.pick===q.ok);render()},
+qPrev(){if(sess.i){sess.i--;render()}},
+qNext(){if(sess.i<sess.qs.length-1){sess.i++;render();scrollTo(0,0)}else{const o=sess.exam?sess.qs.filter(q=>q.pick==null).length:0;if(o)ask("Prüfung abgeben?",(o===1?"Eine Frage ist":o+" Fragen sind")+" noch nicht beantwortet.","Abgeben",endQuiz);else endQuiz()}},
+quizQuit(){if(sess.exam&&!sess.end)ask("Prüfung abbrechen?","Deine Antworten werden nicht ausgewertet.","Abbrechen und verlassen",()=>{sess.end=true;back()});else back()},
+calcList:()=>go("calcList"),calcGo(d){go("calc",{k:d.k,q:newCalc(d.k)})},
+calcCheck(){const t=val("#ca"),x=numDe(t);if(isNaN(x)){toast("Bitte eine Zahl eingeben.");return}calcDone(Math.abs(x-view().q.a)<.0051,t)},
+calcShow(){calcDone(false,val("#ca"))},
+calcNext(){const n=view();NAV[NAV.length-1]={v:"calc",k:n.k,q:newCalc(n.k)};render();scrollTo(0,0)},
+scalePick(d){view().p[+d.i2]=+d.j;render()},
+eventEdit(d){const e=S.events.find(x=>x.id===d.id)||{title:"",date:""};ed={id:d.id};sheet(sh(d.id?"Termin bearbeiten":"Neuer Termin")+`<label for="vt">Was steht an?</label><input id="vt" value="${esc(e.title)}" placeholder="z. B. Klausur Anatomie" maxlength="200"><label for="vd">Datum</label><input id="vd" type="date" value="${e.date}"><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><div class="btns">${d.id?'<button class="btn d" data-a="eventDel">Löschen</button>':""}<button class="btn p" data-a="eventSave">Speichern</button></div>`)},
+eventSave(){const t=val("#vt"),d=val("#vd");if(!t||!okDate(d)){$("#eerr").textContent="Bitte Titel und Datum eingeben.";return}const e=S.events.find(x=>x.id===ed.id);if(e)Object.assign(e,{title:t,date:d});else S.events.push({id:uid(),title:t,date:d});save(true);closeSheet();render()},
+eventDel(){delWith("events",ed.id,"Termin")},
+hourEdit(d){const e=S.hours.find(x=>x.id===d.id)||{area:(S.hours[S.hours.length-1]||{area:"theorie"}).area,date:iso(today()),h:"",note:""};ed={id:d.id};sheet(sh(d.id?"Stunden bearbeiten":"Stunden eintragen")+`<label for="ha">Bereich</label><select id="ha">${BEREICHE.map(b=>`<option value="${b[0]}" ${b[0]===e.area?"selected":""}>${esc(b[1])}</option>`).join("")}</select><label for="hd">Datum</label><input id="hd" type="date" value="${e.date}"><label for="hh">Stunden</label><input id="hh" inputmode="decimal" value="${e.h===""?"":de(e.h).replace(/\./g,"")}" placeholder="z. B. 7,7"><p class="dim sm" style="margin-top:.4rem">Du kannst auch einen ganzen Block auf einmal eintragen.</p><label for="hn">Notiz (freiwillig)</label><input id="hn" value="${esc(e.note)}" maxlength="500"><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><div class="btns">${d.id?'<button class="btn d" data-a="hourDel">Löschen</button>':""}<button class="btn p" data-a="hourSave">Speichern</button></div>`)},
+hourSave(){const h=numDe(val("#hh")),d=val("#hd");if(!(h>0&&h<=2500)||!okDate(d)){$("#eerr").textContent="Bitte Datum und Stunden eingeben.";return}const o={area:$("#ha").value,date:d,h:Math.round(h*100)/100,note:val("#hn")},e=S.hours.find(x=>x.id===ed.id);if(e)Object.assign(e,o);else S.hours.push({id:uid(),...o});save(true);closeSheet();render()},
+hourDel(){delWith("hours",ed.id,"Eintrag")},
+noteEdit(d){const n=S.notes.find(x=>x.id===d.id)||{title:"",text:""};ed={id:d.id};sheet(sh(d.id?"Notiz":"Neue Notiz")+`<label for="nt">Titel</label><input id="nt" value="${esc(n.title)}" maxlength="200"><label for="nx">Text</label><textarea id="nx" style="min-height:40vh">${esc(n.text)}</textarea><div class="btns">${d.id?'<button class="btn d" data-a="noteDel">Löschen</button>':""}<button class="btn p" data-a="noteSave">Speichern</button></div>`)},
+noteSave(){const t=val("#nt"),x=val("#nx");if(!t&&!x){closeSheet();return}const n=S.notes.find(y=>y.id===ed.id),o={title:t,text:x,t:Date.now()};if(n)Object.assign(n,o);else S.notes.push({id:uid(),...o});save(true);closeSheet();render()},
+noteDel(){delWith("notes",ed.id,"Notiz")},
+set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
+rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
+backup(){saveFile("PflegeLern_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
+restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine PflegeLern-Sicherung.");return}
+  const n=clean(d.daten);ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
+update(){toast("Suche nach Updates …");NAT.checkUpdate()},
+import(){ed={cat:view().v==="cat"?view().id:S.cats[0].id};sheet(sh("Karten einlesen")+`<p class="dim">Schreib pro Zeile eine Karte. Trenne Frage und Antwort mit einem Semikolon. Zwei Spalten aus Excel kannst du direkt einfügen.</p><label for="it">Karten</label><textarea id="it" style="min-height:26vh" placeholder="Dyspnoe; Atemnot\nHämaturie; Blut im Urin"></textarea><div class="lab">In welche Kategorie?</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===ed.cat?"on":""}" data-a="impCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div><button class="btn p" style="margin-top:1rem" data-a="impGo">Einlesen</button><button class="btn" style="margin-top:.6rem" data-a="impFile">Kartendatei öffnen</button>`)},
+impCat(d){ed.cat=d.id;document.querySelectorAll("#ecats .chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id))},
+impGo(){let bad=0;const L=[];val("#it").split(/\r?\n/).forEach(z=>{if(!z.trim())return;const i=z.includes("\t")?z.indexOf("\t"):z.indexOf(";"),q=z.slice(0,i).trim(),a=z.slice(i+1).trim();if(i<1||!q||!a)bad++;else L.push({id:uid(),cat:ed.cat,topic:"",q,a,n:"",w:[]})});if(!L.length){toast("Keine Zeile mit Frage; Antwort gefunden.");return}S.cards.push(...L);save(true);closeSheet();render();toast(pl(L.length,"Karte","Karten")+" eingelesen"+(bad?", "+pl(bad,"Zeile","Zeilen")+" übersprungen":""))},
+impFile(){chooseFile(".json,application/json",f=>readJson(f,d=>d.typ==="pflegelern-karten"?importDeck(d):toast("Das ist keine Kartendatei. Sicherungen spielst du in den Einstellungen ein.")))},
+delDemo(){ask("Beispielkarten löschen?","Alle mitgelieferten Karten und ihr Lernstand werden gelöscht, auch von dir bearbeitete. Deine eigenen Karten und alle Kategorien bleiben.","Löschen",()=>{S.cards.filter(c=>c.demo).forEach(c=>delete IMG[c.id]);S.cards=S.cards.filter(c=>!c.demo);writeStore("bilder",IMG);save(true);render()})},
+addDemo(){const f=fresh();f.cats.forEach(c=>{if(!S.cats.some(x=>x.id===c.id))S.cats.push(c)});S.cards.push(...f.cards);save(true);render();toast("Beispielkarten sind wieder da")},
+reset(){ask("Wirklich alles löschen?","Karten, Notizen, Termine, Stunden und Lernfortschritt werden gelöscht. Das kann nicht rückgängig gemacht werden. Speichere vorher am besten eine Sicherung.","Alles löschen",()=>{S=fresh();IMG={};sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home")})}
+};
+function goBack(){if(!$("#ov").hidden){tryClose();return true}if(view().v==="quiz"&&sess&&sess.exam&&!sess.end){A.quizQuit();return true}return back()}
+window.pflegelernBack=goBack;
+document.addEventListener("click",e=>{if(e.target.id==="ov"){tryClose();return}const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const k=b.dataset.a;if(k==="close"&&dirty&&!b.closest("#keep")){tryClose();return}if(A[k])A[k](b.dataset,b)});
+document.addEventListener("input",e=>{const v=e.target.value;if(e.target.closest(".sheet"))dirty=true;
+  switch(e.target.dataset.i){
+  case"gsearch":{const s=v.trim(),L=s?S.cards.filter(c=>hit(c,s)):[];$("#catl").hidden=!!s;$("#gres").innerHTML=s?`<p class="dim sm" style="margin:.8rem 0 .5rem">${pl(L.length,"Treffer","Treffer")}</p>${L.length?`<div class="list">${L.slice(0,100).map(cardRow).join("")}</div>`:""}`:"";break}
+  case"csearch":view().s=v.trim();$("#cl").innerHTML=cardList(view());break;
+  case"ksearch":$("#kl").innerHTML=knowList(v.trim());break;
+  case"bmi":{const k=numDe(val("#kg")),c=numDe(val("#cm")),ok=k>0&&k<500&&c>=50&&c<260,b=k/(c/100)**2;$("#bmi").innerHTML=ok?`<div class="msg" style="background:var(--soft)"><span class="big num">${b.toFixed(1).replace(".",",")}</span> <span class="b">kg/m²</span><p>${b<18.5?"Untergewicht":b<25?"Normalgewicht":b<30?"Übergewicht":"Adipositas"} nach WHO-Einteilung für Erwachsene</p><p class="dim sm">Bei älteren Menschen gelten oft andere Richtwerte. Muskeln und Ödeme verfälschen den Wert.</p></div>`:""}
+  }});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset.c==="num"){const k=t.dataset.k,n=Math.round(+t.value);S.set[k]=Math.min(500,Math.max(k==="goal"?1:0,t.value===""||!Number.isFinite(n)?SET0[k]:n));t.value=S.set[k];save()}else if(t.dataset.c==="time"&&/^\d\d:\d\d$/.test(t.value)){S.set.remTime=t.value;save();if(S.set.remOn)setRem()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ca"){e.preventDefault();A.calcCheck()}else if(e.key==="Escape")goBack()});
+load();applySet();render();
+if(S.ver!==VERSION){S.ver=VERSION;save(true);toast("PflegeLern ist jetzt auf Version "+VERSION)}
+if(NAT&&NAT.ready)NAT.ready();
+</script>
+</body>
+</html>
