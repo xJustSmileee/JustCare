@@ -19,8 +19,8 @@ const P={video:'<rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.
 const I=(n,f)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(f?' class="f"':"")+">"+P[n]+"</svg>";
 
 /* ---------- Designs ---------- */
-// [Kennung, Name, Farbe hinter der Statusleiste]
-const DESIGNS=[["klassisch","Klassisch"],["blumen","Blumenwiese","#f7dcd6"],["nacht","Sternennacht","#170b38"],["meer","Meer","#8fdcd8"],["teddy","Teddy-Praxis","#f8e6cb"]];
+// [Kennung, Name, Farbe hinter der Statusleiste hell, dunkel]
+const DESIGNS=[["klassisch","Klassisch"],["blumen","Blumenwiese","#f7dcd6","#3f1020"],["nacht","Sternennacht","#170b38","#170b38"],["meer","Meer","#8fdcd8","#0a3a4c"],["teddy","Teddy-Praxis","#f8e6cb","#45200f"]];
 const PICS=["home","cards","train","book","more","star","edit","quiz","exam","calc","cal","clock","note","chart","gear","scale"];
 const picPos=i=>`background-position:${i%4*33.3333}% ${Math.floor(i/4)*33.3333}%`;
 // Gemaltes Symbol des gewählten Designs, sonst das schlichte
@@ -190,7 +190,7 @@ scale(n){
 },
 bmi(){return head("BMI-Rechner")+`<label class="lab" for="kg" style="margin-top:0">Gewicht in kg</label><input id="kg" inputmode="decimal" data-i="bmi"><label class="lab" for="cm">Größe in cm</label><input id="cm" inputmode="decimal" data-i="bmi"><div id="bmi"></div>`},
 more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
-design(){return head("Design wählen")+`<div class="designs">${DESIGNS.map(d=>{const b=BILDER[d[0]];return`<button data-a="design" data-k="${d[0]}" class="${S.set.design===d[0]?"on":""}" aria-pressed="${S.set.design===d[0]}"><span class="v" style="${b?`background-image:url(${b.bg})`:"background:linear-gradient(#eef1f6 50%,#111724 50%)"}">${b?`<span class="pics ${d[0]==="nacht"?"nachtp":""}">${[0,1,5].map(i=>`<i class="pic" style="background-image:url(${b.ic});${picPos(i)}"></i>`).join("")}</span>`:""}</span><span class="t">${d[1]}</span></button>`}).join("")}</div>${S.set.design==="klassisch"?"":'<p class="dim sm" style="margin-top:1rem">Hell und Dunkel kannst du nur bei „Klassisch“ umstellen.</p>'}`},
+design(){return head("Design wählen")+`<div class="designs">${DESIGNS.map(d=>{const b=BILDER[d[0]];return`<button data-a="design" data-k="${d[0]}" class="${S.set.design===d[0]?"on":""}" aria-pressed="${S.set.design===d[0]}"><span class="v" style="${b?`background-image:url(${b.bg})`:"background:linear-gradient(#eef1f6 50%,#111724 50%)"}">${b?`<span class="pics ${d[0]==="nacht"?"nachtp":""}">${[0,1,5].map(i=>`<i class="pic" style="background-image:url(${b.ic});${picPos(i)}"></i>`).join("")}</span>`:""}</span><span class="t">${d[1]}</span></button>`}).join("")}</div><p class="dim sm" style="margin-top:1rem">Hell oder Dunkel stellst du unter Einstellungen → Darstellung ein. Die Sternennacht ist immer dunkel.</p>`},
 stats(){
   const t=today(),D=[...Array(14)].map((_,i)=>t-13+i),mx=Math.max(1,...D.map(d=>(S.log[d]||{n:0}).n));
   const all=Object.values(S.log).reduce((a,l)=>[a[0]+l.n,a[1]+l.ok],[0,0]);
@@ -220,7 +220,7 @@ settings(){
   const s=S.set,sel=(k,v,t)=>`<button class="chip ${s[k]===v?"on":""}" data-a="set" data-k="${k}" data-val="${v}">${t}</button>`,demo=S.cards.filter(c=>c.demo).length;
   return head("Einstellungen")+`<h2 style="margin-top:0">Lernen</h2><div class="box"><label class="lab" style="margin-top:0" for="goal">Tagesziel (Antworten)</label><input id="goal" type="number" inputmode="numeric" min="1" max="500" value="${s.goal}" data-c="num" data-k="goal"><label class="lab" for="np">Neue Karten pro Tag</label><input id="np" type="number" inputmode="numeric" min="0" max="500" value="${s.newPer}" data-c="num" data-k="newPer"></div>
   <h2>Tägliche Erinnerung</h2><div class="box">${NAT?`<button class="row" style="width:100%;min-height:48px" data-a="rem" role="switch" aria-checked="${s.remOn}"><span class="grow">Ans Lernen erinnern</span><span class="sw ${s.remOn?"on":""}"></span></button><label class="lab" for="rt">Uhrzeit</label><input id="rt" type="time" value="${s.remTime}" data-c="time">`:'<p class="dim">Die Erinnerung gibt es nur in der installierten App.</p>'}</div>
-  <h2>Darstellung</h2><div class="box"><div class="lab" style="margin-top:0">Design</div><button class="btn" data-a="go" data-v="design">${DESIGNS.find(d=>d[0]===s.design)[1]} ändern</button>${s.design==="klassisch"?`<div class="lab">Helligkeit</div><div class="chips w">${sel("theme","auto","Wie am Handy")}${sel("theme","light","Hell")}${sel("theme","dark","Dunkel")}</div>`:""}<div class="lab">Schriftgröße</div><div class="chips w">${sel("size",14,"Klein")}${sel("size",16,"Normal")}${sel("size",18,"Groß")}${sel("size",20,"Sehr groß")}</div></div>
+  <h2>Darstellung</h2><div class="box"><div class="lab" style="margin-top:0">Design</div><button class="btn" data-a="go" data-v="design">${DESIGNS.find(d=>d[0]===s.design)[1]} ändern</button>${s.design!=="nacht"?`<div class="lab">Helligkeit</div><div class="chips w">${sel("theme","auto","Wie am Handy")}${sel("theme","light","Hell")}${sel("theme","dark","Dunkel")}</div>`:""}<div class="lab">Schriftgröße</div><div class="chips w">${sel("size",14,"Klein")}${sel("size",16,"Normal")}${sel("size",18,"Groß")}${sel("size",20,"Sehr groß")}</div></div>
   <h2>Sicherung</h2><div class="box"><p class="dim sm">Alles bleibt nur auf diesem Gerät. Speichere ab und zu eine Sicherung und kopiere sie auf ein anderes Gerät.</p><div class="btns"><button class="btn p" data-a="backup">Sichern</button><button class="btn" data-a="restore">Wiederherstellen</button></div></div>
   ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("clock","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
   <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${missing()?item("plus","Mitgelieferte Karten ergänzen",pl(missing(),"Karte fehlt","Karten fehlen"),"addDemo"):""}${demo?item("x","Mitgelieferte Karten löschen",pl(demo,"Karte","Karten"),"delDemo"):""}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
@@ -333,10 +333,10 @@ function importDeck(d){
   if(bi)writeStore("bilder",IMG);save(true);closeSheet();render();const z=S.cards.length-n0;toast(z?pl(z,"Karte","Karten")+" eingelesen":"Keine neuen Karten gefunden");
 }
 function applySet(){
-  const d=S.set.design,deco=d!=="klassisch",dk=deco?d==="nacht":S.set.theme==="dark"||S.set.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches,r=document.documentElement;
+  const d=S.set.design,deco=d!=="klassisch",dk=d==="nacht"||S.set.theme==="dark"||S.set.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches,r=document.documentElement;
   r.className=(dk?"dark ":"")+(deco?"deco d-"+d:"");r.style.fontSize=S.set.size+"px";
-  if(deco){r.style.setProperty("--bild",`url(${BILDER[d].bg})`);r.style.setProperty("--symbole",`url(${BILDER[d].ic})`)}
-  if(NAT){if(NAT.color)NAT.color(dk,deco?DESIGNS.find(x=>x[0]===d)[2]:dk?"#111724":"#eef1f6");else NAT.theme(dk)}
+  if(deco){r.style.setProperty("--bild",`url(${dk&&BILDER[d].bgd||BILDER[d].bg})`);r.style.setProperty("--symbole",`url(${BILDER[d].ic})`)}
+  if(NAT){if(NAT.color)NAT.color(dk,deco?DESIGNS.find(x=>x[0]===d)[dk?3:2]:dk?"#111724":"#eef1f6");else NAT.theme(dk)}
 }
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applySet);
 const setRem=()=>{if(NAT){const t=S.set.remTime.split(":");NAT.reminder(S.set.remOn,+t[0],+t[1])}};
