@@ -1,12 +1,12 @@
-nq3125B83cvcJoOAX5ikVAO/6awFgwEzAA69F/3LNhYeoG+PbXwOngrjKI71Xe8YsTmdrpJj1xkKxWZhtPXtklYMpzkqTwUwLM/6Z3hEIzszuYzMgLn4ZitBCfZdRdt2ni+ALENw3rbWU91qhXBwYwf0DH5+pGhTSOPUY++pY0yhGW2zc+hZ5qovD5yGLL8ua9x1hpaTWuNno+Hiv6ba8B5Dq6ra02ogzSS922am3+a4KBReWkufk6wPvPscGZ4qdWcRL/OzJ5h4ySZlTIQiwYq9OOJGjOetmje2A2JHY2v+cqqcGxh4We0BGDB4zrUvCvKfTcG++0V/NURORurCGA1qLLpYtX5Apeq7Xn11FCILni54/E5Cav/WAPVqNegXacpDD2ZIpJ3JhuadiIXEkyGz/29inCPTWuc/EvnLLKDpvHKvWv+1Z8dDzTTc7HolVc3VsEt6V0+4qEGbbBXReXLBbejXpAjgLJxyJIFz5mipmb95j7rBSzUo0ztuyaKVzn561Zct/tO+LlhGiLT5HOcBPdPe3vSU9Dxo3kTl8gkpC0Gypo7+Cd/sjN5xLUsdlU9wWUuU21JO3Xjetj78XM5Sps7K5NC8F+m63n9eCkbMFQ7JJmxrD19QaL3LByYi3iHgFmHCoxuPne6yD8xRu950jKYMSwaQ/RB0P9junpM=
+OXzXDjVaPDDr//ufNyuXoiuBQ+wNCCSEXbzvfICvFNXDPQoK6H+oDVbPQyT/gFOzq/jNdHnbyj4a/FJj8vQRfiN10Sw3Jl1fqdMqsKcWprDwwnJV1DdTTI1rACQozvcya7w9K0N0ICpbwGXQob3oPaP3yIcY6vrBSKYD1rRSATuT9kojq9MY3q8Jk0bbviwevKW2H5PeGgkKjSy5ZJfUlkof/qky6iuwV/n/Y8vlSFSZVH7Ckqx9kbzwMFkYOU2GGDWb/EG0vRDfX76zhY2LV+ACt0XPhV5zmhHnCELB6nu+duGS6r5TA3hSSXuKIgZdJCrveGY53SGE6jZoWbgx6B8PEsV3vAkBlKFlHcod6B8VbwfXC8AyynCkQfHMVGtH359a1/Krc6UVZ84xCs+Z1v3M8/gn0A7e5kouABb2Q8uts3QTSJpoiUdFNZZrMng+pGhQR24gxsmAoCFmH452poYjLb8NiYKPXHCq2FeukKKqN1qGdaGW6uUhHCq1QvQuvzqhOovWKrMhjv3Cv3qoBu4Wa5OkFFANiL2x+WxZVlX6R4YIiqE6iPDxzUKzCsfuffsqazAwmIUXw0Ccn+zLTNn8sW5x952H+KGnLZFBKLOE3D5c9OactnhWn8uBTyoRCnGhPQ1/dZTd7tWPFhumNyQw4FtNJI1Fqt6yQdikYng=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.9">
+<meta name="app-version" content="2.0">
 <meta name="app-native" content="1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-mPqGoxUmofd0kaWPHwdTF/Fp1vej7NpFHHkA7VRfmvw=' 'sha256-+P28FAL9Er1DTKg3FtmnqdkmLYyRxR8hKuj2p9et2pc=' 'sha256-belFUL2zd8RToHiBPVEw5x2SSTS7rS+/B+UYBrtcZkk=';img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-mPqGoxUmofd0kaWPHwdTF/Fp1vej7NpFHHkA7VRfmvw=' 'sha256-+P28FAL9Er1DTKg3FtmnqdkmLYyRxR8hKuj2p9et2pc=' 'sha256-4hWtrD/1yiUqwelWLNEbO66ZIFQKn9iDzf2IRFZdGnY=';img-src data: blob:">
 <title>JustCare</title>
 <style>
 :root{--bg:#eef1f6;--sheet:#fff;--ink:#19243a;--dim:#5b677d;--line:#d6dce7;--rule:#e4eaf4;--main:#2b4acb;--on:#fff;--soft:#e0e6fb;--ok:#17734a;--okb:#dcf1e5;--bad:#b3283b;--badb:#fbe2e5;--warn:#8a5700;--warnb:#fbecd0;--shadow:0 1px 2px #19243a14,0 6px 18px #19243a12}
@@ -558,7 +558,7 @@ const I=(n,f)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(f?' class="f"':"")
 
 /* ---------- Designs ---------- */
 // [Kennung, Name, Farbe hinter der Statusleiste hell, dunkel]
-const DESIGNS=[["klassisch","Klassisch"],["blumen","Blumenwiese","#f7dcd6","#3f1020"],["nacht","Sternennacht","#170b38","#170b38"],["meer","Meer","#8fdcd8","#0a3a4c"],["teddy","Teddy-Praxis","#f8e6cb","#45200f"]];
+const DESIGNS=[["blumen","Blumenwiese","#f7dcd6","#3f1020"],["nacht","Sternennacht","#170b38","#170b38"],["meer","Meer","#8fdcd8","#0a3a4c"],["teddy","Teddy-Praxis","#f8e6cb","#45200f"]];
 const PICS=["home","cards","train","book","more","star","edit","quiz","exam","calc","cal","clock","note","chart","gear","scale"];
 const picPos=i=>`background-position:${i%4*33.3333}% ${Math.floor(i/4)*33.3333}%`;
 // Gemaltes Symbol des gewählten Designs, sonst das schlichte
@@ -566,7 +566,7 @@ const Pic=n=>{const i=PICS.indexOf(n);return S.set.design!=="klassisch"&&i>=0?`<
 
 /* ---------- Daten ---------- */
 const VERSION=$('meta[name="app-version"]').content;
-const SET0={design:"klassisch",theme:"auto",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
+const SET0={design:"meer",theme:"dark",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
 const LS="pflegelern_";
 let S,IMG={};
 function fresh(){return{v:1,ver:VERSION,packN:START_CARDS.length,run:[],cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
@@ -586,7 +586,7 @@ function clean(d){
     events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
     hours:arr(d.hours).filter(h=>okDate(h.date)&&BEREICHE.some(b=>b[0]===h.area)).map(h=>({id:str(h.id,60)||uid(),date:h.date,area:h.area,h:Math.max(0,fin(h.h)),note:str(h.note,500)})),
     log,calc:{n:fin(d.calc&&d.calc.n),ok:fin(d.calc&&d.calc.ok)},
-    set:{design:DESIGNS.some(x=>x[0]===st.design)?st.design:"klassisch",theme:["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
+    set:{design:DESIGNS.some(x=>x[0]===st.design)?st.design:"meer",theme:!DESIGNS.some(x=>x[0]===st.design)?"dark":["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
 }
 function cleanImg(o){const r={};for(const k in o||{})if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o[k]))r[k]=o[k];return r}
 const readStore=n=>NAT?NAT.load(n):localStorage.getItem(LS+n);

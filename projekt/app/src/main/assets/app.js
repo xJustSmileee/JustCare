@@ -20,7 +20,7 @@ const I=(n,f)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(f?' class="f"':"")
 
 /* ---------- Designs ---------- */
 // [Kennung, Name, Farbe hinter der Statusleiste hell, dunkel]
-const DESIGNS=[["klassisch","Klassisch"],["blumen","Blumenwiese","#f7dcd6","#3f1020"],["nacht","Sternennacht","#170b38","#170b38"],["meer","Meer","#8fdcd8","#0a3a4c"],["teddy","Teddy-Praxis","#f8e6cb","#45200f"]];
+const DESIGNS=[["blumen","Blumenwiese","#f7dcd6","#3f1020"],["nacht","Sternennacht","#170b38","#170b38"],["meer","Meer","#8fdcd8","#0a3a4c"],["teddy","Teddy-Praxis","#f8e6cb","#45200f"]];
 const PICS=["home","cards","train","book","more","star","edit","quiz","exam","calc","cal","clock","note","chart","gear","scale"];
 const picPos=i=>`background-position:${i%4*33.3333}% ${Math.floor(i/4)*33.3333}%`;
 // Gemaltes Symbol des gewählten Designs, sonst das schlichte
@@ -28,7 +28,7 @@ const Pic=n=>{const i=PICS.indexOf(n);return S.set.design!=="klassisch"&&i>=0?`<
 
 /* ---------- Daten ---------- */
 const VERSION=$('meta[name="app-version"]').content;
-const SET0={design:"klassisch",theme:"auto",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
+const SET0={design:"meer",theme:"dark",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
 const LS="pflegelern_";
 let S,IMG={};
 function fresh(){return{v:1,ver:VERSION,packN:START_CARDS.length,run:[],cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
@@ -48,7 +48,7 @@ function clean(d){
     events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
     hours:arr(d.hours).filter(h=>okDate(h.date)&&BEREICHE.some(b=>b[0]===h.area)).map(h=>({id:str(h.id,60)||uid(),date:h.date,area:h.area,h:Math.max(0,fin(h.h)),note:str(h.note,500)})),
     log,calc:{n:fin(d.calc&&d.calc.n),ok:fin(d.calc&&d.calc.ok)},
-    set:{design:DESIGNS.some(x=>x[0]===st.design)?st.design:"klassisch",theme:["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
+    set:{design:DESIGNS.some(x=>x[0]===st.design)?st.design:"meer",theme:!DESIGNS.some(x=>x[0]===st.design)?"dark":["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
 }
 function cleanImg(o){const r={};for(const k in o||{})if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o[k]))r[k]=o[k];return r}
 const readStore=n=>NAT?NAT.load(n):localStorage.getItem(LS+n);
