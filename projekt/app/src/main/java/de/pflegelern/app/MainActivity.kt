@@ -230,21 +230,21 @@ class MainActivity : Activity() {
             }
         }
 
-        /** Schreibt eine Datei nach Dokumente/PflegeLern und liefert den Pfad, sonst leer. */
+        /** Schreibt eine Datei nach Dokumente/JustCare und liefert den Pfad, sonst leer. */
         @JavascriptInterface
         fun backup(name: String, text: String): String {
             val safe = name.replace(Regex("[\\\\/:*?\"<>|]"), "_")
             val values = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, safe)
                 put(MediaStore.MediaColumns.MIME_TYPE, "application/json")
-                put(MediaStore.MediaColumns.RELATIVE_PATH, "Documents/PflegeLern")
+                put(MediaStore.MediaColumns.RELATIVE_PATH, "Documents/JustCare")
             }
             var uri: Uri? = null
             return try {
                 uri = contentResolver.insert(MediaStore.Files.getContentUri("external"), values)
                 val out = uri?.let { contentResolver.openOutputStream(it) } ?: return ""
                 out.use { it.write(text.toByteArray(Charsets.UTF_8)) }
-                "Dokumente/PflegeLern/$safe"
+                "Dokumente/JustCare/$safe"
             } catch (e: Exception) {
                 uri?.let { contentResolver.delete(it, null, null) }
                 ""

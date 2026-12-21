@@ -1,11 +1,11 @@
-﻿PflegeLern auf das Handy bringen
+﻿JustCare auf das Handy bringen
 
-1. PflegeLern.apk per USB-Kabel in den Ordner "Download" auf dem Handy kopieren.
-2. Auf dem Handy "Eigene Dateien" öffnen, dann Download, dann PflegeLern.apk antippen.
+1. JustCare.apk per USB-Kabel in den Ordner "Download" auf dem Handy kopieren.
+2. Auf dem Handy "Eigene Dateien" öffnen, dann Download, dann JustCare.apk antippen.
 3. Fragt das Handy nach unbekannten Apps: für "Eigene Dateien" erlauben.
 4. "Installieren" antippen (bei einer neuen Version "Aktualisieren").
 
-Fehlt die Datei PflegeLern.apk, doppelklicke APK-BAUEN.bat. Sie baut die Datei neu.
+Fehlt die Datei JustCare.apk, doppelklicke APK-BAUEN.bat. Sie baut die Datei neu.
 
 Updates: Die App sucht beim Öffnen selbst nach neuen Versionen.
 Nach Änderungen am PC doppelklicke UPDATE-VEROEFFENTLICHEN.bat.
@@ -16,4 +16,4 @@ Ohne diesen Schlüssel kannst du die App später nicht aktualisieren.
 Gib ihn niemandem und lade ihn nirgends hoch.
 
 Kommt die Lernerinnerung nicht? Handy-Einstellungen > Akku >
-"Nie in Standby versetzte Apps" > PflegeLern hinzufügen.
+"Nie in Standby versetzte Apps" > JustCare hinzufügen.

@@ -1,13 +1,13 @@
-qcLUibL1u5Re+ByCfovzPKetiwdiENwIYIhwEehOA20HpnBVLtE1GvFsnY9fmCNwz0lD2CGBdrB5mH+j2l2mBjZA+4AZUNx9WgPMBsKkJya88aZQDxwG47T93eQC89QyR0hlP8fRwOOe0wMBoHY6VcakapVghun4zm+FQ2RTchRPORNpTNhRk9q6q5ZHExQLXh9pPt54zTlIjB+VkyV4xzloLwoCB3/nIpQDbCTX8wi6uaxeCXHUxE+qsrXfN711PKERuZUiZ9pzvQ/s31y5+GhMVn+aWWnya4VaZNGm3k3bQZ04StcaGU1gUidG2uKdTIWkGVt9jNYWZTUoGLq8iB9gJBU86Ywp4fDrebJMmrStc1I1fZpKmYeuHFoE53EINm1apQi1EG5eZblTj9X/uhAnOqa6h5s/AinnXJB9ahYdrl0FZLhXsBxFRcQ78f2GKDr7pIr/+7g5EP9OuIJajFyBDNEOyCY858v0tnXiYawf/t0pxEko1Fa8eNRqNekHqnO0M5whVsttkIxXbZB2om6JdqzjH4Xm4UkuZh+3nYiS8g+0ksajrYoMk6CEt2sYqOWJtNIQZy01Dn9qgJ/h6O4mAcKFF07wFNFcTxCZ6jPoaNWJEWUfbL4cMiDRlOvc7+LBO7Y6EFkswx7ASRcUiuM88Db6L64NtfLblp1bIuo=
+BOJNlKUTR30w2YXM550iwY0lQkkJwp7Iolfp+mg4My65cKh7I6FFeMK4BRZVGWzErginlBPqHNlIp3x2M7LAVmry0uuorEuVSpKkPUKrqj71ecj5StojONGjylICR5/6X35Hb3M6PYK5lDXTSktUwQHyNIYUkBGD4fa35YWSe5h1zg4V/ee3Sbo9Ru7oQ04PJpzK0YT9BpOD9+dUVJrKUzOikjuHac9xwGM/Z/KlZMdKH4KyPhrRm4ZvT7J78GflpUVgLGypMfj3lS3FEdyijkG1oeH6fMV6jktbNq+mx1oMybVHI4hiqZFaTn5V6lNtB3H4OK9tgIfTsJu9bIXCIivlTjXCsPk5kxGHdptGu7MP9E+6u0Yr6l77JTxzXt+rqD4AG3ExusFJxb5X3uqY5OsRpjksnPZqd4owzFrklaWdADs3Ne2pAiJrrjMyRJvgSw4R6ZCmzBYAZlA4oXVIa+NjCrTnvY3D6peCydunRv39Nap+gG5CWbfIDtfTbwZt3EgKxC4PpwLxMyaWQ3AnvBroz9O2qVl5qAQ4LYuK/A+KgxUZxgH6cBwlVMUE6JD1OdPueAYpi7Q54Jo98caxgVH9aAY17HRwEW3YYiI3TRRmq4dFWu2rhJjyFiELjnc3WxoefuDBVsJF80z6FxF8BIJDP+5pb++JOq4HqbV7bvI=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.1">
+<meta name="app-version" content="1.2">
 <meta name="app-native" content="1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-pDuLocEhTol3x6/QjWm5QzffBbnIXfUQkqQ4doyRf+0=' 'sha256-xnQaASxudJkI9oCeKAiFR1sKGZa8o0UW03d2qqdWEl8=';img-src data: blob:">
-<title>PflegeLern</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'sha256-pDuLocEhTol3x6/QjWm5QzffBbnIXfUQkqQ4doyRf+0=' 'sha256-6997O8arRj3qmzDDb9PL5B8gzDEK6l4gPSsKxaXT/9s=';img-src data: blob:">
+<title>JustCare</title>
 <style>
 :root{--bg:#eef1f6;--sheet:#fff;--ink:#19243a;--dim:#5b677d;--line:#d6dce7;--rule:#e4eaf4;--main:#2b4acb;--on:#fff;--soft:#e0e6fb;--ok:#17734a;--okb:#dcf1e5;--bad:#b3283b;--badb:#fbe2e5;--warn:#8a5700;--warnb:#fbecd0;--shadow:0 1px 2px #19243a14,0 6px 18px #19243a12}
 :root.dark{--bg:#111724;--sheet:#1b2333;--ink:#e8ecf5;--dim:#a0abc0;--line:#313c52;--rule:#263044;--main:#93a8ff;--on:#101828;--soft:#28345a;--ok:#74d3a2;--okb:#173a2b;--bad:#ff98a4;--badb:#4a2029;--warn:#f0bd68;--warnb:#443213;--shadow:none}
@@ -388,7 +388,7 @@ settings(){
   <h2>Sicherung</h2><div class="box"><p class="dim sm">Alles bleibt nur auf diesem Gerät. Speichere ab und zu eine Sicherung und kopiere sie auf ein anderes Gerät.</p><div class="btns"><button class="btn p" data-a="backup">Sichern</button><button class="btn" data-a="restore">Wiederherstellen</button></div></div>
   ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("undo","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
   <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${demo?item("x","Beispielkarten löschen",pl(demo,"mitgelieferte Karte","mitgelieferte Karten"),"delDemo"):item("plus","Beispielkarten zurückholen","","addDemo")}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
-  <p class="dim sm" style="margin-top:1.2rem">PflegeLern ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
+  <p class="dim sm" style="margin-top:1.2rem">JustCare ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
 },
 learn(){
   const s=sess;if(!s)return head("Lernen");
@@ -595,8 +595,8 @@ noteSave(){const t=val("#nt"),x=val("#nx");if(!t&&!x){closeSheet();return}const 
 noteDel(){delWith("notes",ed.id,"Notiz")},
 set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
 rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
-backup(){saveFile("PflegeLern_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
-restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine PflegeLern-Sicherung.");return}
+backup(){saveFile("JustCare_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
+restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine JustCare-Sicherung.");return}
   const n=clean(d.daten);ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
 update(){toast("Suche nach Updates …");NAT.checkUpdate()},
 import(){ed={cat:view().v==="cat"?view().id:S.cats[0].id};sheet(sh("Karten einlesen")+`<p class="dim">Schreib pro Zeile eine Karte. Trenne Frage und Antwort mit einem Semikolon. Zwei Spalten aus Excel kannst du direkt einfügen.</p><label for="it">Karten</label><textarea id="it" style="min-height:26vh" placeholder="Dyspnoe; Atemnot\nHämaturie; Blut im Urin"></textarea><div class="lab">In welche Kategorie?</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===ed.cat?"on":""}" data-a="impCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div><button class="btn p" style="margin-top:1rem" data-a="impGo">Einlesen</button><button class="btn" style="margin-top:.6rem" data-a="impFile">Kartendatei öffnen</button>`)},
@@ -620,7 +620,7 @@ document.addEventListener("input",e=>{const v=e.target.value;if(e.target.closest
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.c==="num"){const k=t.dataset.k,n=Math.round(+t.value);S.set[k]=Math.min(500,Math.max(k==="goal"?1:0,t.value===""||!Number.isFinite(n)?SET0[k]:n));t.value=S.set[k];save()}else if(t.dataset.c==="time"&&/^\d\d:\d\d$/.test(t.value)){S.set.remTime=t.value;save();if(S.set.remOn)setRem()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ca"){e.preventDefault();A.calcCheck()}else if(e.key==="Escape")goBack()});
 load();applySet();render();
-if(S.ver!==VERSION){S.ver=VERSION;save(true);toast("PflegeLern ist jetzt auf Version "+VERSION)}
+if(S.ver!==VERSION){S.ver=VERSION;save(true);toast("JustCare ist jetzt auf Version "+VERSION)}
 if(NAT&&NAT.ready)NAT.ready();
 </script>
 </body>

@@ -194,7 +194,7 @@ settings(){
   <h2>Sicherung</h2><div class="box"><p class="dim sm">Alles bleibt nur auf diesem Gerät. Speichere ab und zu eine Sicherung und kopiere sie auf ein anderes Gerät.</p><div class="btns"><button class="btn p" data-a="backup">Sichern</button><button class="btn" data-a="restore">Wiederherstellen</button></div></div>
   ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("undo","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
   <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${demo?item("x","Beispielkarten löschen",pl(demo,"mitgelieferte Karte","mitgelieferte Karten"),"delDemo"):item("plus","Beispielkarten zurückholen","","addDemo")}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
-  <p class="dim sm" style="margin-top:1.2rem">PflegeLern ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
+  <p class="dim sm" style="margin-top:1.2rem">JustCare ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
 },
 learn(){
   const s=sess;if(!s)return head("Lernen");
@@ -401,8 +401,8 @@ noteSave(){const t=val("#nt"),x=val("#nx");if(!t&&!x){closeSheet();return}const 
 noteDel(){delWith("notes",ed.id,"Notiz")},
 set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
 rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
-backup(){saveFile("PflegeLern_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
-restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine PflegeLern-Sicherung.");return}
+backup(){saveFile("JustCare_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
+restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine JustCare-Sicherung.");return}
   const n=clean(d.daten);ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
 update(){toast("Suche nach Updates …");NAT.checkUpdate()},
 import(){ed={cat:view().v==="cat"?view().id:S.cats[0].id};sheet(sh("Karten einlesen")+`<p class="dim">Schreib pro Zeile eine Karte. Trenne Frage und Antwort mit einem Semikolon. Zwei Spalten aus Excel kannst du direkt einfügen.</p><label for="it">Karten</label><textarea id="it" style="min-height:26vh" placeholder="Dyspnoe; Atemnot\nHämaturie; Blut im Urin"></textarea><div class="lab">In welche Kategorie?</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===ed.cat?"on":""}" data-a="impCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div><button class="btn p" style="margin-top:1rem" data-a="impGo">Einlesen</button><button class="btn" style="margin-top:.6rem" data-a="impFile">Kartendatei öffnen</button>`)},
@@ -426,5 +426,5 @@ document.addEventListener("input",e=>{const v=e.target.value;if(e.target.closest
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.c==="num"){const k=t.dataset.k,n=Math.round(+t.value);S.set[k]=Math.min(500,Math.max(k==="goal"?1:0,t.value===""||!Number.isFinite(n)?SET0[k]:n));t.value=S.set[k];save()}else if(t.dataset.c==="time"&&/^\d\d:\d\d$/.test(t.value)){S.set.remTime=t.value;save();if(S.set.remOn)setRem()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ca"){e.preventDefault();A.calcCheck()}else if(e.key==="Escape")goBack()});
 load();applySet();render();
-if(S.ver!==VERSION){S.ver=VERSION;save(true);toast("PflegeLern ist jetzt auf Version "+VERSION)}
+if(S.ver!==VERSION){S.ver=VERSION;save(true);toast("JustCare ist jetzt auf Version "+VERSION)}
 if(NAT&&NAT.ready)NAT.ready();

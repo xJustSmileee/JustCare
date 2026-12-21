@@ -1,16 +1,16 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title PflegeLern bauen
+title JustCare bauen
 set "KEYDIR=C:\AndroidTools\PflegeLern-Schluessel"
 set "NEWKEY="
 if exist "keystore.properties" goto build
 if exist "%KEYDIR%\keystore.properties" goto build
 if exist "projekt\keystore.properties" goto build
 echo.
-echo  Es wurde noch kein Schluessel fuer PflegeLern gefunden.
+echo  Es wurde noch kein Schluessel fuer JustCare gefunden.
 echo  Beim ersten Mal ist das normal: dann N druecken.
-echo  Hast du PflegeLern schon auf dem Handy? Dann A druecken und
+echo  Hast du JustCare schon auf dem Handy? Dann A druecken und
 echo  zuerst den gesicherten Schluessel in diesen Ordner kopieren:
 echo  %KEYDIR%
 echo.
@@ -24,12 +24,12 @@ if errorlevel 1 (
   if /i not "%~1"=="nopause" pause
   exit /b 1
 )
-move /y "projekt\app\build\outputs\apk\release\app-release.apk" "PflegeLern.apk" >nul
+move /y "projekt\app\build\outputs\apk\release\app-release.apk" "JustCare.apk" >nul
 if errorlevel 1 exit /b 1
 echo.
-echo  FERTIG: PflegeLern.apk liegt in diesem Ordner.
+echo  FERTIG: JustCare.apk liegt in diesem Ordner.
 if /i not "%~1"=="nopause" (
-  explorer /select,"%~dp0PflegeLern.apk"
+  explorer /select,"%~dp0JustCare.apk"
   pause
 )
 exit /b 0

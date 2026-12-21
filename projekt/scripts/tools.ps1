@@ -77,7 +77,7 @@ try {
         $rng = [Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($b)
         $env:NYX_PW = -join ($b | ForEach-Object { $_.ToString('x2') })
         $ErrorActionPreference = 'Continue'
-        & "$jdk\bin\keytool.exe" -genkeypair -storetype PKCS12 -keystore "$keyDir\pflegelern.jks" -alias pflegelern -keyalg RSA -keysize 4096 -validity 36500 -storepass:env NYX_PW -dname 'CN=PflegeLern' 2>$null
+        & "$jdk\bin\keytool.exe" -genkeypair -storetype PKCS12 -keystore "$keyDir\pflegelern.jks" -alias pflegelern -keyalg RSA -keysize 4096 -validity 36500 -storepass:env NYX_PW -dname 'CN=JustCare' 2>$null
         $rc = $LASTEXITCODE
         $ErrorActionPreference = 'Stop'
         if ($rc -ne 0) { throw 'Der Schlüssel konnte nicht erstellt werden.' }

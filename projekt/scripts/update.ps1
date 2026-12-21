@@ -61,7 +61,7 @@ try {
 
     # Unterschreiben
     $keyDir = @('C:\AndroidTools\PflegeLern-Schluessel', $main) | Where-Object { Test-Path "$_\keystore.properties" } | Select-Object -First 1
-    if (-not $keyDir) { throw 'Der PflegeLern-Schlüssel fehlt.' }
+    if (-not $keyDir) { throw 'Der JustCare-Schlüssel fehlt.' }
     $kp = @{}
     Get-Content "$keyDir\keystore.properties" | ForEach-Object { $k, $v = $_ -split '=', 2; if ($v) { $kp[$k.Trim()] = $v.Trim() } }
     $cert = New-Object Security.Cryptography.X509Certificates.X509Certificate2("$keyDir\$($kp.storeFile)", $kp.storePassword)

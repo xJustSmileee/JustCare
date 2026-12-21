@@ -1,4 +1,4 @@
-# PflegeLern
+# JustCare
 
 Offline-Lern-App für die Pflegeausbildung: Karteikarten, Lernplan, Quiz, Prüfungen, Medikamentenrechnen und Nachschlagewerk.
 
@@ -13,3 +13,5 @@ Alle Eingaben bleiben auf dem Gerät. Die Inhalte dienen dem Lernen und ersetzen
 2. `UPDATE-VEROEFFENTLICHEN.bat` starten. Die Versionsnummer steigt dabei automatisch. Der Signaturschlüssel liegt nicht in diesem Ordner.
 
 Bei Änderungen am Kotlin-Teil `app-native` in `index.html` und `NATIV` in `Update.kt` erhöhen. Dann ist auch eine neue APK nötig (`APK-BAUEN.bat`).
+
+Hinweis: Intern heißt die App weiter `de.pflegelern.app`. Diese Kennung und der Schlüssel dürfen sich nicht ändern, sonst lassen sich installierte Apps nicht mehr aktualisieren.
