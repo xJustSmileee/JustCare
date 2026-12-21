@@ -4,6 +4,7 @@ Offline-Lern-App für die Pflegeausbildung: Karteikarten, Lernplan, Quiz, Prüfu
 
 - `pflegelern.update`: unterschriebene Oberfläche, die sich die Android-App selbst holt
 - `projekt/`: Quellcode der Android-App
+- Die Bilder der vier Designs wurden mit ChatGPT erstellt.
 
 Alle Eingaben bleiben auf dem Gerät. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.3">
+<meta name="app-version" content="1.4">
 <meta name="app-native" content="1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self' file:;img-src data: blob:">
 <title>JustCare</title>
@@ -91,12 +91,34 @@ details{background:var(--sheet);border-radius:12px;box-shadow:var(--shadow);marg
 .sw{width:52px;height:30px;border-radius:16px;background:var(--line);position:relative;flex:none}.sw:after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .15s}.sw.on{background:var(--main)}.sw.on:after{left:25px}
 .colors{display:flex;flex-wrap:wrap;gap:.7rem}.colors button{width:46px;height:46px;border-radius:12px;background:var(--c)}.colors .on{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
 .empty{text-align:center;padding:2.5rem 1rem;color:var(--dim)}.empty .btn{margin-top:1rem}
+/* Designs */
+:root.d-blumen{--bg:#fbeee6;--sheet:#fffaf7;--ink:#46262f;--dim:#7a5560;--line:#ecd3d2;--rule:#f5e4e1;--main:#a83f63;--soft:#f9dfe4}
+:root.d-meer{--bg:#e6f4ef;--sheet:#fbfffd;--ink:#123c42;--dim:#456669;--line:#c4e0dc;--rule:#dcefeb;--main:#0b7077;--soft:#d3eeec}
+:root.d-teddy{--bg:#fbefdc;--sheet:#fffaf1;--ink:#45291a;--dim:#775640;--line:#ead3b4;--rule:#f3e4cd;--main:#8a4a25;--soft:#f6dfc2}
+:root.dark.d-nacht{--bg:#170c38;--sheet:#241848;--ink:#f1eaff;--dim:#bcafdb;--line:#48387a;--rule:#35285f;--main:#f0cd84;--on:#2a1a45;--soft:#3b2b68}
+.deco body{background:var(--bg)}
+.deco body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--bild) center/100% 100% no-repeat}
+.deco #app>h1,.deco #app>h2,.deco .head,.deco #app>p,.deco #app>.leg,.deco #catl>.leg,.deco #app>label,.deco #app>.empty{text-shadow:0 0 5px var(--bg),0 0 9px var(--bg),0 0 14px var(--bg),0 0 14px var(--bg)}
+.deco .box,.deco .list,.deco details,.deco .card{border:1px solid var(--line)}
+.pic{display:block;width:42px;height:42px;flex:none;background-image:var(--symbole);background-size:400% 400%}
+nav .pic{width:32px;height:32px}nav button:not(.on) .pic{opacity:.8}
+.deco nav button{padding:.35rem 0 .45rem}.deco nav .on{box-shadow:inset 0 3px var(--main)}
+.deco .item>svg:first-child{margin:0 9px}
+.deco .head{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:0 .4rem 0 .9rem;text-shadow:none}.deco .head .ic:first-child{margin-left:-.7rem}
+.deco .empty{background:var(--sheet);border-radius:14px;border:1px solid var(--line)}
+.designs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.designs button{border-radius:16px;overflow:hidden;background:var(--sheet);border:3px solid var(--line)}
+.designs button.on{border-color:var(--main)}
+.designs .v{height:190px;display:grid;place-items:center;background-size:cover;background-position:center}
+.designs .pics{display:flex;gap:4px;background:#ffffffd9;border-radius:14px;padding:6px}.designs .nachtp{background:#241848e0}
+.designs .t{display:block;padding:.65rem .8rem;font-weight:650}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main id="app"></main><div id="navw"></div><div id="ov" hidden></div><div id="toast" role="status" hidden></div>
 <script src="inhalt.js"></script>
+<script src="designs.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -283,8 +283,16 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         @JavascriptInterface
         fun theme(dark: Boolean) {
+            color(dark, if (dark) "#111724" else "#EEF1F6")
+        }
+
+        /** Farbe hinter Status- und Navigationsleiste passend zum Design. */
+        @Suppress("DEPRECATION")
+        @JavascriptInterface
+        fun color(dark: Boolean, hex: String) {
+            if (!Regex("#[0-9a-fA-F]{6}").matches(hex)) return
             runOnUiThread {
-                root.setBackgroundColor(Color.parseColor(if (dark) "#111724" else "#EEF1F6"))
+                root.setBackgroundColor(Color.parseColor(hex))
                 if (Build.VERSION.SDK_INT >= 30) {
                     val m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
                         WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS

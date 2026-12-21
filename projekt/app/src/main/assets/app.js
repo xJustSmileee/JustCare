@@ -18,9 +18,17 @@ const COLORS=["#b3364b","#a85311","#7a6410","#1f7a53","#1a7288","#2b4acb","#6a45
 const P={home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',cards:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M6 8V5h12v3M3 12h18"/>',train:'<path d="M4 9v6M7 6v12M17 6v12M20 9v6M7 12h10"/>',book:'<path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>',more:'<path d="M4 7h16M4 12h16M4 17h16"/>',back:'<path d="M15 5l-7 7 7 7"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-4L16 5l3 3L8 19z"/>',star:'<path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.8z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',go:'<path d="M9 5l7 7-7 7"/>',undo:'<path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10h-3"/>',chart:'<path d="M5 20V11M12 20V4M19 20v-6"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',gear:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h1M12 12h1M16 12h0M8 16h1M12 16h1M16 16h0"/>',quiz:'<path d="M4 6l1.500 1.500L8 5M4 13l1.500 1.500L8 12M12 6h8M12 13h8M12 19h8"/>',exam:'<path d="M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5"/>',scale:'<path d="M4 18a8 8 0 1116 0M12 18l4-6"/>'};
 const I=(n,f)=>'<svg viewBox="0 0 24 24" aria-hidden="true"'+(f?' class="f"':"")+">"+P[n]+"</svg>";
 
+/* ---------- Designs ---------- */
+// [Kennung, Name, Farbe hinter der Statusleiste]
+const DESIGNS=[["klassisch","Klassisch"],["blumen","Blumenwiese","#f7dcd6"],["nacht","Sternennacht","#170b38"],["meer","Meer","#8fdcd8"],["teddy","Teddy-Praxis","#f8e6cb"]];
+const PICS=["home","cards","train","book","more","star","edit","quiz","exam","calc","cal","clock","note","chart","gear","scale"];
+const picPos=i=>`background-position:${i%4*33.3333}% ${Math.floor(i/4)*33.3333}%`;
+// Gemaltes Symbol des gewählten Designs, sonst das schlichte
+const Pic=n=>{const i=PICS.indexOf(n);return S.set.design!=="klassisch"&&i>=0?`<i class="pic" style="${picPos(i)}" aria-hidden="true"></i>`:I(n)};
+
 /* ---------- Daten ---------- */
 const VERSION=$('meta[name="app-version"]').content;
-const SET0={theme:"auto",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
+const SET0={design:"klassisch",theme:"auto",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
 const LS="pflegelern_";
 let S,IMG={};
 function fresh(){return{v:1,ver:VERSION,packN:START_CARDS.length,run:[],cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
@@ -40,7 +48,7 @@ function clean(d){
     events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
     hours:arr(d.hours).filter(h=>okDate(h.date)&&BEREICHE.some(b=>b[0]===h.area)).map(h=>({id:str(h.id,60)||uid(),date:h.date,area:h.area,h:Math.max(0,fin(h.h)),note:str(h.note,500)})),
     log,calc:{n:fin(d.calc&&d.calc.n),ok:fin(d.calc&&d.calc.ok)},
-    set:{theme:["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
+    set:{design:DESIGNS.some(x=>x[0]===st.design)?st.design:"klassisch",theme:["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
 }
 function cleanImg(o){const r={};for(const k in o||{})if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o[k]))r[k]=o[k];return r}
 const readStore=n=>NAT?NAT.load(n):localStorage.getItem(LS+n);
@@ -116,10 +124,10 @@ function render(){
   $("#app").innerHTML=V[n.v](n);
   if(updReady&&n.v==="home"&&$("#ov").hidden){updReady=false;save(true);NAT.applyUpdate();return}
   const act=[...NAV].reverse().find(x=>x.tab||x.v==="home").v;
-  $("#navw").innerHTML=full?"":"<nav><div>"+TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${t[0]===act?"on":""}"${t[0]===act?' aria-current="page"':""}>${I(t[2])}${t[1]}</button>`).join("")+"</div></nav>";
+  $("#navw").innerHTML=full?"":"<nav><div>"+TABS.map(t=>`<button data-a="tab" data-v="${t[0]}" class="${t[0]===act?"on":""}"${t[0]===act?' aria-current="page"':""}>${Pic(t[2])}${t[1]}</button>`).join("")+"</div></nav>";
 }
 const head=(t,r="")=>`<div class="head"><button class="ic" data-a="back" aria-label="Zurück">${I("back")}</button><h1 class="grow" style="font-size:1.35rem">${esc(t)}</h1>${r}</div>`;
-const item=(ic,t,s,a,x="")=>`<button class="item" data-a="${a}" ${x}>${ic?I(ic):""}<span class="grow"><span class="b">${esc(t)}</span>${s?`<br><span class="dim sm">${esc(s)}</span>`:""}</span>${I("go")}</button>`;
+const item=(ic,t,s,a,x="")=>`<button class="item" data-a="${a}" ${x}>${ic?Pic(ic):""}<span class="grow"><span class="b">${esc(t)}</span>${s?`<br><span class="dim sm">${esc(s)}</span>`:""}</span>${I("go")}</button>`;
 const fab=(t,a,x="")=>`<button class="fab" data-a="${a}" ${x}>${I("plus")}${t}</button>`;
 function bar(L){const n=[0,0,0,0];L.forEach(c=>n[level(c)]++);return`<span class="bar">${[3,2,1,0].map(k=>n[k]?`<i class="k${k}" style="flex:${n[k]}"></i>`:"").join("")}</span>`}
 const legend=()=>`<div class="leg">${[3,2,1,0].map(k=>`<span><i class="k${k}"></i>${LV[k]}</span>`).join("")}</div>`;
@@ -142,7 +150,7 @@ home(){
   :`<p class="q">${S.cards.length?"Für heute ist alles gelernt.":"Du hast noch keine Karten."}</p><p class="dim" style="margin:.4rem 0 1rem">${S.cards.length?"Du kannst trotzdem frei üben, ohne den Lernplan zu verändern.":"Schreib deine erste Karteikarte."}</p><button class="btn p" data-a="${S.cards.length?"free":"cardNew"}">${S.cards.length?"Frei üben":"Karte schreiben"}</button>`}</div></div>
   <div class="box" style="margin-top:.9rem"><div class="row"><span class="grow b">Tagesziel</span><span class="num dim">${l.n} von ${g} Antworten</span></div><div class="prog" style="margin:.6rem 0 0;height:8px"><i style="width:${Math.min(100,l.n/g*100)}%"></i></div>
   <p class="dim sm" style="margin-top:.6rem">${st?`${pl(st,"Tag","Tage")} in Folge gelernt`:"Beantworte eine Karte, um eine Lernserie zu starten."}</p></div>
-  ${ev?`<button class="box row" style="width:100%;margin-top:.9rem" data-a="go" data-v="events">${I("cal")}<span class="grow"><span class="b">${esc(ev.title)}</span><br><span class="dim sm">${dateDe(ev.date)}</span></span><span class="b">${inDays(isoNum(ev.date)-today())}</span></button>`:""}
+  ${ev?`<button class="box row" style="width:100%;margin-top:.9rem" data-a="go" data-v="events">${Pic("cal")}<span class="grow"><span class="b">${esc(ev.title)}</span><br><span class="dim sm">${dateDe(ev.date)}</span></span><span class="b">${inDays(isoNum(ev.date)-today())}</span></button>`:""}
   <h2>Schnell starten</h2><div class="list">${allItem()}${favItem()}${item("edit","Karte schreiben","","cardNew")}${item("quiz","Quiz","Fragen mit vier Antworten","quizSetup")}${item("calc","Medikamentenrechnen","Dosis, Tropfen und Laufraten","calcList")}</div>`;
 },
 cats(){
@@ -165,7 +173,7 @@ cat(n){
 },
 favs(){const L=favs();return head("Meine Favoriten")+(L.length?`<div class="btns" style="margin:0 0 1rem"><button class="btn p" data-a="favGo">Lernen</button><button class="btn" data-a="favQuiz">Quiz</button></div><div class="list">${L.map(cardRow).join("")}</div>`:`<div class="empty">Noch keine Favoriten. Tippe bei einer Karte auf den Stern, in der Liste, beim Lernen oder im Quiz.</div>`)},
 train(){return`<h1 style="margin:.4rem 0 1.1rem">Üben</h1><div class="list">
-  ${item("cards","Lernen nach Plan",`${dueList().length} Karten heute dran`,"learn")}${allItem()}${favItem()}${item("undo","Frei üben","Kategorie und Anzahl selbst wählen","free")}${item("quiz","Quiz","Vier Antworten, sofort mit Lösung","quizSetup")}${item("exam","Prüfung simulieren","Mit Zeitlimit, Auswertung am Ende","examSetup")}${item("calc","Medikamentenrechnen","Immer neue Aufgaben mit Rechenweg","calcList")}</div>`},
+  ${item("cards","Lernen nach Plan",`${dueList().length} Karten heute dran`,"learn")}${allItem()}${favItem()}${item("edit","Frei üben","Kategorie und Anzahl selbst wählen","free")}${item("quiz","Quiz","Vier Antworten, sofort mit Lösung","quizSetup")}${item("exam","Prüfung simulieren","Mit Zeitlimit, Auswertung am Ende","examSetup")}${item("calc","Medikamentenrechnen","Immer neue Aufgaben mit Rechenweg","calcList")}</div>`},
 know(){return`<h1 style="margin:.4rem 0 1.1rem">Wissen</h1><input type="search" placeholder="Nachschlagen, z. B. Puls" aria-label="Nachschlagen" data-i="ksearch">
   <h2>Skalen und Rechner</h2><div class="list">${Object.keys(SKALEN).map(k=>item("scale",SKALEN[k].name,SKALEN[k].info,"go",`data-v="scale" data-k="${k}"`)).join("")}${item("calc","BMI-Rechner","Gewicht und Größe","go",'data-v="bmi"')}</div>
   <h2>Nachschlagen</h2><div id="kl">${knowList("")}</div><p class="dim sm" style="margin-top:1rem">Zum Lernen gedacht. In der Praxis gelten die Vorgaben deiner Einrichtung, deiner Schule und ärztliche Anordnungen.</p>`},
@@ -176,7 +184,8 @@ scale(n){
   '<p class="dim sm" style="margin-top:.8rem">Eine Skala ergänzt die fachliche Einschätzung, sie ersetzt sie nicht.</p>';
 },
 bmi(){return head("BMI-Rechner")+`<label class="lab" for="kg" style="margin-top:0">Gewicht in kg</label><input id="kg" inputmode="decimal" data-i="bmi"><label class="lab" for="cm">Größe in cm</label><input id="cm" inputmode="decimal" data-i="bmi"><div id="bmi"></div>`},
-more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
+more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
+design(){return head("Design wählen")+`<div class="designs">${DESIGNS.map(d=>{const b=BILDER[d[0]];return`<button data-a="design" data-k="${d[0]}" class="${S.set.design===d[0]?"on":""}" aria-pressed="${S.set.design===d[0]}"><span class="v" style="${b?`background-image:url(${b.bg})`:"background:linear-gradient(#eef1f6 50%,#111724 50%)"}">${b?`<span class="pics ${d[0]==="nacht"?"nachtp":""}">${[0,1,5].map(i=>`<i class="pic" style="background-image:url(${b.ic});${picPos(i)}"></i>`).join("")}</span>`:""}</span><span class="t">${d[1]}</span></button>`}).join("")}</div>${S.set.design==="klassisch"?"":'<p class="dim sm" style="margin-top:1rem">Hell und Dunkel kannst du nur bei „Klassisch“ umstellen.</p>'}`},
 stats(){
   const t=today(),D=[...Array(14)].map((_,i)=>t-13+i),mx=Math.max(1,...D.map(d=>(S.log[d]||{n:0}).n));
   const all=Object.values(S.log).reduce((a,l)=>[a[0]+l.n,a[1]+l.ok],[0,0]);
@@ -206,9 +215,9 @@ settings(){
   const s=S.set,sel=(k,v,t)=>`<button class="chip ${s[k]===v?"on":""}" data-a="set" data-k="${k}" data-val="${v}">${t}</button>`,demo=S.cards.filter(c=>c.demo).length;
   return head("Einstellungen")+`<h2 style="margin-top:0">Lernen</h2><div class="box"><label class="lab" style="margin-top:0" for="goal">Tagesziel (Antworten)</label><input id="goal" type="number" inputmode="numeric" min="1" max="500" value="${s.goal}" data-c="num" data-k="goal"><label class="lab" for="np">Neue Karten pro Tag</label><input id="np" type="number" inputmode="numeric" min="0" max="500" value="${s.newPer}" data-c="num" data-k="newPer"></div>
   <h2>Tägliche Erinnerung</h2><div class="box">${NAT?`<button class="row" style="width:100%;min-height:48px" data-a="rem" role="switch" aria-checked="${s.remOn}"><span class="grow">Ans Lernen erinnern</span><span class="sw ${s.remOn?"on":""}"></span></button><label class="lab" for="rt">Uhrzeit</label><input id="rt" type="time" value="${s.remTime}" data-c="time">`:'<p class="dim">Die Erinnerung gibt es nur in der installierten App.</p>'}</div>
-  <h2>Darstellung</h2><div class="box"><div class="lab" style="margin-top:0">Design</div><div class="chips w">${sel("theme","auto","Wie am Handy")}${sel("theme","light","Hell")}${sel("theme","dark","Dunkel")}</div><div class="lab">Schriftgröße</div><div class="chips w">${sel("size",14,"Klein")}${sel("size",16,"Normal")}${sel("size",18,"Groß")}${sel("size",20,"Sehr groß")}</div></div>
+  <h2>Darstellung</h2><div class="box"><div class="lab" style="margin-top:0">Design</div><button class="btn" data-a="go" data-v="design">${DESIGNS.find(d=>d[0]===s.design)[1]} ändern</button>${s.design==="klassisch"?`<div class="lab">Helligkeit</div><div class="chips w">${sel("theme","auto","Wie am Handy")}${sel("theme","light","Hell")}${sel("theme","dark","Dunkel")}</div>`:""}<div class="lab">Schriftgröße</div><div class="chips w">${sel("size",14,"Klein")}${sel("size",16,"Normal")}${sel("size",18,"Groß")}${sel("size",20,"Sehr groß")}</div></div>
   <h2>Sicherung</h2><div class="box"><p class="dim sm">Alles bleibt nur auf diesem Gerät. Speichere ab und zu eine Sicherung und kopiere sie auf ein anderes Gerät.</p><div class="btns"><button class="btn p" data-a="backup">Sichern</button><button class="btn" data-a="restore">Wiederherstellen</button></div></div>
-  ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("undo","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
+  ${NAT&&NAT.checkUpdate?`<h2>Updates</h2><div class="list">${item("clock","Nach Updates suchen","Neue Versionen kommen auch von selbst","update")}</div>`:""}
   <h2>Karten und Daten</h2><div class="list">${item("note","Karten einlesen","Aus Text, Excel oder einer Kartendatei","import")}${missing()?item("plus","Mitgelieferte Karten ergänzen",pl(missing(),"Karte fehlt","Karten fehlen"),"addDemo"):""}${demo?item("x","Mitgelieferte Karten löschen",pl(demo,"Karte","Karten"),"delDemo"):""}${item("x","Alles zurücksetzen","Löscht Karten, Notizen und Fortschritt","reset")}</div>
   <p class="dim sm" style="margin-top:1.2rem">JustCare ${esc(VERSION)}. Funktioniert ohne Internet, es wird nur für Updates genutzt. Deine Karten werden nie übertragen. Die Inhalte dienen dem Lernen und ersetzen keine Fachliteratur.</p>`;
 },
@@ -317,9 +326,10 @@ function importDeck(d){
   if(bi)writeStore("bilder",IMG);save(true);closeSheet();render();const z=S.cards.length-n0;toast(z?pl(z,"Karte","Karten")+" eingelesen":"Keine neuen Karten gefunden");
 }
 function applySet(){
-  const dk=S.set.theme==="dark"||S.set.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches;
-  document.documentElement.classList.toggle("dark",dk);document.documentElement.style.fontSize=S.set.size+"px";
-  if(NAT)NAT.theme(dk);
+  const d=S.set.design,deco=d!=="klassisch",dk=deco?d==="nacht":S.set.theme==="dark"||S.set.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches,r=document.documentElement;
+  r.className=(dk?"dark ":"")+(deco?"deco d-"+d:"");r.style.fontSize=S.set.size+"px";
+  if(deco){r.style.setProperty("--bild",`url(${BILDER[d].bg})`);r.style.setProperty("--symbole",`url(${BILDER[d].ic})`)}
+  if(NAT){if(NAT.color)NAT.color(dk,deco?DESIGNS.find(x=>x[0]===d)[2]:dk?"#111724":"#eef1f6");else NAT.theme(dk)}
 }
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",applySet);
 const setRem=()=>{if(NAT){const t=S.set.remTime.split(":");NAT.reminder(S.set.remOn,+t[0],+t[1])}};
@@ -421,6 +431,7 @@ hourDel(){delWith("hours",ed.id,"Eintrag")},
 noteEdit(d){const n=S.notes.find(x=>x.id===d.id)||{title:"",text:""};ed={id:d.id};sheet(sh(d.id?"Notiz":"Neue Notiz")+`<label for="nt">Titel</label><input id="nt" value="${esc(n.title)}" maxlength="200"><label for="nx">Text</label><textarea id="nx" style="min-height:40vh">${esc(n.text)}</textarea><div class="btns">${d.id?'<button class="btn d" data-a="noteDel">Löschen</button>':""}<button class="btn p" data-a="noteSave">Speichern</button></div>`)},
 noteSave(){const t=val("#nt"),x=val("#nx");if(!t&&!x){closeSheet();return}const n=S.notes.find(y=>y.id===ed.id),o={title:t,text:x,t:Date.now()};if(n)Object.assign(n,o);else S.notes.push({id:uid(),...o});save(true);closeSheet();render()},
 noteDel(){delWith("notes",ed.id,"Notiz")},
+design(d){S.set.design=d.k;save(true);applySet();render()},
 set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
 rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
 backup(){saveFile("JustCare_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
