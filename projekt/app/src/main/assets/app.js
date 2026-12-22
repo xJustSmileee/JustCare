@@ -295,8 +295,20 @@ const hit=(c,s)=>!s||[c.q,c.a,c.n,c.topic].map(tr).join(" ").toLowerCase().inclu
 function cardList(n){const L=S.cards.filter(c=>c.cat===n.id&&(!n.t||(n.t==="*fav"?c.fav:c.topic===n.t))&&hit(c,n.s));return L.length?`<div class="list">${L.map(cardRow).join("")}</div>`:'<p class="empty">Keine passende Karte gefunden.</p>'}
 // Videoknöpfe: öffnen YouTube mit einer passenden Suche
 const vids=t=>VIDEOS[t]?`<div class="vids"><div class="lab">Videos dazu</div>${VIDEOS[t].map(v=>`<button class="btn" data-a="video" data-k="${esc(v[1])}">${I("video")}${esc(v[0])}</button>`).join("")}</div>`:"";
+// Ring zum Pflegeprozess: Schrift und Pfeile zeichnet die App, nur das Bild in der Mitte ist gemalt
+const RING={de:["Informations-|sammlung","Probleme &|Ressourcen|erkennen","Ziele|festlegen","Maßnahmen|planen","Pflege|durchführen","Wirkung|beurteilen"],
+en:["Collect|information","Identify|problems &|resources","Set|goals","Plan|the care","Provide|the care","Evaluate|the effect"],
+it:["Raccolta|informazioni","Problemi|e risorse","Definire|gli obiettivi","Pianificare|gli interventi","Svolgere|l'assistenza","Valutare|l'effetto"],
+fr:["Recueil|d'informations","Problèmes et|ressources","Fixer|les objectifs","Planifier|les soins","Réaliser|les soins","Évaluer|l'effet"]};
+const RFARBE=[["#d8e8ee","#12303f"],["#b3d8ea","#12303f"],["#93c6e0","#12303f"],["#2f7699","#fff"],["#276585","#fff"],["#1d4f6b","#fff"]];
+function ring(){
+  const p=(r,g)=>{const w=(g-90)*Math.PI/180;return(200+r*Math.cos(w)).toFixed(1)+" "+(200+r*Math.sin(w)).toFixed(1)},R=197,r=88,M=(R+r)/2;
+  return`<svg class="ring" viewBox="0 0 400 400" role="img" aria-label="${esc(tr("Kreislauf des Pflegeprozesses in 6 Schritten"))}">${RING[LANG].map((t,i)=>{
+    const a=i*60-30+1,b=i*60+30-1,z=t.split("|"),[x,y]=p(M+4,i*60+3).split(" ").map(Number),y0=y-(z.length*17+20)/2+16;
+    return`<path fill="${RFARBE[i][0]}" d="M${p(R,a)}A${R} ${R} 0 0 1 ${p(R,b)}L${p(M,b+7)}L${p(r,b)}A${r} ${r} 0 0 0 ${p(r,a)}L${p(M,a+7)}Z"/><text fill="${RFARBE[i][1]}" text-anchor="middle"><tspan x="${x}" y="${y0}" font-size="20" font-weight="700">${i+1}</tspan>${z.map((q,j)=>`<tspan x="${x}" y="${y0+19+j*17}">${esc(q)}</tspan>`).join("")}</text>`}).join("")}${typeof PROZESSBILD==="string"?`<clipPath id="rk"><circle cx="200" cy="200" r="82"/></clipPath><image href="${PROZESSBILD}" x="118" y="118" width="164" height="164" clip-path="url(#rk)"/>`:""}</svg>`;
+}
 function knowList(s){const q=s.toLowerCase(),L=WISSEN.map(w=>[w[0],!q||tr(w[0]).toLowerCase().includes(q)?w[1]:w[1].filter(r=>r.map(tr).join(" ").toLowerCase().includes(q))]).filter(w=>w[1].length);
-  return L.length?L.map(w=>`<details ${q?"open":""}><summary>${esc(w[0])}</summary><div><table>${w[1].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>${vids(w[0])}</div></details>`).join(""):'<p class="empty">Dazu gibt es keinen Eintrag.</p>'}
+  return L.length?L.map(w=>`<details ${q?"open":""}><summary>${esc(w[0])}</summary><div>${w[0]==="Pflegeprozess nach Fiechter und Meier"?ring():""}<table>${w[1].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>${vids(w[0])}</div></details>`).join(""):'<p class="empty">Dazu gibt es keinen Eintrag.</p>'}
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+pad(s%60)};
 function quizEnd(s){
   const ok=s.qs.filter(q=>q.pick===q.ok).length,p=Math.round(ok/s.qs.length*100),bad=s.qs.filter(q=>q.pick!==q.ok);
