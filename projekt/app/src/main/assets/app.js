@@ -12,7 +12,8 @@ const isoNum=s=>Math.floor(Date.parse(s+"T00:00:00Z")/864e5);
 /* ---------- Sprachen ---------- */
 // Deutsch ist die Grundsprache. Beim Anzeigen wird jeder Text über das Wörterbuch in sprachen.js ersetzt,
 // gespeicherte Karten bleiben deutsch. {n} steht für eine Zahl, {s} für beliebigen Text.
-const SPRACHEN=[["de","Deutsch","de-DE"],["en","English","en-GB"],["it","Italiano","it-IT"],["fr","Français","fr-FR"]];
+// [a|b|c] wählt die litauische Form nach der letzten Zahl davor: 1, 21 … | 2–9, 22 … | 0, 10–20, 30 …
+const SPRACHEN=[["de","Deutsch","de-DE"],["en","English","en-GB"],["it","Italiano","it-IT"],["fr","Français","fr-FR"],["lt","Lietuvių","lt-LT"]];
 let LANG="de",LOC="de-DE",DICT=null,RULES=[];
 function setLang(l){
   if(l===LANG)return;
@@ -22,12 +23,17 @@ function setLang(l){
     if(/\{[ns]\}/.test(d))RULES.push([new RegExp("^"+d.replace(/[.*+?^$()|[\]\\]/g,"\\$&").replace(/\{n\}/g,"([-−]?\\d(?:[\\d.,\\u202f\\u00a0]*\\d)?)").replace(/\{s\}/g,"([^]+?)")+"$"),t,d.replace(/\{[ns]\}/g,"").length])});
   RULES.sort((a,b)=>b[2]-a[2]);RULES.push([/^(\d+) · ([^]+)$/,"{n} · {s}",0]);
 }
+function formen(t){
+  return t.includes("|")?t.replace(/\[([^|\]]*)\|([^|\]]*)\|([^\]]*)\]/g,(m,a,b,c,i)=>{
+    const z=t.slice(0,i).match(/\d[\d.,\u202f\u00a0]*/g),n=z?z[z.length-1].replace(/[.,\u202f\u00a0]+$/,""):"1",e=+n.slice(-1),v=n.slice(-2,-1)==="1";
+    return v||e===0?c:e===1?a:b}):t;
+}
 function tr(s){
   if(!DICT||s==null)return s;s=String(s);const k=s.trim(),put=t=>s.replace(k,()=>t);if(!k)return s;
   if(DICT.has(k))return put(DICT.get(k));
   if(!/[a-zäöü]/i.test(k))return s;
   if(k.includes("\n"))return k.split("\n").map(tr).join("\n");
-  for(const [r,t] of RULES){const m=r.exec(k);if(m){let i=1;return put(t.replace(/\{[ns]\}/g,()=>tr(m[i++])))}}
+  for(const [r,t] of RULES){const m=r.exec(k);if(m){let i=1;return put(formen(t.replace(/\{[ns]\}/g,()=>tr(m[i++]))))}}
   return s;
 }
 // Zurück zum deutschen Original, damit unveränderte Texte beim Speichern übersetzbar bleiben
@@ -43,7 +49,7 @@ function trNode(n){
 new MutationObserver(L=>{if(DICT)L.forEach(m=>{if(!m.target.closest||!m.target.closest("[data-roh],textarea"))m.addedNodes.forEach(trNode)})}).observe(document.body,{childList:true,subtree:true});
 
 const de=(n,k=2)=>Number(n).toLocaleString(LOC,{maximumFractionDigits:k});
-const dateDe=s=>{const p=s.split("-");return[p[2],p[1],p[0]].join(LANG==="de"?".":"/")};
+const dateDe=s=>{const p=s.split("-");return LANG==="lt"?s:[p[2],p[1],p[0]].join(LANG==="de"?".":"/")};
 const pl=(n,a,b)=>de(n)+" "+(n===1?a:b);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -224,7 +230,7 @@ scale(n){
   vids(k.name)+'<p class="dim sm" style="margin-top:.8rem">Eine Skala ergänzt die fachliche Einschätzung, sie ersetzt sie nicht.</p>';
 },
 bmi(){return head("BMI-Rechner")+`<label class="lab" for="kg" style="margin-top:0">Gewicht in kg</label><input id="kg" inputmode="decimal" data-i="bmi"><label class="lab" for="cm">Größe in cm</label><input id="cm" inputmode="decimal" data-i="bmi"><div id="bmi"></div>`},
-more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("book","Sprache","Language · Lingua · Langue","go",'data-v="lang"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
+more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("book","Sprache","Language · Lingua · Langue · Kalba","go",'data-v="lang"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
 lang(){return head("Sprache")+`<div class="list">${SPRACHEN.map(l=>`<button class="item" data-a="lang" data-k="${l[0]}" aria-pressed="${S.set.lang===l[0]}" data-roh lang="${l[0]}"><span class="grow b">${l[1]}</span>${S.set.lang===l[0]?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':""}</button>`).join("")}</div><p class="dim sm" style="margin-top:1rem">Eigene Karten und Notizen bleiben so, wie du sie geschrieben hast. Videos werden in der gewählten Sprache gesucht. Rechtliche Angaben beziehen sich auf Deutschland.</p>`},
 design(){return head("Design wählen")+`<div class="designs">${DESIGNS.map(d=>{const b=BILDER[d[0]];return`<button data-a="design" data-k="${d[0]}" class="${S.set.design===d[0]?"on":""}" aria-pressed="${S.set.design===d[0]}"><span class="v" style="${b?`background-image:url(${b.bg})`:"background:linear-gradient(#eef1f6 50%,#111724 50%)"}">${b?`<span class="pics ${d[0]==="nacht"?"nachtp":""}">${[0,1,5].map(i=>`<i class="pic" style="background-image:url(${b.ic});${picPos(i)}"></i>`).join("")}</span>`:""}</span><span class="t">${d[1]}</span></button>`}).join("")}</div><p class="dim sm" style="margin-top:1rem">Hell oder Dunkel stellst du unter Einstellungen → Darstellung ein. Die Sternennacht ist immer dunkel.</p>`},
 stats(){
@@ -299,7 +305,8 @@ const vids=t=>VIDEOS[t]?`<div class="vids"><div class="lab">Videos dazu</div>${V
 const RING={de:["Informations-|sammlung","Probleme &|Ressourcen|erkennen","Ziele|festlegen","Maßnahmen|planen","Pflege|durchführen","Wirkung|beurteilen"],
 en:["Collect|information","Identify|problems &|resources","Set|goals","Plan|the care","Provide|the care","Evaluate|the effect"],
 it:["Raccolta|informazioni","Problemi|e risorse","Definire|gli obiettivi","Pianificare|gli interventi","Svolgere|l'assistenza","Valutare|l'effetto"],
-fr:["Recueil|d'informations","Problèmes et|ressources","Fixer|les objectifs","Planifier|les soins","Réaliser|les soins","Évaluer|l'effet"]};
+fr:["Recueil|d'informations","Problèmes et|ressources","Fixer|les objectifs","Planifier|les soins","Réaliser|les soins","Évaluer|l'effet"],
+lt:["Informacijos|rinkimas","Problemos|ir ištekliai","Tikslų|nustatymas","Priemonių|planavimas","Slaugos|atlikimas","Poveikio|vertinimas"]};
 const RFARBE=[["#d8e8ee","#12303f"],["#b3d8ea","#12303f"],["#93c6e0","#12303f"],["#2f7699","#fff"],["#276585","#fff"],["#1d4f6b","#fff"]];
 function ring(){
   const p=(r,g)=>{const w=(g-90)*Math.PI/180;return(200+r*Math.cos(w)).toFixed(1)+" "+(200+r*Math.sin(w)).toFixed(1)},R=197,r=88,M=(R+r)/2;
