@@ -28,7 +28,7 @@ object Reminder {
     private val TEXTE = mapOf(
         "de" to arrayOf("Lernerinnerung", "Zeit für deine Karteikarten", "Ein paar Minuten reichen für heute."),
         "en" to arrayOf("Study reminder", "Time for your flashcards", "A few minutes are enough for today."),
-        "it" to arrayOf("Promemoria di studio", "È ora delle tue flashcard", "Per oggi bastano pochi minuti."),
+        "it" to arrayOf("Promemoria di studio", "È ora delle tue schede di studio", "Per oggi bastano pochi minuti."),
         "fr" to arrayOf("Rappel de révision", "C’est l’heure de tes cartes", "Quelques minutes suffisent pour aujourd’hui."),
         "lt" to arrayOf("Mokymosi priminimas", "Metas tavo kortelėms", "Šiandien užteks kelių minučių.")
     )

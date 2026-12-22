@@ -77,6 +77,8 @@ const str=(x,m=20000)=>x==null?"":String(x).slice(0,m);
 const fin=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const arr=x=>Array.isArray(x)?x.filter(e=>e&&typeof e==="object"):[];
 const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s));
+// Berichtigte Texte mitgelieferter Karten: gespeicherter Wortlaut → neuer Wortlaut
+const NEUTEXT={"Puls, Ekg, Sättigung, Reflexe":"Puls, EKG, Sättigung, Reflexe","Immer am linken Arm nicht":"Nie am linken Arm","Sehstörung, Taubheit, Blasenschwäche":"Sehstörung, Taubheitsgefühle, Blasenschwäche"};
 // Prüft und repariert Daten aus Speicher oder Sicherung
 function clean(d){
   const cats=arr(d.cats).map(c=>({id:str(c.id,60)||uid(),name:str(c.name,80)||"Ohne Namen",color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:COLORS[8]}));
@@ -84,7 +86,7 @@ function clean(d){
   const ids=new Set(cats.map(c=>c.id)),st={...SET0,...(d.set||{})},log={};
   for(const k in d.log||{}){const l=d.log[k]||{};if(/^\d+$/.test(k))log[k]={n:fin(l.n),ok:fin(l.ok),neu:fin(l.neu)}}
   return{v:1,ver:str(d.ver,20),packN:Math.max(0,fin(d.packN,67)),run:(Array.isArray(d.run)?d.run:[]).map(x=>str(x,60)),cats,
-    cards:arr(d.cards).map(c=>{const o={id:str(c.id,60)||uid(),cat:ids.has(c.cat)?c.cat:cats[0].id,topic:str(c.topic,80),q:str(c.q),a:str(c.a),n:str(c.n),w:(Array.isArray(c.w)?c.w:[]).map(x=>str(x)).filter(Boolean).slice(0,3)};if(c.fav)o.fav=1;if(c.demo)o.demo=1;if(c.s&&Number.isFinite(c.s.d))o.s={i:fin(c.s.i),e:Math.min(3,Math.max(1.3,fin(c.s.e,2.5))),d:c.s.d,l:fin(c.s.l)};return o}),
+    cards:arr(d.cards).map(c=>{const o={id:str(c.id,60)||uid(),cat:ids.has(c.cat)?c.cat:cats[0].id,topic:str(c.topic,80),q:str(c.q),a:str(c.a),n:str(c.n),w:(Array.isArray(c.w)?c.w:[]).map(x=>str(x)).filter(Boolean).slice(0,3)};if(c.fav)o.fav=1;if(c.demo){o.demo=1;const t=x=>NEUTEXT[x]||x;o.a=t(o.a);o.n=t(o.n);o.w=o.w.map(t)}if(c.s&&Number.isFinite(c.s.d))o.s={i:fin(c.s.i),e:Math.min(3,Math.max(1.3,fin(c.s.e,2.5))),d:c.s.d,l:fin(c.s.l)};return o}),
     notes:arr(d.notes).map(n=>({id:str(n.id,60)||uid(),title:str(n.title,200),text:str(n.text,100000),t:fin(n.t)})),
     events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
     hours:arr(d.hours).filter(h=>okDate(h.date)&&BEREICHE.some(b=>b[0]===h.area)).map(h=>({id:str(h.id,60)||uid(),date:h.date,area:h.area,h:Math.max(0,fin(h.h)),note:str(h.note,500)})),
@@ -293,7 +295,7 @@ calc(n){
   const q=n.q;return head(CALC[q.k].t)+`<div class="card" style="--c:#2b4acb"><div class="top">Aufgabe</div><div class="in"><div class="q" style="font-size:1.12rem">${esc(q.txt)}</div></div></div>
   <label class="lab" for="ca">Ergebnis in ${esc(q.u)}</label><input id="ca" inputmode="${q.neg?"text":"decimal"}" autocomplete="off" value="${esc(n.in||"")}" ${n.res!=null?"disabled":""}>${q.hint?`<p class="dim sm" style="margin-top:.4rem">${esc(q.hint)}</p>`:""}
   ${n.res==null?`<div class="btns"><button class="btn" data-a="calcShow">Lösung zeigen</button><button class="btn p" data-a="calcCheck">Prüfen</button></div>`
-  :`<div class="msg ${n.res?"ok":"no"}"><p class="b">${n.res?"Richtig!":"Lösung"}: ${de(q.a)} ${esc(q.u)}</p><p class="pre" style="margin-top:.5rem">${esc(q.s)}</p></div><button class="btn p" style="margin-top:1rem" data-a="calcNext">Nächste Aufgabe</button>`}`;
+  :`<div class="msg ${n.res?"ok":"no"}"><p class="b">${n.res?"Richtig!":"Lösung:"} ${de(q.a)} ${esc(q.u)}</p><p class="pre" style="margin-top:.5rem">${esc(q.s)}</p></div><button class="btn p" style="margin-top:1rem" data-a="calcNext">Nächste Aufgabe</button>`}`;
 }
 };
 const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip"${roh(c)}>${esc(c.q)}</span><span class="dim sm clip"${roh(c)}>${esc(c.a)}</span></span></button>${starBtn(c,"fav")}</div>`;
@@ -304,7 +306,7 @@ const vids=t=>VIDEOS[t]?`<div class="vids"><div class="lab">Videos dazu</div>${V
 // Ring zum Pflegeprozess: Schrift und Pfeile zeichnet die App, nur das Bild in der Mitte ist gemalt
 const RING={de:["Informations-|sammlung","Probleme &|Ressourcen|erkennen","Ziele|festlegen","Maßnahmen|planen","Pflege|durchführen","Wirkung|beurteilen"],
 en:["Collect|information","Identify|problems &|resources","Set|goals","Plan|the care","Provide|the care","Evaluate|the effect"],
-it:["Raccolta|informazioni","Problemi|e risorse","Definire|gli obiettivi","Pianificare|gli interventi","Svolgere|l'assistenza","Valutare|l'effetto"],
+it:["Raccolta|informazioni","Problemi|e risorse","Definire|gli obiettivi","Pianificare|gli interventi","Attuare|l'assistenza","Valutare|l'effetto"],
 fr:["Recueil|d'informations","Problèmes et|ressources","Fixer|les objectifs","Planifier|les soins","Réaliser|les soins","Évaluer|l'effet"],
 lt:["Informacijos|rinkimas","Problemos|ir ištekliai","Tikslų|nustatymas","Priemonių|planavimas","Slaugos|atlikimas","Poveikio|vertinimas"]};
 const RFARBE=[["#d8e8ee","#12303f"],["#b3d8ea","#12303f"],["#93c6e0","#12303f"],["#2f7699","#fff"],["#276585","#fff"],["#1d4f6b","#fff"]];
