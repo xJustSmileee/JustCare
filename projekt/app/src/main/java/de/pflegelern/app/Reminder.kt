@@ -25,6 +25,17 @@ object Reminder {
             .commit()
     }
 
+    private val TEXTE = mapOf(
+        "de" to arrayOf("Lernerinnerung", "Zeit für deine Karteikarten", "Ein paar Minuten reichen für heute."),
+        "en" to arrayOf("Study reminder", "Time for your flashcards", "A few minutes are enough for today."),
+        "it" to arrayOf("Promemoria di studio", "È ora delle tue flashcard", "Per oggi bastano pochi minuti."),
+        "fr" to arrayOf("Rappel de révision", "C’est l’heure de tes cartes", "Quelques minutes suffisent pour aujourd’hui.")
+    )
+
+    fun language(c: Context, code: String) {
+        if (code in TEXTE) prefs(c).edit().putString("lang", code).apply()
+    }
+
     fun schedule(c: Context) {
         val am = c.getSystemService(AlarmManager::class.java)
         val pi = PendingIntent.getBroadcast(c, 1, Intent(c, ReminderReceiver::class.java).setAction(ACTION), FLAGS)
@@ -47,17 +58,18 @@ object Reminder {
 
     fun show(c: Context) {
         if (!prefs(c).getBoolean("on", false)) return
+        val t = TEXTE[prefs(c).getString("lang", "de")] ?: TEXTE.getValue("de")
         val nm = c.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(
-            NotificationChannel("lernen", "Lernerinnerung", NotificationManager.IMPORTANCE_DEFAULT)
+            NotificationChannel("lernen", t[0], NotificationManager.IMPORTANCE_DEFAULT)
         )
         val open = PendingIntent.getActivity(c, 2, Intent(c, MainActivity::class.java), FLAGS)
         nm.notify(
             1, Notification.Builder(c, "lernen")
                 .setSmallIcon(R.drawable.ic_note)
                 .setColor(0xFF2B4ACB.toInt())
-                .setContentTitle("Zeit für deine Karteikarten")
-                .setContentText("Ein paar Minuten reichen für heute.")
+                .setContentTitle(t[1])
+                .setContentText(t[2])
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build()

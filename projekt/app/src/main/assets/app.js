@@ -9,8 +9,41 @@ const dnum=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.ge
 const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
 const today=()=>dnum();
 const isoNum=s=>Math.floor(Date.parse(s+"T00:00:00Z")/864e5);
-const de=(n,k=2)=>Number(n).toLocaleString("de-DE",{maximumFractionDigits:k});
-const dateDe=s=>{const p=s.split("-");return p[2]+"."+p[1]+"."+p[0]};
+/* ---------- Sprachen ---------- */
+// Deutsch ist die Grundsprache. Beim Anzeigen wird jeder Text über das Wörterbuch in sprachen.js ersetzt,
+// gespeicherte Karten bleiben deutsch. {n} steht für eine Zahl, {s} für beliebigen Text.
+const SPRACHEN=[["de","Deutsch","de-DE"],["en","English","en-GB"],["it","Italiano","it-IT"],["fr","Français","fr-FR"]];
+let LANG="de",LOC="de-DE",DICT=null,RULES=[];
+function setLang(l){
+  if(l===LANG)return;
+  LANG=l;LOC=SPRACHEN.find(x=>x[0]===l)[2];DICT=null;RULES=[];if(l==="de")return;
+  DICT=new Map();
+  TEXTE.forEach((d,i)=>{const t=UEBER[l][i];if(!t)return;DICT.set(d,t);
+    if(/\{[ns]\}/.test(d))RULES.push([new RegExp("^"+d.replace(/[.*+?^$()|[\]\\]/g,"\\$&").replace(/\{n\}/g,"([-−]?\\d(?:[\\d.,\\u202f\\u00a0]*\\d)?)").replace(/\{s\}/g,"([^]+?)")+"$"),t,d.replace(/\{[ns]\}/g,"").length])});
+  RULES.sort((a,b)=>b[2]-a[2]);RULES.push([/^(\d+) · ([^]+)$/,"{n} · {s}",0]);
+}
+function tr(s){
+  if(!DICT||s==null)return s;s=String(s);const k=s.trim(),put=t=>s.replace(k,()=>t);if(!k)return s;
+  if(DICT.has(k))return put(DICT.get(k));
+  if(!/[a-zäöü]/i.test(k))return s;
+  if(k.includes("\n"))return k.split("\n").map(tr).join("\n");
+  for(const [r,t] of RULES){const m=r.exec(k);if(m){let i=1;return put(t.replace(/\{[ns]\}/g,()=>tr(m[i++])))}}
+  return s;
+}
+// Zurück zum deutschen Original, damit unveränderte Texte beim Speichern übersetzbar bleiben
+const keep=(neu,alt)=>neu===tr(alt)?alt:neu;
+// Eigene Karten werden nie übersetzt
+const roh=c=>c.demo?"":" data-roh",trC=(c,t)=>c.demo?tr(t):t,keepC=(c,neu,alt)=>c.demo?keep(neu,alt):neu;
+function trNode(n){
+  if(n.nodeType===3){const t=tr(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;return}
+  if(n.nodeType!==1||n.tagName==="svg")return;
+  for(const a of["aria-label","placeholder","alt"])if(n.hasAttribute(a)){const v=n.getAttribute(a),t=tr(v);if(t!==v)n.setAttribute(a,t)}
+  if(n.tagName!=="TEXTAREA"&&!n.hasAttribute("data-roh"))n.childNodes.forEach(trNode);
+}
+new MutationObserver(L=>{if(DICT)L.forEach(m=>{if(!m.target.closest||!m.target.closest("[data-roh],textarea"))m.addedNodes.forEach(trNode)})}).observe(document.body,{childList:true,subtree:true});
+
+const de=(n,k=2)=>Number(n).toLocaleString(LOC,{maximumFractionDigits:k});
+const dateDe=s=>{const p=s.split("-");return[p[2],p[1],p[0]].join(LANG==="de"?".":"/")};
 const pl=(n,a,b)=>de(n)+" "+(n===1?a:b);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -28,10 +61,12 @@ const Pic=n=>{const i=PICS.indexOf(n);return S.set.design!=="klassisch"&&i>=0?`<
 
 /* ---------- Daten ---------- */
 const VERSION=$('meta[name="app-version"]').content;
-const SET0={design:"meer",theme:"dark",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
+const SET0={lang:"de",design:"meer",theme:"dark",size:16,goal:20,newPer:15,remOn:false,remTime:"18:00"};
 const LS="pflegelern_";
+// Neue Installationen starten in der Sprache des Handys, falls es sie gibt
+const sysLang=()=>{const l=(navigator.language||"").slice(0,2).toLowerCase();return SPRACHEN.some(x=>x[0]===l)?l:"de"};
 let S,IMG={};
-function fresh(){return{v:1,ver:VERSION,packN:START_CARDS.length,run:[],cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0}}}
+function fresh(){return{v:1,ver:VERSION,packN:START_CARDS.length,run:[],cats:START_CATS.map(c=>({id:c[0],name:c[1],color:c[2]})),cards:START_CARDS.map((c,i)=>({id:"s"+i,cat:c[0],topic:c[1],q:c[2],a:c[3],n:c[4],w:c.slice(5),demo:1})),notes:[],events:[],hours:[],log:{},calc:{n:0,ok:0},set:{...SET0,lang:sysLang()}}}
 const str=(x,m=20000)=>x==null?"":String(x).slice(0,m);
 const fin=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const arr=x=>Array.isArray(x)?x.filter(e=>e&&typeof e==="object"):[];
@@ -48,7 +83,7 @@ function clean(d){
     events:arr(d.events).filter(e=>okDate(e.date)).map(e=>({id:str(e.id,60)||uid(),title:str(e.title,200),date:e.date})),
     hours:arr(d.hours).filter(h=>okDate(h.date)&&BEREICHE.some(b=>b[0]===h.area)).map(h=>({id:str(h.id,60)||uid(),date:h.date,area:h.area,h:Math.max(0,fin(h.h)),note:str(h.note,500)})),
     log,calc:{n:fin(d.calc&&d.calc.n),ok:fin(d.calc&&d.calc.ok)},
-    set:{design:DESIGNS.some(x=>x[0]===st.design)?st.design:"meer",theme:!DESIGNS.some(x=>x[0]===st.design)?"dark":["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
+    set:{lang:SPRACHEN.some(x=>x[0]===st.lang)?st.lang:"de",design:DESIGNS.some(x=>x[0]===st.design)?st.design:"meer",theme:!DESIGNS.some(x=>x[0]===st.design)?"dark":["auto","light","dark"].includes(st.theme)?st.theme:"auto",size:[14,16,18,20].includes(+st.size)?+st.size:16,goal:Math.min(500,Math.max(1,fin(st.goal,20))),newPer:Math.min(500,Math.max(0,fin(st.newPer,15))),remOn:!!st.remOn,remTime:/^\d\d:\d\d$/.test(st.remTime)?st.remTime:"18:00"}}
 }
 function cleanImg(o){const r={};for(const k in o||{})if(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o[k]))r[k]=o[k];return r}
 const readStore=n=>NAT?NAT.load(n):localStorage.getItem(LS+n);
@@ -150,12 +185,12 @@ home(){
   const ev=S.events.filter(e=>isoNum(e.date)>=today()).sort((a,b)=>a.date<b.date?-1:1)[0];
   const h=new Date().getHours(),hi=h<11?"Guten Morgen":h<18?"Guten Tag":"Guten Abend";
   return`<h1 style="margin:.4rem 0 .7rem">${hi}!</h1><div class="spruch"><p aria-live="polite">${esc(spruch)}</p><button data-a="spruch" aria-label="Anderen Spruch zeigen">${S.set.design==="klassisch"?I("dice"):`<i class="pic wu" style="background-image:url(${BILDER[S.set.design].wu})" aria-hidden="true"></i>`}</button></div>
-  <div class="card" style="--c:#b3364b"><div class="top"><span class="grow">${new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}</span></div><div class="in">
+  <div class="card" style="--c:#b3364b"><div class="top"><span class="grow">${new Date().toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long"})}</span></div><div class="in">
   ${due?`<div class="big num">${due}</div><p class="dim" style="margin:.2rem 0 1rem">${due===1?"Karte ist":"Karten sind"} heute dran</p><button class="btn p" data-a="learn">Jetzt lernen</button>`
   :`<p class="q">${S.cards.length?"Für heute ist alles gelernt.":"Du hast noch keine Karten."}</p><p class="dim" style="margin:.4rem 0 1rem">${S.cards.length?"Du kannst trotzdem frei üben, ohne den Lernplan zu verändern.":"Schreib deine erste Karteikarte."}</p><button class="btn p" data-a="${S.cards.length?"free":"cardNew"}">${S.cards.length?"Frei üben":"Karte schreiben"}</button>`}</div></div>
   <div class="box" style="margin-top:.9rem"><div class="row"><span class="grow b">Tagesziel</span><span class="num dim">${l.n} von ${g} Antworten</span></div><div class="prog" style="margin:.6rem 0 0;height:8px"><i style="width:${Math.min(100,l.n/g*100)}%"></i></div>
   <p class="dim sm" style="margin-top:.6rem">${st?`${pl(st,"Tag","Tage")} in Folge gelernt`:"Beantworte eine Karte, um eine Lernserie zu starten."}</p></div>
-  ${ev?`<button class="box row" style="width:100%;margin-top:.9rem" data-a="go" data-v="events">${Pic("cal")}<span class="grow"><span class="b">${esc(ev.title)}</span><br><span class="dim sm">${dateDe(ev.date)}</span></span><span class="b">${inDays(isoNum(ev.date)-today())}</span></button>`:""}
+  ${ev?`<button class="box row" style="width:100%;margin-top:.9rem" data-a="go" data-v="events">${Pic("cal")}<span class="grow"><span class="b" data-roh>${esc(ev.title)}</span><br><span class="dim sm">${dateDe(ev.date)}</span></span><span class="b">${inDays(isoNum(ev.date)-today())}</span></button>`:""}
   <h2>Schnell starten</h2><div class="list">${allItem()}${favItem()}${item("edit","Karte schreiben","","cardNew")}${item("quiz","Quiz","Fragen mit vier Antworten","quizSetup")}${item("calc","Medikamentenrechnen","Dosis, Tropfen und Laufraten","calcList")}</div>`;
 },
 cats(){
@@ -167,7 +202,7 @@ cats(){
 },
 cat(n){
   const c=cat(n.id);if(!c.id){return head("Kategorie")+'<p class="empty">Diese Kategorie gibt es nicht mehr.</p>'}
-  const all=S.cards.filter(x=>x.cat===c.id),topics=[...new Set(all.map(x=>x.topic).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de"));
+  const all=S.cards.filter(x=>x.cat===c.id),topics=[...new Set(all.map(x=>x.topic).filter(Boolean))].sort((a,b)=>tr(a).localeCompare(tr(b),LANG));
   if(n.t&&n.t!=="*fav"&&!topics.includes(n.t))n.t="";
   const chip=(k,t)=>`<button class="chip ${(n.t||"")===k?"on":""}" data-a="topic" data-t="${esc(k)}">${esc(t)}</button>`;
   return head(c.name,`<button class="ic" data-a="catEdit" data-id="${esc(c.id)}" aria-label="Kategorie bearbeiten">${I("edit")}</button>`)+
@@ -189,7 +224,8 @@ scale(n){
   vids(k.name)+'<p class="dim sm" style="margin-top:.8rem">Eine Skala ergänzt die fachliche Einschätzung, sie ersetzt sie nicht.</p>';
 },
 bmi(){return head("BMI-Rechner")+`<label class="lab" for="kg" style="margin-top:0">Gewicht in kg</label><input id="kg" inputmode="decimal" data-i="bmi"><label class="lab" for="cm">Größe in cm</label><input id="cm" inputmode="decimal" data-i="bmi"><div id="bmi"></div>`},
-more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
+more(){return`<h1 style="margin:.4rem 0 1.1rem">Mehr</h1><div class="list">${item("chart","Statistik","Lernfortschritt ansehen","go",'data-v="stats"')}${item("cal","Prüfungen und Termine","Mit Countdown","go",'data-v="events"')}${item("clock","Ausbildungsstunden","Schule und Praxiseinsätze","go",'data-v="hours"')}${item("note","Notizen","Zusammenfassungen und Merksätze","go",'data-v="notes"')}${item("star","Design wählen",DESIGNS.find(d=>d[0]===S.set.design)[1],"go",'data-v="design"')}${item("book","Sprache","Language · Lingua · Langue","go",'data-v="lang"')}${item("gear","Einstellungen","Erinnerung, Darstellung, Sicherung","go",'data-v="settings"')}</div>`},
+lang(){return head("Sprache")+`<div class="list">${SPRACHEN.map(l=>`<button class="item" data-a="lang" data-k="${l[0]}" aria-pressed="${S.set.lang===l[0]}" data-roh lang="${l[0]}"><span class="grow b">${l[1]}</span>${S.set.lang===l[0]?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>':""}</button>`).join("")}</div><p class="dim sm" style="margin-top:1rem">Eigene Karten und Notizen bleiben so, wie du sie geschrieben hast. Videos werden in der gewählten Sprache gesucht. Rechtliche Angaben beziehen sich auf Deutschland.</p>`},
 design(){return head("Design wählen")+`<div class="designs">${DESIGNS.map(d=>{const b=BILDER[d[0]];return`<button data-a="design" data-k="${d[0]}" class="${S.set.design===d[0]?"on":""}" aria-pressed="${S.set.design===d[0]}"><span class="v" style="${b?`background-image:url(${b.bg})`:"background:linear-gradient(#eef1f6 50%,#111724 50%)"}">${b?`<span class="pics ${d[0]==="nacht"?"nachtp":""}">${[0,1,5].map(i=>`<i class="pic" style="background-image:url(${b.ic});${picPos(i)}"></i>`).join("")}</span>`:""}</span><span class="t">${d[1]}</span></button>`}).join("")}</div><p class="dim sm" style="margin-top:1rem">Hell oder Dunkel stellst du unter Einstellungen → Darstellung ein. Die Sternennacht ist immer dunkel.</p>`},
 stats(){
   const t=today(),D=[...Array(14)].map((_,i)=>t-13+i),mx=Math.max(1,...D.map(d=>(S.log[d]||{n:0}).n));
@@ -202,7 +238,7 @@ stats(){
 },
 events(){
   const L=S.events.slice().sort((a,b)=>a.date<b.date?-1:1),t=today(),A=L.filter(e=>isoNum(e.date)>=t),B=L.filter(e=>isoNum(e.date)<t).reverse();
-  const r=e=>{const n=isoNum(e.date)-t;return`<button class="item" data-a="eventEdit" data-id="${esc(e.id)}"><span class="grow"><span class="b">${esc(e.title)}</span><br><span class="dim sm">${dateDe(e.date)}</span></span>${n>=0?`<span class="b">${inDays(n)}</span>`:""}</button>`};
+  const r=e=>{const n=isoNum(e.date)-t;return`<button class="item" data-a="eventEdit" data-id="${esc(e.id)}"><span class="grow"><span class="b" data-roh>${esc(e.title)}</span><br><span class="dim sm">${dateDe(e.date)}</span></span>${n>=0?`<span class="b">${inDays(n)}</span>`:""}</button>`};
   return head("Prüfungen und Termine")+(L.length?(A.length?`<div class="list">${A.map(r).join("")}</div>`:"")+(B.length?`<h2>Vorbei</h2><div class="list">${B.map(r).join("")}</div>`:""):'<div class="empty">Trag deine nächste Klausur ein. Der Countdown erscheint dann auf der Startseite.</div>')+fab("Termin","eventEdit");
 },
 hours(){
@@ -210,11 +246,11 @@ hours(){
   const L=S.hours.slice().sort((a,b)=>a.date<b.date?1:-1),nm=a=>BEREICHE.find(b=>b[0]===a)[1];
   const row=(n,h,z)=>`<div style="margin-bottom:1rem"><div class="row"><span class="grow">${esc(n)}</span><span class="dim sm num">${de(h)} von ${de(z)} h</span></div><div class="prog" style="margin:.4rem 0 0"><i style="width:${Math.min(100,h/z*100)}%"></i></div></div>`;
   return head("Ausbildungsstunden")+`<div class="box">${row("Schule",sum("theorie"),2100)}${row("Praxis gesamt",pr,2500)}</div><h2>Praxiseinsätze</h2><div class="box">${BEREICHE.slice(1).map(b=>row(b[1],sum(b[0]),b[2])).join("")}<p class="dim sm">Richtwerte der generalistischen Ausbildung. Dein Ausbildungsplan kann abweichen. Diese Übersicht ersetzt nicht den offiziellen Nachweis.</p></div>
-  ${L.length?`<h2>Einträge</h2><div class="list">${L.map(h=>`<button class="item" data-a="hourEdit" data-id="${esc(h.id)}"><span class="grow"><span class="b">${esc(nm(h.area))}</span><br><span class="dim sm">${dateDe(h.date)}${h.note?" · "+esc(h.note):""}</span></span><span class="b num">${de(h.h)} h</span></button>`).join("")}</div>`:""}`+fab("Stunden","hourEdit");
+  ${L.length?`<h2>Einträge</h2><div class="list">${L.map(h=>`<button class="item" data-a="hourEdit" data-id="${esc(h.id)}"><span class="grow"><span class="b">${esc(nm(h.area))}</span><br><span class="dim sm" data-roh>${dateDe(h.date)}${h.note?" · "+esc(h.note):""}</span></span><span class="b num">${de(h.h)} h</span></button>`).join("")}</div>`:""}`+fab("Stunden","hourEdit");
 },
 notes(){
   const L=S.notes.slice().sort((a,b)=>b.t-a.t);
-  return head("Notizen")+(L.length?`<div class="list">${L.map(n=>`<button class="item" data-a="noteEdit" data-id="${esc(n.id)}"><span class="grow"><span class="b">${esc(n.title||"Ohne Titel")}</span><br><span class="dim sm clip">${esc(n.text.slice(0,160))}</span></span></button>`).join("")}</div>`:'<div class="empty">Halte hier Zusammenfassungen, Merksätze oder Fragen für den Unterricht fest. Bitte keine Daten von Patientinnen und Patienten eintragen.</div>')+fab("Notiz","noteEdit");
+  return head("Notizen")+(L.length?`<div class="list">${L.map(n=>`<button class="item" data-a="noteEdit" data-id="${esc(n.id)}"><span class="grow"><span class="b"${n.title?" data-roh":""}>${esc(n.title||"Ohne Titel")}</span><br><span class="dim sm clip" data-roh>${esc(n.text.slice(0,160))}</span></span></button>`).join("")}</div>`:'<div class="empty">Halte hier Zusammenfassungen, Merksätze oder Fragen für den Unterricht fest. Bitte keine Daten von Patientinnen und Patienten eintragen.</div>')+fab("Notiz","noteEdit");
 },
 settings(){
   const s=S.set,sel=(k,v,t)=>`<button class="chip ${s[k]===v?"on":""}" data-a="set" data-k="${k}" data-val="${v}">${t}</button>`,demo=S.cards.filter(c=>c.demo).length;
@@ -233,7 +269,7 @@ learn(){
   const c=card(id),k=cat(c.cat),rev=s.rev,pc=s.done/(s.done+s.q.length)*100;
   const q=rev?c.a:c.q,a=rev?c.q:c.a,im=IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Karte">`:"";
   return`<div class="head"><button class="ic" data-a="back" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Noch ${s.q.length}</span>${s.hist.length?`<button class="ic" data-a="undo" aria-label="Letzte Bewertung rückgängig">${I("undo")}</button>`:""}${starBtn(c,"fav")}<button class="ic" data-a="cardEdit" data-id="${esc(c.id)}" aria-label="Karte bearbeiten">${I("edit")}</button></div><div class="prog"><i style="width:${pc}%"></i></div>
-  <button class="card study" style="--c:${k.color}" data-a="flip"><span class="top"><span class="grow">${esc(k.name)}</span>${esc(c.topic)}</span><span class="in"><span class="q pre">${esc(q)}</span>${rev?"":im}${s.open?`<span class="a pre" style="display:block">${esc(a)}</span>${rev?im:""}${c.n?`<span class="n pre" style="display:block">${esc(c.n)}</span>`:""}`:""}</span></button>
+  <button class="card study" style="--c:${k.color}" data-a="flip"><span class="top"><span class="grow">${esc(k.name)}</span>${esc(c.topic)}</span><span class="in"${roh(c)}><span class="q pre">${esc(q)}</span>${rev?"":im}${s.open?`<span class="a pre" style="display:block">${esc(a)}</span>${rev?im:""}${c.n?`<span class="n pre" style="display:block">${esc(c.n)}</span>`:""}`:""}</span></button>
   ${s.open?`<div class="rate">${s.free?`<button class="r0" style="grid-column:span 2" data-a="rate" data-r="0">Nicht gewusst</button><button class="r2" style="grid-column:span 2" data-a="rate" data-r="2">Gewusst</button>`:["Nochmal","Schwer","Gut","Einfach"].map((t,r)=>`<button class="r${r}" data-a="rate" data-r="${r}">${t}<small>${spanDe(plan(c,r).i)}</small></button>`).join("")}</div>`:`<button class="btn p" style="margin-top:1rem;min-height:62px" data-a="flip">Antwort zeigen</button>`}`;
 },
 quiz(){
@@ -241,9 +277,9 @@ quiz(){
   if(s.end)return quizEnd(s);
   const q=s.qs[s.i],c=q.c,ex=s.exam,done=!ex&&q.pick!=null;
   return`<div class="head"><button class="ic" data-a="quizQuit" aria-label="Beenden">${I("x")}</button><span class="grow dim num">Frage ${s.i+1} von ${s.qs.length}</span>${ex?`<span class="b num" id="tm">${mmss(s.until-Date.now())}</span>`:""}${card(c.id)?starBtn(card(c.id),"fav"):""}</div><div class="prog"><i style="width:${(s.i+(done?1:0))/s.qs.length*100}%"></i></div>
-  <div class="card" style="--c:${cat(c.cat).color}"><div class="top">${esc(cat(c.cat).name)}</div><div class="in" style="min-height:5rem"><div class="q pre">${esc(c.q)}</div>${IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Frage">`:""}</div></div>
+  <div class="card" style="--c:${cat(c.cat).color}"><div class="top">${esc(cat(c.cat).name)}</div><div class="in" style="min-height:5rem"><div class="q pre"${roh(c)}>${esc(c.q)}</div>${IMG[c.id]?`<img src="${IMG[c.id]}" alt="Bild zur Frage">`:""}</div></div>
   ${q.o.map((o,j)=>`<button class="opt ${done?(j===q.ok?"ok":j===q.pick?"no":""):q.pick===j?"sel":""}" data-a="pick" data-j="${j}" ${done?"disabled":""}><span class="grow">${esc(o)}</span>${done&&j===q.ok?'<span class="b sm">Richtig</span>':done&&j===q.pick?'<span class="b sm">Falsch</span>':""}</button>`).join("")}
-  ${done&&c.n?`<div class="msg" style="background:var(--soft)">${esc(c.n)}</div>`:""}
+  ${done&&c.n?`<div class="msg" style="background:var(--soft)"${roh(c)}>${esc(c.n)}</div>`:""}
   ${ex?`<div class="btns"><button class="btn" data-a="qPrev" ${s.i?"":"disabled"}>Zurück</button><button class="btn p" data-a="qNext">${s.i<s.qs.length-1?"Weiter":"Abgeben"}</button></div>`:done?`<button class="btn p" style="margin-top:1rem" data-a="qNext">${s.i<s.qs.length-1?"Weiter":"Ergebnis zeigen"}</button>`:""}`;
 },
 calcList(){return head("Medikamentenrechnen")+`<div class="list">${item("train","Gemischte Aufgaben","Alle Themen durcheinander","calcGo",'data-k="*"')}${Object.keys(CALC).map(k=>item("calc",CALC[k].t,"","calcGo",`data-k="${k}"`)).join("")}</div>${S.calc.n?`<p class="dim" style="margin-top:1rem">Bisher ${S.calc.ok} von ${S.calc.n} Aufgaben richtig gelöst.</p>`:""}<p class="dim sm" style="margin-top:.6rem">Alle Aufgaben sind erfundene Übungen, keine Dosierungsempfehlungen.</p>`},
@@ -254,12 +290,12 @@ calc(n){
   :`<div class="msg ${n.res?"ok":"no"}"><p class="b">${n.res?"Richtig!":"Lösung"}: ${de(q.a)} ${esc(q.u)}</p><p class="pre" style="margin-top:.5rem">${esc(q.s)}</p></div><button class="btn p" style="margin-top:1rem" data-a="calcNext">Nächste Aufgabe</button>`}`;
 }
 };
-const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip">${esc(c.q)}</span><span class="dim sm clip">${esc(c.a)}</span></span></button>${starBtn(c,"fav")}</div>`;
-const hit=(c,s)=>!s||(c.q+" "+c.a+" "+c.n+" "+c.topic).toLowerCase().includes(s.toLowerCase());
+const cardRow=c=>`<div class="item" style="padding:0 .3rem 0 0"><button class="row grow" style="padding:.7rem 0 .7rem 1rem;min-height:58px" data-a="cardEdit" data-id="${esc(c.id)}"><span class="dot" style="--c:${cat(c.cat).color}"></span><span class="grow"><span class="b clip"${roh(c)}>${esc(c.q)}</span><span class="dim sm clip"${roh(c)}>${esc(c.a)}</span></span></button>${starBtn(c,"fav")}</div>`;
+const hit=(c,s)=>!s||[c.q,c.a,c.n,c.topic].map(tr).join(" ").toLowerCase().includes(s.toLowerCase());
 function cardList(n){const L=S.cards.filter(c=>c.cat===n.id&&(!n.t||(n.t==="*fav"?c.fav:c.topic===n.t))&&hit(c,n.s));return L.length?`<div class="list">${L.map(cardRow).join("")}</div>`:'<p class="empty">Keine passende Karte gefunden.</p>'}
 // Videoknöpfe: öffnen YouTube mit einer passenden Suche
 const vids=t=>VIDEOS[t]?`<div class="vids"><div class="lab">Videos dazu</div>${VIDEOS[t].map(v=>`<button class="btn" data-a="video" data-k="${esc(v[1])}">${I("video")}${esc(v[0])}</button>`).join("")}</div>`:"";
-function knowList(s){const q=s.toLowerCase(),L=WISSEN.map(w=>[w[0],!q||w[0].toLowerCase().includes(q)?w[1]:w[1].filter(r=>r.join(" ").toLowerCase().includes(q))]).filter(w=>w[1].length);
+function knowList(s){const q=s.toLowerCase(),L=WISSEN.map(w=>[w[0],!q||tr(w[0]).toLowerCase().includes(q)?w[1]:w[1].filter(r=>r.map(tr).join(" ").toLowerCase().includes(q))]).filter(w=>w[1].length);
   return L.length?L.map(w=>`<details ${q?"open":""}><summary>${esc(w[0])}</summary><div><table>${w[1].map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>${vids(w[0])}</div></details>`).join(""):'<p class="empty">Dazu gibt es keinen Eintrag.</p>'}
 const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+pad(s%60)};
 function quizEnd(s){
@@ -267,7 +303,7 @@ function quizEnd(s){
   const g=p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;
   return head(s.exam?"Prüfungsergebnis":"Quiz beendet")+`<div class="card" style="--c:${p>=50?"#1f7a53":"#b3364b"}"><div class="top">${s.late?"Die Zeit ist abgelaufen":"Auswertung"}</div><div class="in" style="min-height:0"><div class="big num">${p} %</div><p>${ok} von ${s.qs.length} richtig${s.exam?`, etwa Note ${g}`:""}</p>${s.exam?'<p class="dim sm">Richtwert nach einem üblichen 100-Punkte-Schlüssel. Deine Schule kann anders bewerten.</p>':""}</div></div>
   <div class="btns">${bad.length?'<button class="btn" data-a="badQuiz">Fehler üben</button>':""}<button class="btn p" data-a="back">Fertig</button></div>
-  ${bad.length?`<h2>Das solltest du wiederholen</h2>${bad.map(q=>`<div class="box" style="margin-top:.6rem"><p class="b">${esc(q.c.q)}</p><p class="sm" style="color:var(--bad);margin-top:.3rem">${q.pick==null?"Nicht beantwortet":"Deine Antwort: "+esc(q.o[q.pick])}</p><p class="sm" style="color:var(--ok)">Richtig: ${esc(q.o[q.ok])}</p></div>`).join("")}`:""}`;
+  ${bad.length?`<h2>Das solltest du wiederholen</h2>${bad.map(q=>`<div class="box" style="margin-top:.6rem"><p class="b"${roh(q.c)}>${esc(q.c.q)}</p><p class="sm" style="color:var(--bad);margin-top:.3rem">${q.pick==null?"Nicht beantwortet":"Deine Antwort: "+esc(q.o[q.pick])}</p><p class="sm" style="color:var(--ok)">Richtig: ${esc(q.o[q.ok])}</p></div>`).join("")}`:""}`;
 }
 
 /* ---------- Medikamentenrechnen ---------- */
@@ -282,7 +318,7 @@ desinf:{t:"Desinfektionslösung ansetzen",g(){const p=pick([.25,.5,1,2,3]),l=pic
 bilanz:{t:"Flüssigkeitsbilanz",g(){const a=pick([800,1000,1200,1500]),b=pick([500,750,1000]),c=pick([1100,1300,1400,1800,2100]),d=pick([100,150,200]);return{txt:`Einfuhr: ${de(a)} ml getrunken, ${de(b)} ml Infusion. Ausfuhr: ${de(c)} ml Urin, ${d} ml Drainage. Wie lautet die Bilanz?`,a:a+b-c-d,u:"ml",neg:1,hint:"Bei negativer Bilanz ein Minus davor setzen.",s:`Einfuhr: ${de(a)} + ${de(b)} = ${de(a+b)} ml\nAusfuhr: ${de(c)} + ${d} = ${de(c+d)} ml\n${de(a+b)} − ${de(c+d)} = ${de(a+b-c-d)} ml`}}}
 };
 function newCalc(k){const kk=k==="*"?pick(Object.keys(CALC)):k;return{k:kk,...CALC[kk].g()}}
-function numDe(t){t=t.replace(/[\s+]/g,"").replace(/[−–]/g,"-");if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");else if(/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");return/^-?\d*\.?\d+$/.test(t)?parseFloat(t):NaN}
+function numDe(t){t=t.replace(/[\s+]/g,"").replace(/[−–]/g,"-");if(LANG==="en")t=/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t)?t.replace(/,/g,""):t.replace(",",".");else if(LANG==="fr")t=t.replace(",",".");else if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");else if(LANG!=="en"&&LANG!=="fr"&&/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");return/^-?\d*\.?\d+$/.test(t)?parseFloat(t):NaN}
 
 /* ---------- Fenster und Meldungen ---------- */
 let undoFn=null,toT,okFn=null,dirty=false;
@@ -298,12 +334,12 @@ let ed=null;
 function cardSheet(id,cid){
   const c=id?card(id):{cat:cid||(ed&&cat(ed.last).id&&ed.last)||S.cats[0].id,topic:"",q:"",a:"",n:"",w:[]};
   ed={id,cat:c.cat,img:id?IMG[id]||"":"",last:c.cat};
-  sheet(sh(id?"Karte bearbeiten":"Neue Karte")+`<label for="eq">Frage oder Begriff</label><textarea id="eq">${esc(c.q)}</textarea><label for="ea">Antwort</label><textarea id="ea">${esc(c.a)}</textarea>
+  sheet(sh(id?"Karte bearbeiten":"Neue Karte")+`<label for="eq">Frage oder Begriff</label><textarea id="eq">${esc(trC(c,c.q))}</textarea><label for="ea">Antwort</label><textarea id="ea">${esc(trC(c,c.a))}</textarea>
   <div class="lab">Kategorie</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===c.cat?"on":""}" data-a="edCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div>
-  <label for="et">Thema (freiwillig)</label><input id="et" value="${esc(c.topic)}" placeholder="z. B. Herz" maxlength="80"><div class="chips" id="etops" style="margin-top:.4rem">${topicChips(c.cat)}</div>
-  <label for="en">Erklärung oder Eselsbrücke (freiwillig)</label><textarea id="en">${esc(c.n)}</textarea>
+  <label for="et">Thema (freiwillig)</label><input id="et" value="${esc(tr(c.topic))}" placeholder="z. B. Herz" maxlength="80"><div class="chips" id="etops" style="margin-top:.4rem">${topicChips(c.cat)}</div>
+  <label for="en">Erklärung oder Eselsbrücke (freiwillig)</label><textarea id="en">${esc(trC(c,c.n))}</textarea>
   <div class="lab">Bild (freiwillig)</div><div id="eimg">${edImg()}</div>
-  <details ${c.w.length?"open":""}><summary>Falsche Antworten fürs Quiz</summary><div><p class="dim sm">Lässt du sie leer, nimmt das Quiz Antworten von anderen Karten.</p>${[0,1,2].map(i=>`<input id="ew${i}" style="margin-top:.5rem" aria-label="Falsche Antwort ${i+1}" placeholder="Falsche Antwort ${i+1}" value="${esc(c.w[i]||"")}">`).join("")}</div></details>
+  <details ${c.w.length?"open":""}><summary>Falsche Antworten fürs Quiz</summary><div><p class="dim sm">Lässt du sie leer, nimmt das Quiz Antworten von anderen Karten.</p>${[0,1,2].map(i=>`<input id="ew${i}" style="margin-top:.5rem" aria-label="Falsche Antwort ${i+1}" placeholder="Falsche Antwort ${i+1}" value="${esc(trC(c,c.w[i]||""))}">`).join("")}</div></details>
   <p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p>
   <div class="btns">${id?`<button class="btn d" data-a="cardDel">Löschen</button>`:`<button class="btn" data-a="cardSaveNext">Speichern + nächste</button>`}<button class="btn p" data-a="cardSave">Speichern</button></div>`);
 }
@@ -311,8 +347,10 @@ const topicChips=cid=>[...new Set(S.cards.filter(c=>c.cat===cid&&c.topic).map(c=
 const edImg=()=>ed.img?`<img class="prev" src="${ed.img}" alt="Ausgewähltes Bild"><button class="btn" style="margin-top:.5rem" data-a="imgDel">Bild entfernen</button>`:'<button class="btn" data-a="imgAdd">Bild auswählen</button>';
 function saveCard(){
   const q=val("#eq"),a=val("#ea");if(!q||!a){$("#eerr").textContent="Bitte Frage und Antwort ausfüllen.";(q?$("#ea"):$("#eq")).focus();return false}
-  const f={cat:ed.cat,topic:val("#et"),q,a,n:val("#en"),w:[0,1,2].map(i=>val("#ew"+i)).filter(Boolean)};
-  let c=ed.id&&card(ed.id);if(c)Object.assign(c,f);else{c={id:uid(),...f};S.cards.push(c)}
+  let c=ed.id&&card(ed.id);const o=c||{q:"",a:"",n:"",w:[]};
+  const th=val("#et"),tk=S.cards.find(x=>x.topic&&tr(x.topic)===th);
+  const f={cat:ed.cat,topic:c&&tr(c.topic)===th?c.topic:tk?tk.topic:th,q:keepC(o,q,o.q),a:keepC(o,a,o.a),n:keepC(o,val("#en"),o.n),w:[0,1,2].map(i=>keepC(o,val("#ew"+i),o.w[i]||"")).filter(Boolean)};
+  if(c)Object.assign(c,f);else{c={id:uid(),...f};S.cards.push(c)}
   if((IMG[c.id]||"")!==ed.img){const old=IMG[c.id];if(ed.img)IMG[c.id]=ed.img;else delete IMG[c.id];if(!writeStore("bilder",IMG)){if(old)IMG[c.id]=old;else delete IMG[c.id]}}
   save(true);ed.last=ed.cat;return true;
 }
@@ -333,6 +371,7 @@ function importDeck(d){
   if(bi)writeStore("bilder",IMG);save(true);closeSheet();render();const z=S.cards.length-n0;toast(z?pl(z,"Karte","Karten")+" eingelesen":"Keine neuen Karten gefunden");
 }
 function applySet(){
+  setLang(S.set.lang);document.documentElement.lang=LANG;if(NAT&&NAT.lang)NAT.lang(LANG);
   const d=S.set.design,deco=d!=="klassisch",dk=d==="nacht"||S.set.theme==="dark"||S.set.theme==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches,r=document.documentElement;
   r.className=(dk?"dark ":"")+(deco?"deco d-"+d:"");r.style.fontSize=S.set.size+"px";
   if(deco){r.style.setProperty("--bild",`url(${dk&&BILDER[d].bgd||BILDER[d].bg})`);r.style.setProperty("--symbole",`url(${BILDER[d].ic})`)}
@@ -392,7 +431,7 @@ favGo(){const L=favs();if(L.length)startLearn(shuffle(L.map(c=>c.id)),true,false
 favQuiz(){setup("quiz");su.f="fav";drawSetup()},
 cardNew:d=>cardSheet(null,d.id),cardEdit:d=>cardSheet(d.id),
 edCat(d){ed.cat=d.id;dirty=true;document.querySelectorAll("#ecats .chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id));$("#etops").innerHTML=topicChips(d.id)},
-edTopic(d){$("#et").value=d.t;dirty=true},
+edTopic(d){$("#et").value=tr(d.t);dirty=true},
 imgAdd(){chooseFile("image/*",f=>shrink(f).then(u=>{if(!$("#eimg"))return;ed.img=u;dirty=true;$("#eimg").innerHTML=edImg()}).catch(()=>toast("Dieses Bild kann nicht geöffnet werden.")))},
 imgDel(){ed.img="";dirty=true;$("#eimg").innerHTML=edImg()},
 cardSave(){if(saveCard()){closeSheet();render();toast("Karte gespeichert")}},
@@ -400,9 +439,9 @@ cardSaveNext(){const t=val("#et");if(saveCard()){render();cardSheet(null,ed.last
 cardDel(){const id=ed.id,i=S.cards.findIndex(c=>c.id===id),c=S.cards[i],im=IMG[id],q0=sess&&sess.q;S.cards.splice(i,1);if(q0)sess.q=q0.filter(x=>x!==id);if(sess&&sess.hist)sess.hist=sess.hist.filter(h=>h.id!==id);if(im){delete IMG[id];writeStore("bilder",IMG)}if(sess)sess.open=false;save(true);closeSheet();render();
   toast("Karte gelöscht",()=>{S.cards.splice(i,0,c);if(im){IMG[id]=im;writeStore("bilder",IMG)}save(true);render()})},
 catEdit(d){const c=d.id?cat(d.id):{name:"",color:COLORS[S.cats.length%COLORS.length]};ed={cid:d.id,color:c.color,last:d.id};
-  sheet(sh(d.id?"Kategorie bearbeiten":"Neue Kategorie")+`<label for="cn">Name</label><input id="cn" maxlength="80" value="${esc(c.name)}"><div class="lab">Farbe</div><div class="colors">${COLORS.map((k,i)=>`<button style="--c:${k}" class="${k===c.color?"on":""}" data-a="color" data-k="${k}" aria-label="Farbe ${i+1}"></button>`).join("")}</div><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><button class="btn p" style="margin-top:.6rem" data-a="catSave">Speichern</button>${d.id?`<div class="btns"><button class="btn" data-a="catShare">Als Datei teilen</button><button class="btn d" data-a="catDel">Löschen</button></div>`:""}`)},
+  sheet(sh(d.id?"Kategorie bearbeiten":"Neue Kategorie")+`<label for="cn">Name</label><input id="cn" maxlength="80" value="${esc(tr(c.name))}"><div class="lab">Farbe</div><div class="colors">${COLORS.map((k,i)=>`<button style="--c:${k}" class="${k===c.color?"on":""}" data-a="color" data-k="${k}" aria-label="Farbe ${i+1}"></button>`).join("")}</div><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><button class="btn p" style="margin-top:.6rem" data-a="catSave">Speichern</button>${d.id?`<div class="btns"><button class="btn" data-a="catShare">Als Datei teilen</button><button class="btn d" data-a="catDel">Löschen</button></div>`:""}`)},
 color(d,b){ed.color=d.k;dirty=true;document.querySelectorAll(".colors button").forEach(x=>x.classList.toggle("on",x===b))},
-catSave(){const n=val("#cn");if(!n){$("#eerr").textContent="Bitte einen Namen eingeben.";return}if(S.cats.some(c=>c.id!==ed.cid&&c.name.toLowerCase()===n.toLowerCase())){$("#eerr").textContent="Diese Kategorie gibt es schon.";return}if(ed.cid)Object.assign(cat(ed.cid),{name:n,color:ed.color});else S.cats.push({id:uid(),name:n,color:ed.color});save(true);closeSheet();render()},
+catSave(){const n=keep(val("#cn"),ed.cid?cat(ed.cid).name:"");if(!n){$("#eerr").textContent="Bitte einen Namen eingeben.";return}if(S.cats.some(c=>c.id!==ed.cid&&tr(c.name).toLowerCase()===tr(n).toLowerCase())){$("#eerr").textContent="Diese Kategorie gibt es schon.";return}if(ed.cid)Object.assign(cat(ed.cid),{name:n,color:ed.color});else S.cats.push({id:uid(),name:n,color:ed.color});save(true);closeSheet();render()},
 catShare(){const c=cat(ed.cid),L=S.cards.filter(x=>x.cat===c.id),im={};L.forEach(x=>{if(IMG[x.id])im[x.id]=IMG[x.id]});saveFile("Karten_"+c.name.replace(/[^\wäöüÄÖÜß-]+/g,"_")+".json",JSON.stringify({typ:"pflegelern-karten",cats:[c],cards:L.map(({s,fav,demo,...r})=>r),img:im}));closeSheet()},
 catDel(){const id=ed.cid,n=S.cards.filter(c=>c.cat===id).length;if(S.cats.length<2){$("#eerr").textContent="Die letzte Kategorie kann nicht gelöscht werden.";return}
   ask("Kategorie löschen?",n?`„${cat(id).name}“ und ${n===1?"die eine Karte":"alle "+n+" Karten"} darin werden gelöscht. Das kann nicht rückgängig gemacht werden.`:`„${cat(id).name}“ wird gelöscht.`,"Löschen",()=>{S.cards.filter(c=>c.cat===id).forEach(c=>delete IMG[c.id]);S.cards=S.cards.filter(c=>c.cat!==id);S.cats=S.cats.filter(c=>c.id!==id);writeStore("bilder",IMG);save(true);tab("cats")})},
@@ -432,20 +471,21 @@ scalePick(d){view().p[+d.i2]=+d.j;render()},
 eventEdit(d){const e=S.events.find(x=>x.id===d.id)||{title:"",date:""};ed={id:d.id};sheet(sh(d.id?"Termin bearbeiten":"Neuer Termin")+`<label for="vt">Was steht an?</label><input id="vt" value="${esc(e.title)}" placeholder="z. B. Klausur Anatomie" maxlength="200"><label for="vd">Datum</label><input id="vd" type="date" value="${e.date}"><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><div class="btns">${d.id?'<button class="btn d" data-a="eventDel">Löschen</button>':""}<button class="btn p" data-a="eventSave">Speichern</button></div>`)},
 eventSave(){const t=val("#vt"),d=val("#vd");if(!t||!okDate(d)){$("#eerr").textContent="Bitte Titel und Datum eingeben.";return}const e=S.events.find(x=>x.id===ed.id);if(e)Object.assign(e,{title:t,date:d});else S.events.push({id:uid(),title:t,date:d});save(true);closeSheet();render()},
 eventDel(){delWith("events",ed.id,"Termin")},
-hourEdit(d){const e=S.hours.find(x=>x.id===d.id)||{area:(S.hours[S.hours.length-1]||{area:"theorie"}).area,date:iso(today()),h:"",note:""};ed={id:d.id};sheet(sh(d.id?"Stunden bearbeiten":"Stunden eintragen")+`<label for="ha">Bereich</label><select id="ha">${BEREICHE.map(b=>`<option value="${b[0]}" ${b[0]===e.area?"selected":""}>${esc(b[1])}</option>`).join("")}</select><label for="hd">Datum</label><input id="hd" type="date" value="${e.date}"><label for="hh">Stunden</label><input id="hh" inputmode="decimal" value="${e.h===""?"":de(e.h).replace(/\./g,"")}" placeholder="z. B. 7,7"><p class="dim sm" style="margin-top:.4rem">Du kannst auch einen ganzen Block auf einmal eintragen.</p><label for="hn">Notiz (freiwillig)</label><input id="hn" value="${esc(e.note)}" maxlength="500"><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><div class="btns">${d.id?'<button class="btn d" data-a="hourDel">Löschen</button>':""}<button class="btn p" data-a="hourSave">Speichern</button></div>`)},
+hourEdit(d){const e=S.hours.find(x=>x.id===d.id)||{area:(S.hours[S.hours.length-1]||{area:"theorie"}).area,date:iso(today()),h:"",note:""};ed={id:d.id};sheet(sh(d.id?"Stunden bearbeiten":"Stunden eintragen")+`<label for="ha">Bereich</label><select id="ha">${BEREICHE.map(b=>`<option value="${b[0]}" ${b[0]===e.area?"selected":""}>${esc(b[1])}</option>`).join("")}</select><label for="hd">Datum</label><input id="hd" type="date" value="${e.date}"><label for="hh">Stunden</label><input id="hh" inputmode="decimal" value="${e.h===""?"":LANG==="en"?e.h:String(e.h).replace(".",",")}" placeholder="z. B. 7,7"><p class="dim sm" style="margin-top:.4rem">Du kannst auch einen ganzen Block auf einmal eintragen.</p><label for="hn">Notiz (freiwillig)</label><input id="hn" value="${esc(e.note)}" maxlength="500"><p id="eerr" role="alert" style="color:var(--bad);margin-top:.8rem"></p><div class="btns">${d.id?'<button class="btn d" data-a="hourDel">Löschen</button>':""}<button class="btn p" data-a="hourSave">Speichern</button></div>`)},
 hourSave(){const h=numDe(val("#hh")),d=val("#hd");if(!(h>0&&h<=2500)||!okDate(d)){$("#eerr").textContent="Bitte Datum und Stunden eingeben.";return}const o={area:$("#ha").value,date:d,h:Math.round(h*100)/100,note:val("#hn")},e=S.hours.find(x=>x.id===ed.id);if(e)Object.assign(e,o);else S.hours.push({id:uid(),...o});save(true);closeSheet();render()},
 hourDel(){delWith("hours",ed.id,"Eintrag")},
 noteEdit(d){const n=S.notes.find(x=>x.id===d.id)||{title:"",text:""};ed={id:d.id};sheet(sh(d.id?"Notiz":"Neue Notiz")+`<label for="nt">Titel</label><input id="nt" value="${esc(n.title)}" maxlength="200"><label for="nx">Text</label><textarea id="nx" style="min-height:40vh">${esc(n.text)}</textarea><div class="btns">${d.id?'<button class="btn d" data-a="noteDel">Löschen</button>':""}<button class="btn p" data-a="noteSave">Speichern</button></div>`)},
 noteSave(){const t=val("#nt"),x=val("#nx");if(!t&&!x){closeSheet();return}const n=S.notes.find(y=>y.id===ed.id),o={title:t,text:x,t:Date.now()};if(n)Object.assign(n,o);else S.notes.push({id:uid(),...o});save(true);closeSheet();render()},
 noteDel(){delWith("notes",ed.id,"Notiz")},
-video(d){const u="https://www.youtube.com/results?search_query="+encodeURIComponent(d.k);
-  if(NAT&&NAT.video)NAT.video(d.k);else if(!NAT)window.open(u,"_blank","noopener");else toast("Für Videos bitte einmal die neue JustCare-APK installieren.")},
+video(d){const k=tr(d.k),u="https://www.youtube.com/results?search_query="+encodeURIComponent(k);
+  if(NAT&&NAT.video)NAT.video(k);else if(!NAT)window.open(u,"_blank","noopener");else toast("Für Videos bitte einmal die neue JustCare-APK installieren.")},
+lang(d){S.set.lang=d.k;save(true);applySet();render()},
 design(d){S.set.design=d.k;save(true);applySet();render()},
 set(d){S.set[d.k]=d.k==="size"?+d.val:d.val;save();applySet();render()},
 rem(){S.set.remOn=!S.set.remOn;save();setRem();render()},
 backup(){saveFile("JustCare_Sicherung_"+stamp()+".json",JSON.stringify({typ:"pflegelern-sicherung",daten:S,bilder:IMG}))},
 restore(){chooseFile(".json,application/json",f=>readJson(f,d=>{if(d.typ==="pflegelern-karten"){importDeck(d);return}if(d.typ!=="pflegelern-sicherung"||!d.daten||!Array.isArray(d.daten.cards)){toast("Das ist keine JustCare-Sicherung.");return}
-  const n=clean(d.daten);ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;addNew();IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
+  const n=clean(d.daten);if(!(d.daten.set&&d.daten.set.lang))n.set.lang=LANG;ask("Sicherung einspielen?",`Sie enthält ${pl(n.cards.length,"Karte","Karten")} und ${pl(n.notes.length,"Notiz","Notizen")}. Alles, was jetzt in der App ist, wird ersetzt.`,"Ersetzen",()=>{S=n;S.ver=VERSION;addNew();IMG=cleanImg(d.bilder);sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home");toast("Sicherung eingespielt")})}))},
 update(){toast("Suche nach Updates …");NAT.checkUpdate()},
 import(){ed={cat:view().v==="cat"?view().id:S.cats[0].id};sheet(sh("Karten einlesen")+`<p class="dim">Schreib pro Zeile eine Karte. Trenne Frage und Antwort mit einem Semikolon. Zwei Spalten aus Excel kannst du direkt einfügen.</p><label for="it">Karten</label><textarea id="it" style="min-height:26vh" placeholder="Dyspnoe; Atemnot\nHämaturie; Blut im Urin"></textarea><div class="lab">In welche Kategorie?</div><div class="chips w" id="ecats">${S.cats.map(k=>`<button class="chip ${k.id===ed.cat?"on":""}" data-a="impCat" data-id="${esc(k.id)}">${esc(k.name)}</button>`).join("")}</div><button class="btn p" style="margin-top:1rem" data-a="impGo">Einlesen</button><button class="btn" style="margin-top:.6rem" data-a="impFile">Kartendatei öffnen</button>`)},
 impCat(d){ed.cat=d.id;document.querySelectorAll("#ecats .chip").forEach(b=>b.classList.toggle("on",b.dataset.id===d.id))},
@@ -453,7 +493,7 @@ impGo(){let bad=0;const L=[];val("#it").split(/\r?\n/).forEach(z=>{if(!z.trim())
 impFile(){chooseFile(".json,application/json",f=>readJson(f,d=>d.typ==="pflegelern-karten"?importDeck(d):toast("Das ist keine Kartendatei. Sicherungen spielst du in den Einstellungen ein.")))},
 delDemo(){ask("Mitgelieferte Karten löschen?","Alle mitgelieferten Karten und ihr Lernstand werden gelöscht, auch von dir bearbeitete. Deine eigenen Karten und alle Kategorien bleiben.","Löschen",()=>{S.cards.filter(c=>c.demo).forEach(c=>delete IMG[c.id]);S.cards=S.cards.filter(c=>!c.demo);writeStore("bilder",IMG);save(true);render()})},
 addDemo(){const n=addNew(true);save(true);render();toast(pl(n,"Karte","Karten")+" ergänzt")},
-reset(){ask("Wirklich alles löschen?","Karten, Notizen, Termine, Stunden und Lernfortschritt werden gelöscht. Das kann nicht rückgängig gemacht werden. Speichere vorher am besten eine Sicherung.","Alles löschen",()=>{S=fresh();IMG={};sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home")})}
+reset(){ask("Wirklich alles löschen?","Karten, Notizen, Termine, Stunden und Lernfortschritt werden gelöscht. Das kann nicht rückgängig gemacht werden. Speichere vorher am besten eine Sicherung.","Alles löschen",()=>{S=fresh();S.set.lang=LANG;IMG={};sess=null;writeStore("bilder",IMG);save(true);applySet();setRem();tab("home")})}
 };
 function goBack(){if(!$("#ov").hidden){tryClose();return true}if(view().v==="quiz"&&sess&&sess.exam&&!sess.end){A.quizQuit();return true}return back()}
 window.pflegelernBack=goBack;
@@ -463,7 +503,7 @@ document.addEventListener("input",e=>{const v=e.target.value;if(e.target.closest
   case"gsearch":{const s=v.trim(),L=s?S.cards.filter(c=>hit(c,s)):[];$("#catl").hidden=!!s;$("#gres").innerHTML=s?`<p class="dim sm" style="margin:.8rem 0 .5rem">${pl(L.length,"Treffer","Treffer")}</p>${L.length?`<div class="list">${L.slice(0,100).map(cardRow).join("")}</div>`:""}`:"";break}
   case"csearch":view().s=v.trim();$("#cl").innerHTML=cardList(view());break;
   case"ksearch":$("#kl").innerHTML=knowList(v.trim());break;
-  case"bmi":{const k=numDe(val("#kg")),c=numDe(val("#cm")),ok=k>0&&k<500&&c>=50&&c<260,b=k/(c/100)**2;$("#bmi").innerHTML=ok?`<div class="msg" style="background:var(--soft)"><span class="big num">${b.toFixed(1).replace(".",",")}</span> <span class="b">kg/m²</span><p>${b<18.5?"Untergewicht":b<25?"Normalgewicht":b<30?"Übergewicht":"Adipositas"} nach WHO-Einteilung für Erwachsene</p><p class="dim sm">Bei älteren Menschen gelten oft andere Richtwerte. Muskeln und Ödeme verfälschen den Wert.</p></div>`:""}
+  case"bmi":{const k=numDe(val("#kg")),c=numDe(val("#cm")),ok=k>0&&k<500&&c>=50&&c<260,b=k/(c/100)**2;$("#bmi").innerHTML=ok?`<div class="msg" style="background:var(--soft)"><span class="big num">${de(b,1)}</span> <span class="b">kg/m²</span><p>${b<18.5?"Untergewicht":b<25?"Normalgewicht":b<30?"Übergewicht":"Adipositas"} nach WHO-Einteilung für Erwachsene</p><p class="dim sm">Bei älteren Menschen gelten oft andere Richtwerte. Muskeln und Ödeme verfälschen den Wert.</p></div>`:""}
   }});
 document.addEventListener("change",e=>{const t=e.target;if(t.dataset.c==="num"){const k=t.dataset.k,n=Math.round(+t.value);S.set[k]=Math.min(500,Math.max(k==="goal"?1:0,t.value===""||!Number.isFinite(n)?SET0[k]:n));t.value=S.set[k];save()}else if(t.dataset.c==="time"&&/^\d\d:\d\d$/.test(t.value)){S.set.remTime=t.value;save();if(S.set.remOn)setRem()}});
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="ca"){e.preventDefault();A.calcCheck()}else if(e.key==="Escape")goBack()});

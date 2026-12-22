@@ -280,6 +280,12 @@ class MainActivity : Activity() {
             }
         }
 
+        /** Sprache der täglichen Erinnerung. */
+        @JavascriptInterface
+        fun lang(code: String) {
+            Reminder.language(this@MainActivity, code)
+        }
+
         /** Öffnet YouTube (App oder Browser) mit einer Suche. */
         @JavascriptInterface
         fun video(suche: String) {
