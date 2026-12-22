@@ -70,6 +70,15 @@ try {
     $sig = $rsa.SignData($daten, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
     $kopf = [Text.Encoding]::ASCII.GetBytes([Convert]::ToBase64String($sig) + "`n")
     [IO.File]::WriteAllBytes("$main\pflegelern.update", [byte[]]($kopf + $daten))
+    # Internet-Fassung fürs iPhone (GitHub Pages, Ordner docs)
+    $web = "$main\projekt\web"; $docs = "$main\docs"
+    New-Item -ItemType Directory -Force $docs | Out-Null
+    $seite = $html.Replace("script-src$csp", "script-src 'self'$csp").Replace('img-src data: blob:', "img-src 'self' data: blob:;manifest-src 'self';worker-src 'self';connect-src 'self'")
+    $seite = $seite.Replace('</head>', (Read-Text "$web\kopf.html") + '</head>').Replace('</body>', '<script src="web.js"></script>' + "`n</body>")
+    if (-not $seite.Contains("manifest-src 'self'") -or -not $seite.Contains('src="web.js"')) { throw 'Die Internet-Fassung kann nicht gebaut werden.' }
+    [IO.File]::WriteAllText("$docs\index.html", $seite, $utf8)
+    [IO.File]::WriteAllText("$docs\.nojekyll", '')
+    Get-ChildItem $web -File | Where-Object { $_.Name -ne 'kopf.html' } | Copy-Item -Destination $docs -Force
     Write-Host "Version $version ist gepackt und unterschrieben."
     if ($NurBauen) { exit 0 }
 

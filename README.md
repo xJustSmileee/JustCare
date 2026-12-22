@@ -3,6 +3,7 @@
 Offline-Lern-App für die Pflegeausbildung: Karteikarten, Lernplan, Quiz, Prüfungen, Medikamentenrechnen und Nachschlagewerk.
 
 - `pflegelern.update`: unterschriebene Oberfläche, die sich die Android-App selbst holt
+- `docs/`: Internet-Fassung fürs iPhone, entsteht automatisch aus `projekt/web/` und der Oberfläche: https://xjustsmileee.github.io/JustCare/
 - `projekt/`: Quellcode der Android-App
 - Die Bilder der vier Designs wurden mit ChatGPT erstellt.
 
